@@ -1,4 +1,4 @@
-bin/*
-obj/*
-logs/*
-Elmah/*
+src/bin/*
+src/obj/*
+src/logs/*
+src/Elmah/*

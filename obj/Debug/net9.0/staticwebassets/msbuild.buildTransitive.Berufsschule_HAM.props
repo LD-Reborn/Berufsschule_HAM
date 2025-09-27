@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="../buildMultiTargeting/Berufsschule_HAM.props" />
-</Project>

@@ -2,7 +2,7 @@
 
 ## users
 - ObjectClass:
-    - extensibleObject
+    - inetOrgPerson
     - person
     - top
 - cn = Name

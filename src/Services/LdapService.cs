@@ -55,9 +55,19 @@ public class LdapService : IDisposable
         return await ListObjectBy(UsersBaseDn, "", ["cn", "sn", "title", "uid", "jpegPhoto", "userPassword", "description"]);
     }
 
+    public async Task<IEnumerable<Dictionary<string, string>>> ListUsersAsync(string[] attributes)
+    {
+        return await ListObjectBy(UsersBaseDn, "", attributes);
+    }
+
     public async Task<Dictionary<string, string>> GetUserByUidAsync(string uid)
     {
         return (await ListObjectBy(UsersBaseDn, $"uid={uid}", ["cn", "sn", "title", "uid", "jpegPhoto", "userPassword", "description"])).First();
+    }
+
+    public async Task<Dictionary<string, string>> GetUserByUidAsync(string uid, string[] attributes)
+    {
+        return (await ListObjectBy(UsersBaseDn, $"uid={uid}", attributes)).First();
     }
 
 

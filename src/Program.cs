@@ -11,7 +11,6 @@ builder.Services.Configure<LdapOptions>(builder.Configuration.GetSection("Ldap")
 
 
 builder.Services.AddControllersWithViews();
-//builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 

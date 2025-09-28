@@ -113,6 +113,12 @@ public class LdapService : IDisposable
         });
     }
 
+    public void DeleteUser(string uid)
+    {
+        string dn = PrependRDN($"uid={uid}", UsersBaseDn);
+        DeleteObjectByDn(dn);
+    }
+
     public async void DeleteObjectByDn(string dn)
     {
         await _conn.DeleteAsync(dn);

@@ -3,8 +3,6 @@
 ## users
 - ObjectClass:
     - inetOrgPerson
-    - person
-    - top
 - cn = Name
 - sn = Surname
 - title = title (e.g. "Dr.", "Herr", "Frau", etc.)

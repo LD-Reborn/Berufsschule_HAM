@@ -24,13 +24,13 @@ public class UsersController : Controller
     }
 
     [HttpGet("Delete")]
-    public async Task<bool> Delete(string dn)
+    public async Task<bool> Delete(string uid)
     {
         return await Task.Run(() =>
         {
             try
             {
-                _ldap.DeleteObjectByDn(dn);
+                _ldap.DeleteUser(uid);
                 return true;
             }
             catch (Exception)
@@ -52,8 +52,6 @@ public class UsersController : Controller
             LdapAttributeSet attributeSet = new LdapAttributeSet
             {
                 new LdapAttribute("objectClass", "inetOrgPerson"),
-                new LdapAttribute("objectClass", "person"),
-                new LdapAttribute("objectClass", "top"),
                 new LdapAttribute("cn", cn),
                 new LdapAttribute("sn", sn),
                 new LdapAttribute("title", title),

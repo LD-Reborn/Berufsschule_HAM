@@ -5,6 +5,7 @@ using Berufsschule_HAM.Models;
 using Novell.Directory.Ldap;
 using Berufsschule_HAM.Services;
 
+[ApiExplorerSettings(IgnoreApi = true)]
 [Route("[controller]")]
 public class HomeController : Controller
 {

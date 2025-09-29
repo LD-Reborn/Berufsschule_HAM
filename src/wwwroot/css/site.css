@@ -29,3 +29,9 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.login-error {
+  display: inline-block;
+  margin: 1rem 0 1rem 0;
+  padding: 2rem 4rem 2rem 4rem;
+}

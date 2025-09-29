@@ -1,11 +1,5 @@
 using Novell.Directory.Ldap;
 using Microsoft.Extensions.Options;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Berufsschule_HAM.Models;
-using System.Text.Json;
 
 namespace Berufsschule_HAM.Services;
 public class LdapService : IDisposable

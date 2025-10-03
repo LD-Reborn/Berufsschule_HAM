@@ -19,6 +19,9 @@ public class DatabaseHealthCheck : IHealthCheck
         try
         {
             await _ldapService.ListUsersAsync();
+            await _ldapService.ListDeviceAsync();
+            await _ldapService.ListGroupsAsync(["cn", "description"]);
+            await _ldapService.ListLocationsAsync();
         }
         catch (Exception ex)
         {

@@ -16,4 +16,22 @@ public class LocationsController : Controller
         return list;
     }
 
+    [HttpGet("Delete")]
+    public async Task<bool> Delete(string cn)
+    {
+        if (cn is null) { return false; }
+        return await Task.Run(() =>
+        {
+            try
+            {
+                _ldap.DeleteLocation(cn);
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        });
+    }
+
 }

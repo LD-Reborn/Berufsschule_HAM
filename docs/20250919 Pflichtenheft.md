@@ -11,8 +11,8 @@
 | ------------------------------- | ------------------------------ |
 | **Kunde:**                      | Firma WalhöferGbR              |
 | **Auftragnehmer / Entwickler:** | KeineAhnungGmbH                |
-| **Version:**                    | 1.0                            |
-| **Datum:**                      | 01.10.2025                     |
+| **Version:**                    | 2.0                            |
+| **Datum:**                      | 03.10.2025                     |
 | **Abgabe:**                     | 01.12.2025                     |
 | **Budget:**                     | 40.000 €                       |
 **Kontaktperson Kunde:**
@@ -31,6 +31,7 @@
 | Version | Datum      | Autor          | Änderung / Kommentar      |
 | ------- | ---------- | -------------- | ------------------------- |
 | 1.0     | 19.09.2025 | Lucretia Dietz | Erstfassung Pflichtenheft |
+| 2.0     | 03.10.2025 | Lucretia Dietz | Erweiterung Hosting & Support |
 
 ---
 ## **Inhaltsverzeichnis**
@@ -44,10 +45,11 @@
 7. Schnittstellen
 8. Sicherheitsanforderungen
 9. Qualitätsanforderungen
-10. Abgrenzungskriterien (Nicht-Ziele)
-11. Budget- und Zeitplanung
-12. Glossar
-13. Unterschriften
+10. Setup, Support & Lizenz
+11. Abgrenzungskriterien (Nicht-Ziele)
+12. Budget- und Zeitplanung
+13. Glossar
+14. Unterschriften
 
 ---
 
@@ -112,7 +114,15 @@ Rollensteuerung erfolgt über LDAP-Gruppen.
 - Zentrale Datenhaltung über LDAP
 - SSL-verschlüsselte Verbindungen
 - Erweiterbares LDAP-Schema für Geräteinformationen
-
+- Hosting auf Kundenhardware (on-premise)
+	- Ubuntu Server mit
+		- 2 CPU Kernen
+		- 2 GB RAM
+		- 50 GB SSD
+	- Windows Server mit
+		- 4 CPU Kernen
+		- 4 GB RAM
+		- 100 GB SSD
 ---
 
 ## 7. Schnittstellen
@@ -143,7 +153,17 @@ Rollensteuerung erfolgt über LDAP-Gruppen.
 
 ---
 
-## 10. Abgrenzungskriterien (Nicht-Ziele)
+## 10. Setup, Support & Lizenz
+
+- Die Lieferung beinhaltet Vier (4) Personenstunden für Aufbau und Abnahme des Systems.
+- Nach der Lieferung der Software werden keine weiteren Änderungen durchgeführt.
+- Die Software wird mit der MIT Lizenz geliefert.
+- Alle Verantwortungen seitens der KeineAhnungGmbH hinsichtlich Support werden durch die MIT Lizenz definiert.
+- Alle Rechte der Firma WalhöferGbR hinsichtlich der Verwendung, Weiterentwicklung und Weitergabe werden durch die MIT Lizenz definiert.
+
+---
+
+## 11. Abgrenzungskriterien (Nicht-Ziele)
 
 - Keine automatischen Benachrichtigungen
 - Keine Workflows
@@ -153,7 +173,7 @@ Rollensteuerung erfolgt über LDAP-Gruppen.
 
 ---
 
-## 11. Budget- und Zeitplanung
+## 12. Budget- und Zeitplanung
 
 - **Budget:** 40.000 €
 - **Abgabedatum / Fertigstellung:** 01.11.2025
@@ -161,7 +181,7 @@ Rollensteuerung erfolgt über LDAP-Gruppen.
 
 ---
 
-## 12. Glossar
+## 13. Glossar
 
 - **Asset:** Hardwaregerät (PC, Laptop, Monitor, Drucker, Smartphone)
 - **LDAP:** Lightweight Directory Access Protocol, zentrale Datenhaltung für Nutzer und Geräte
@@ -170,7 +190,7 @@ Rollensteuerung erfolgt über LDAP-Gruppen.
 
 ---
 
-## 13. Unterschriften
+## 14. Unterschriften
 
 | Name            | Funktion      | Unterschrift | Datum |
 | --------------- | ------------- | ------------ | ----- |

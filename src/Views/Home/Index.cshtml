@@ -1,5 +1,7 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer T
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = T["Home Page"];
 }
 
 <div class="text-center">

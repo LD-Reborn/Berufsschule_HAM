@@ -10,7 +10,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Bind options
 builder.Services.Configure<LdapConfig>(builder.Configuration.GetSection("Ldap"));
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization(Microsoft.AspNetCore.Mvc.Razor.LanguageViewLocationExpanderFormat.Suffix)
+    .AddDataAnnotationsLocalization();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -52,6 +56,13 @@ app.UseSwaggerUI();
 app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthorization();
+
+string[] supportedCultures = ["de", "en"];
+var localizationOptions = new RequestLocalizationOptions()
+    .SetDefaultCulture(supportedCultures.First())
+    .AddSupportedCultures(supportedCultures)
+    .AddSupportedUICultures(supportedCultures);
+app.UseRequestLocalization(localizationOptions);
 
 app.MapControllerRoute(
     name: "default",

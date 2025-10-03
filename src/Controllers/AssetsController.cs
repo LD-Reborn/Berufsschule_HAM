@@ -15,11 +15,28 @@ public class AssetsController : Controller
         _ldap = ldap ?? throw new ArgumentNullException(nameof(ldap));
     }
 
-    // GET: /Assets
     [HttpGet("Index")]
     public async Task<IEnumerable<Dictionary<string, string>>> Index()
     {
         var list = await _ldap.ListDeviceAsync();
         return list;
+    }
+
+    [HttpGet("Delete")]
+    public async Task<bool> Delete(string cn)
+    {
+        if (cn is null) { return false; }
+        return await Task.Run(() =>
+        {
+            try
+            {
+                _ldap.DeleteAsset(cn);
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        });
     }
 }

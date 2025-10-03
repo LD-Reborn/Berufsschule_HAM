@@ -261,6 +261,12 @@ public partial class LdapService : IDisposable
         DeleteObjectByDn(dn);
     }
 
+    public void DeleteLocation(string cn)
+    {
+        string dn = PrependRDN($"cn={cn}", LocationsBaseDn);
+        DeleteObjectByDn(dn);
+    }
+
     public async Task UpdateUser(string uid, string attributeName, string attributeValue)
     {
         await UpdateObject(UsersBaseDn, "uid", uid, attributeName, attributeValue);

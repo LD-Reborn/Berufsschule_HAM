@@ -4,6 +4,7 @@ using Serilog;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Berufsschule_HAM.Services;
 using Berufsschule_HAM.Models;
+using Berufsschule_HAM.HealthChecks;
 var builder = WebApplication.CreateBuilder(args);
 
 // Bind options
@@ -25,6 +26,9 @@ builder.Services.AddElmah<XmlFileErrorLog>(Options =>
 
 builder.Services.AddSingleton<LdapService>();
 builder.Services.AddSingleton<MigrationService>();
+
+builder.Services.AddHealthChecks()
+    .AddCheck<DatabaseHealthCheck>("DatabaseHealthCheck");
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -52,6 +56,8 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapHealthChecks("/healthz");
 
 // Run migrations
 using var scope = app.Services.CreateScope();

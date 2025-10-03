@@ -1,5 +1,6 @@
-namespace Berufsschule_HAM.Services;
-public class LdapOptions
+namespace Berufsschule_HAM.Models;
+
+public class LdapConfig
 {
     public required string Host { get; set; }
     public int Port { get; set; } = 389;
@@ -10,4 +11,6 @@ public class LdapOptions
     public string AssetsOu { get; set; } = "ou=assets";
     public string LocationsOu { get; set; } = "ou=locations";
     public string UsersOu { get; set; } = "ou=users";
+    public string GroupsOu { get; set; } = "ou=groups";
+    public string MigrationsOu { get; set; } = "ou=migrations";
 }

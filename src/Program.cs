@@ -3,13 +3,11 @@ using ElmahCore.Mvc;
 using Serilog;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Berufsschule_HAM.Services;
+using Berufsschule_HAM.Models;
 var builder = WebApplication.CreateBuilder(args);
 
 // Bind options
-builder.Services.Configure<LdapOptions>(builder.Configuration.GetSection("Ldap"));
-
-// Register LDAP service as singleton (it manages its own connection)
-
+builder.Services.Configure<LdapConfig>(builder.Configuration.GetSection("Ldap"));
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddEndpointsApiExplorer();
@@ -26,6 +24,7 @@ builder.Services.AddElmah<XmlFileErrorLog>(Options =>
 });
 
 builder.Services.AddSingleton<LdapService>();
+builder.Services.AddSingleton<MigrationService>();
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -53,5 +52,9 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+// Run migrations
+using var scope = app.Services.CreateScope();
+var migrationService = scope.ServiceProvider.GetRequiredService<MigrationService>();
 
 app.Run();

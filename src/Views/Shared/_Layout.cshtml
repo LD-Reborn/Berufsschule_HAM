@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer T
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -26,11 +28,11 @@
                         <li class="nav-item">
                             @if (User.Identity.IsAuthenticated)
                             {
-                                <a class="nav-link text" asp-area="" asp-controller="Home" asp-action="Logout">Log out</a>
+                                <a class="nav-link text" asp-area="" asp-controller="Home" asp-action="Logout">@T["Log out"]</a>
                             }
                             else
                             {
-                                <a class="nav-link text" asp-area="" asp-controller="Home" asp-action="Login">Login</a>
+                                <a class="nav-link text" asp-area="" asp-controller="Home" asp-action="Login">@T["Login"]</a>
                             }
                         </li>
                     </ul>

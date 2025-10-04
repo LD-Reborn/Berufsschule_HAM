@@ -2,3 +2,4 @@ src/bin/*
 src/obj/*
 src/logs/*
 src/Elmah/*
+publish/*

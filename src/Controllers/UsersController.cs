@@ -75,15 +75,17 @@ public class UsersController : Controller
                 userPassword = "{SHA256}" + Convert.ToBase64String(hashedPassword);
             }
 
-            LdapAttributeSet attributeSet = new LdapAttributeSet();
-            attributeSet.Add(new LdapAttribute("objectClass", "inetOrgPerson"));
-            attributeSet.Add(new LdapAttribute("cn", cn));
-            attributeSet.Add(new LdapAttribute("sn", sn));
-            attributeSet.Add(new LdapAttribute("title", title));
-            attributeSet.Add(new LdapAttribute("uid", uid));
-            attributeSet.Add(new LdapAttribute("jpegPhoto", jpegPhoto));
-            attributeSet.Add(new LdapAttribute("description", description));
-            attributeSet.Add(new LdapAttribute("userPassword", userPassword));
+            LdapAttributeSet attributeSet =
+            [
+                new LdapAttribute("objectClass", "inetOrgPerson"),
+                new LdapAttribute("cn", cn),
+                new LdapAttribute("sn", sn),
+                new LdapAttribute("title", title),
+                new LdapAttribute("uid", uid),
+                new LdapAttribute("jpegPhoto", jpegPhoto),
+                new LdapAttribute("description", description),
+                new LdapAttribute("userPassword", userPassword),
+            ];
             await _ldap.CreateUser(uid, attributeSet);
             return true;
         }

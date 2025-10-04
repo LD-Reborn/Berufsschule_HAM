@@ -53,7 +53,7 @@ public class AssetsController : Controller
             }            
             if (assetModel.Owner != null)
             {
-                var ownerDn = $"uid={assetModel.Owner},ou=people,dc=example,dc=com";
+                var ownerDn = $"uid={assetModel.Owner}";
                 attributeSet.Add(new LdapAttribute("owner", ownerDn));
             }
             if (assetModel.Name != null)

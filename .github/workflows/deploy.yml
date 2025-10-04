@@ -42,7 +42,7 @@ jobs:
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          key: ${{ secrets.LD50_DEV_DEPLOY_SSH_KEY }}
           port: 7022
           script: |
             sudo systemctl restart Berufsschule_HAM.service

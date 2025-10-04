@@ -175,10 +175,16 @@ public partial class LdapService : IDisposable
         await CreateObject(dn, attributeSet);
     }
 
-    public async Task CreateAsset(LdapAttributeSet attributeSet)
-    {
-        await CreateObject(AssetsBaseDn, attributeSet);
-    }
+public async Task CreateAsset(LdapAttributeSet attributeSet)
+{
+    string? cn = attributeSet.GetAttribute("cn")?.StringValue;
+
+    if (string.IsNullOrEmpty(cn))
+        throw new ArgumentException("AttributeSet must contain a cn attribute.");
+
+    string dn = PrependRDN($"cn={cn}", AssetsBaseDn);
+    await CreateObject(dn, attributeSet);
+}
 
     public async Task CreateLocation(LdapAttributeSet attributeSet)
     {

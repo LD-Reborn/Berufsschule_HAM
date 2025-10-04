@@ -36,30 +36,28 @@ public class AssetsController : Controller
         {
             var ownerDn = $"uid={assetModel.Owner},ou=people,dc=example,dc=com";
 
-            var attributeSet = new LdapAttributeSet();
-            attributeSet.Add(new LdapAttribute("objectClass", new[] {
-                "top",
-                "device",
-                "extensibleObject"
-            }));
-            attributeSet.Add(new LdapAttribute("cn", assetModel.Cn));
-            attributeSet.Add(new LdapAttribute("serialNumber", assetModel.SerialNumber));
-            attributeSet.Add(new LdapAttribute("l", assetModel.Location));
-            attributeSet.Add(new LdapAttribute("owner", ownerDn));
-            attributeSet.Add(new LdapAttribute("name", assetModel.Name));
-            attributeSet.Add(new LdapAttribute(
-                "description",
-                JsonSerializer.Serialize(new AssetDescription()
-                {
-                    Type = assetModel.Description.Type,
-                    Purchase = new AssetPurchase
+            LdapAttributeSet attributeSet =
+            [
+                new LdapAttribute("objectClass", new[] {"top", "device", "extensibleObject"}),
+                new LdapAttribute("cn", assetModel.Cn),
+                new LdapAttribute("serialNumber", assetModel.SerialNumber),
+                new LdapAttribute("l", assetModel.Location),
+                new LdapAttribute("owner", ownerDn),
+                new LdapAttribute("name", assetModel.Name),
+                new LdapAttribute(
+                    "description",
+                    JsonSerializer.Serialize(new AssetDescription()
                     {
-                        PurchasedAt = assetModel.Description.Purchase.PurchasedAt,
-                        PurchaseDate = assetModel.Description.Purchase.PurchaseDate,
-                        PurchaseValue = assetModel.Description.Purchase.PurchaseValue
-                    }
-                })
-            ));
+                        Type = assetModel.Description!.Type,
+                        Purchase = new AssetPurchase
+                        {
+                            PurchasedAt = assetModel.Description.Purchase!.PurchasedAt,
+                            PurchaseDate = assetModel.Description.Purchase.PurchaseDate,
+                            PurchaseValue = assetModel.Description.Purchase.PurchaseValue
+                        }
+                    })
+                )
+            ];
 
             await _ldap.CreateAsset(attributeSet);
             

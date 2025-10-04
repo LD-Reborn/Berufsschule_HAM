@@ -65,20 +65,21 @@ public class GroupsController : Controller
         try
         {
             description ??= JsonSerializer.Serialize(new GroupPermissions() {Permissions = []});
-            
+
             LdapAttributeSet attributeSet =
             [
                 new LdapAttribute("objectClass", "posixGroup"),
                 new LdapAttribute("objectClass", "top"),
                 new LdapAttribute("cn", cn),
                 new LdapAttribute("gidNumber", gidNumber),
-                new LdapAttribute("description",
-                    JsonSerializer.Serialize(
-                        new GroupPermissions()
-                        {
-                            Permissions = [.. permissions]
-                        })),
+                new LdapAttribute(
+                    "description",
+                    JsonSerializer.Serialize(new GroupPermissions()
+                    {
+                        Permissions = [.. permissions]
+                    }))
             ];
+            
             await _ldap.CreateGroup(cn, attributeSet);
             return true;
         }

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Berufsschule_HAM.Models;
 using Berufsschule_HAM.Services;
 using System.Text.Json;
+using Novell.Directory.Ldap;
 
 [Route("[controller]")]
 public class AssetsController : Controller
@@ -20,6 +21,88 @@ public class AssetsController : Controller
     {
         var list = await _ldap.ListDeviceAsync();
         return list;
+    }
+
+    [HttpPost("Create")]
+    public async Task<bool> Create(AssetsCreateRequestModel assetModel)
+    {
+        if (assetModel is null)
+        {
+            _logger.LogError("Unable to create an asset because the AssetModel is null.");
+            return false;
+        }
+
+        try
+        {
+            LdapAttributeSet attributeSet =
+            [
+                new LdapAttribute("objectClass", new[] {"top", "device", "extensibleObject"}),
+            ];
+
+            if (assetModel.Cn != null)
+            {
+                attributeSet.Add(new LdapAttribute("cn", assetModel.Cn));
+            }
+            if (assetModel.SerialNumber != null)
+            {
+                attributeSet.Add(new LdapAttribute("serialNumber", assetModel.SerialNumber));
+            }
+            if (assetModel.Location != null)
+            {
+                attributeSet.Add(new LdapAttribute("l", assetModel.Location));
+            }            
+            if (assetModel.Owner != null)
+            {
+                var ownerDn = $"uid={assetModel.Owner}";
+                attributeSet.Add(new LdapAttribute("owner", ownerDn));
+            }
+            if (assetModel.Name != null)
+            {
+                attributeSet.Add(new LdapAttribute("name", assetModel.Name));
+            }
+            if (assetModel.Description != null)
+            {
+                var assetDescription = new AssetDescription();
+
+                if (assetModel.Description.Type != null)
+                {
+                    assetDescription.Type = assetModel.Description.Type;
+                }
+                if (assetModel.Description.Purchase != null)
+                {
+                    var purchase = new AssetPurchase();
+                    if (assetModel.Description.Purchase.PurchasedAt != null)
+                    {
+                        purchase.PurchasedAt = assetModel.Description.Purchase.PurchasedAt;
+                    }
+                    if (assetModel.Description.Purchase.PurchaseDate != null)
+                    {
+                        purchase.PurchaseDate = assetModel.Description.Purchase.PurchaseDate;
+                    }
+                    if (assetModel.Description.Purchase.PurchasedBy != null)
+                    {
+                        purchase.PurchasedBy = assetModel.Description.Purchase.PurchasedBy;
+                    }
+                    if (assetModel.Description.Purchase.PurchaseValue != null)
+                    {
+                        purchase.PurchaseValue = assetModel.Description.Purchase.PurchaseValue;
+                    }
+
+                    assetDescription.Purchase = purchase;
+                }
+
+                attributeSet.Add(new LdapAttribute("description", JsonSerializer.Serialize(assetDescription)));
+            }
+
+            await _ldap.CreateAsset(attributeSet);
+            
+            return true;
+        }
+        catch (Exception e)
+        {
+            _logger.LogError($"Unable to create an asset because of the exception: {e.Message}", e);
+            return false;  
+        }       
     }
 
     [HttpGet("Delete")]

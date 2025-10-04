@@ -74,6 +74,7 @@ public class UsersController : Controller
                 byte[] hashedPassword = SHA256.HashData(passwordBytes);
                 userPassword = "{SHA256}" + Convert.ToBase64String(hashedPassword);
             }
+
             LdapAttributeSet attributeSet =
             [
                 new LdapAttribute("objectClass", "inetOrgPerson"),
@@ -83,7 +84,7 @@ public class UsersController : Controller
                 new LdapAttribute("uid", uid),
                 new LdapAttribute("jpegPhoto", jpegPhoto),
                 new LdapAttribute("description", description),
-                new LdapAttribute("userPassword", userPassword)
+                new LdapAttribute("userPassword", userPassword),
             ];
             await _ldap.CreateUser(uid, attributeSet);
             return true;

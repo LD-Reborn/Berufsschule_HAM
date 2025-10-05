@@ -5,7 +5,9 @@ using Novell.Directory.Ldap;
 using Berufsschule_HAM.Models;
 using System.Security.Cryptography;
 using System.Text;
+using Microsoft.AspNetCore.Authorization;
 
+[Authorize]
 [Route("[controller]")]
 public class UsersController : Controller
 {

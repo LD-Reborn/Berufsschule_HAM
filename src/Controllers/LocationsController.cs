@@ -2,7 +2,9 @@ using Berufsschule_HAM.Services;
 using Berufsschule_HAM.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
 
+[Authorize]
 [Route("[controller]")]
 public class LocationsController : Controller
 {

@@ -1,4 +1,6 @@
 @using Microsoft.AspNetCore.Mvc.Localization
+@using Berufsschule_HAM.Models
+@model HomeIndexViewModel
 @inject IViewLocalizer T
 @{
     ViewData["Title"] = T["Home Page"];
@@ -32,16 +34,19 @@
                 </tr>
             </thead>
             <tbody>
+            @{
+                foreach (AssetsTableViewModel assetsTableViewModel in Model.AssetsTableViewModels)
+                {
                 <tr>
-                    <td>John Doe</td>
-                    <td>4827391</td>
-                    <td>Lorem Ipsum dolor sit amet</td>
-                    <td>BTG Raum 317</td>
+                    <td>@assetsTableViewModel.UserUID</td>
+                    <td>@assetsTableViewModel.AssetCn</td>
+                    <td>@assetsTableViewModel.AssetName</td>
+                    <td>@assetsTableViewModel.LocationName</td>
                     <td>
                         <div class="d-flex gap-2">
                             <button class="btn btn-sm btn-primary">Update</button>
                             <button class="btn btn-sm btn-danger btn-delete" 
-                                data-asset-id="4827391"
+                                data-asset-id="@assetsTableViewModel.AssetCn"
                                 data-bs-toggle="modal"
                                 data-bs-target="#deleteModal">
                                 🗑️ Delete
@@ -49,40 +54,8 @@
                         </div>
                     </td>
                 </tr>
-                <tr>
-                    <td>Max Mustermann</td>
-                    <td>9150732</td>
-                    <td>Lorem Ipsum dolor sit amet</td>
-                    <td>BTG Raum 317</td>
-                    <td>
-                        <div class="d-flex gap-2">
-                            <button class="btn btn-sm btn-primary">Update</button>
-                            <button class="btn btn-sm btn-danger btn-delete" 
-                                data-asset-id="9150732"
-                                data-bs-toggle="modal"
-                                data-bs-target="#deleteModal">
-                                🗑️ Delete
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Otto Normalverbraucher</td>
-                    <td>1642235</td>
-                    <td>Lorem Ipsum dolor sit amet</td>
-                    <td>BTG Raum 317</td>
-                    <td>
-                        <div class="d-flex gap-2">
-                            <button class="btn btn-sm btn-primary">Update</button>
-                            <button class="btn btn-sm btn-danger btn-delete" 
-                                data-asset-id="1642235"
-                                data-bs-toggle="modal"
-                                data-bs-target="#deleteModal">
-                                🗑️ Delete
-                            </button>
-                        </div>
-                    </td>
-                </tr>
+                }
+            }
             </tbody>
         </table>
     </div>

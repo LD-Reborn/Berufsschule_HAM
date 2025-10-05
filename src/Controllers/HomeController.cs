@@ -22,9 +22,23 @@ public class HomeController : Controller
     [Authorize]
     [HttpGet("Index")]
     [HttpGet("/")]
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        return View();
+        IEnumerable<UserModel> users = await _ldap.ListUsersAsync();
+        IEnumerable<AssetModel> assets = await _ldap.ListDeviceAsync();
+        IEnumerable<LocationModel> locations = await _ldap.ListLocationsAsync();
+        List<AssetsTableViewModel> assetsTableViewModels = [];
+        foreach (AssetModel asset in assets)
+        {
+            assetsTableViewModels.Add(new()
+            {
+                AssetCn = asset.Cn,
+                AssetName = asset.Name,
+                LocationName = asset.Location,
+                UserUID = asset.Owner?.Split('=')[1],
+            });
+        }
+        return View(new HomeIndexViewModel() { AssetsTableViewModels = assetsTableViewModels });
     }
 
     [HttpPost("Login")]

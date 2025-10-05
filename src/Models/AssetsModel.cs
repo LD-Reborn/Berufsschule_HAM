@@ -44,3 +44,11 @@ public class AssetPurchase
     public string? PurchasedAt { get; set; }
     public string? PurchasedBy { get; set; }
 }
+
+public class AssetsTableViewModel
+{
+    public string? UserUID { get; set; }
+    public required string AssetCn { get; set; }
+    public string? AssetName { get; set; }
+    public string? LocationName { get; set; }
+}

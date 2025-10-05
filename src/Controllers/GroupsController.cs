@@ -3,7 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 using Novell.Directory.Ldap;
 using Berufsschule_HAM.Models;
 using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
 
+[Authorize]
 [Route("[controller]")]
 public class GroupsController : Controller
 {

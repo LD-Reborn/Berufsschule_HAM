@@ -3,7 +3,9 @@ using Berufsschule_HAM.Models;
 using Berufsschule_HAM.Services;
 using System.Text.Json;
 using Novell.Directory.Ldap;
+using Microsoft.AspNetCore.Authorization;
 
+[Authorize]
 [Route("[controller]")]
 public class AssetsController : Controller
 {

@@ -18,9 +18,9 @@ public class LocationsController : Controller
     }
 
     [HttpGet("Index")]
-    public async Task<IEnumerable<Dictionary<string, string>>> Index()
+    public async Task<IEnumerable<LocationModel>> Index()
     {
-        IEnumerable<Dictionary<string, string>> list = await _ldap.ListLocationsAsync();
+        IEnumerable<LocationModel> list = await _ldap.ListLocationsAsync();
         return list;
     }
 

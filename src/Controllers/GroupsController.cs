@@ -45,11 +45,11 @@ public class GroupsController : Controller
     [HttpGet("Delete")]
     public async Task<bool> Delete(string uid)
     {
-        return await Task.Run(() =>
+        return await Task.Run(async () =>
         {
             try
             {
-                _ldap.DeleteGroup(uid);
+                await _ldap.DeleteGroupAsync(uid);
                 return true;
             }
             catch (Exception)

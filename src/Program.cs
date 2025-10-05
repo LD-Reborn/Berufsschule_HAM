@@ -53,8 +53,11 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseElmah();
-app.UseSwagger();
-app.UseSwaggerUI();
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 
 app.UseStaticFiles();
 app.UseRouting();
@@ -71,7 +74,8 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.MapHealthChecks("/healthz");
+app.MapHealthChecks("/healthz")
+    .RequireAuthorization();
 
 // Run migrations
 using var scope = app.Services.CreateScope();

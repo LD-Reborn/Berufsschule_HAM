@@ -108,20 +108,28 @@ public class AssetsController : Controller
     }
 
     [HttpGet("Delete")]
-    public async Task<bool> Delete(string cn)
-    {
-        if (cn is null) { return false; }
-        return await Task.Run(() =>
+    public async Task<AssetsDeleteResponseModel> Delete(string cn)
+    {        
+        AssetsDeleteResponseModel response;
+        return await Task.Run(async () =>
         {
+            if (cn is null)
+            {
+                response = new AssetsDeleteResponseModel(false, AssetsDeleteErrorEnum.CnIsNull);
+                return response;
+            }
+
             try
             {
-                _ldap.DeleteAsset(cn);
-                return true;
+                await _ldap.DeleteAssetAsync(cn);
+                response = new AssetsDeleteResponseModel(true, AssetsDeleteErrorEnum.None);
             }
-            catch (Exception)
+            catch (Exception e)
             {
-                return false;
+                response = new AssetsDeleteResponseModel(false, AssetsDeleteErrorEnum.UnableToDeleteAsset, e.Message);
             }
+
+            return response;
         });
     }
 

@@ -47,11 +47,11 @@ public class UsersController : Controller
     [HttpGet("Delete")]
     public async Task<bool> Delete(string uid)
     {
-        return await Task.Run(() =>
+        return await Task.Run(async () =>
         {
             try
             {
-                _ldap.DeleteUser(uid);
+                await _ldap.DeleteUserAsync(uid);
                 return true;
             }
             catch (Exception)

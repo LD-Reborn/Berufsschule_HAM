@@ -19,7 +19,7 @@ public class AssetsController : Controller
     }
 
     [HttpGet("Index")]
-    public async Task<IEnumerable<Dictionary<string, string>>> Index()
+    public async Task<IEnumerable<AssetModel>> Index()
     {
         var list = await _ldap.ListDeviceAsync();
         return list;

@@ -28,11 +28,11 @@ public class LocationsController : Controller
     public async Task<bool> Delete(string cn)
     {
         if (cn is null) { return false; }
-        return await Task.Run(() =>
+        return await Task.Run(async () =>
         {
             try
             {
-                _ldap.DeleteLocation(cn);
+                await _ldap.DeleteLocationAsync(cn);
                 return true;
             }
             catch (Exception)

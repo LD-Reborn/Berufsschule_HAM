@@ -22,7 +22,13 @@ public class HomeController : Controller
     [Authorize]
     [HttpGet("Index")]
     [HttpGet("/")]
-    public async Task<IActionResult> Index()
+    public ActionResult Index()
+    {
+        return View();
+    }
+
+    [HttpGet("Assets")]
+    public async Task<IActionResult> Assets()
     {
         IEnumerable<UserModel> users = await _ldap.ListUsersAsync();
         IEnumerable<AssetModel> assets = await _ldap.ListDeviceAsync();
@@ -39,6 +45,24 @@ public class HomeController : Controller
             });
         }
         return View(new HomeIndexViewModel() { AssetsTableViewModels = assetsTableViewModels });
+    }
+
+    [HttpGet("Inventory")]
+    public ActionResult Inventory()
+    {
+        return View();
+    }
+
+    [HttpGet("Locations")]
+    public ActionResult Locations()
+    {
+        return View();
+    }
+
+    [HttpGet("Users")]
+    public ActionResult Users()
+    {
+        return View();
     }
 
     [HttpPost("Login")]

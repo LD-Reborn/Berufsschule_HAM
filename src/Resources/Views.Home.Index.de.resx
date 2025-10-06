@@ -16,4 +16,10 @@
     <data name="Overview" xml:space="preserve">
         <value>Übersicht</value>
     </data>
+    <data name="Inventory asset" xml:space="preserve">
+        <value>Asset inventarisieren</value>
+    </data>
+    <data name="Create user" xml:space="preserve">
+        <value>Benutzer anlegen</value>
+    </data>
 </root>

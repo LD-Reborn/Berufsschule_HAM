@@ -37,12 +37,16 @@ public class AssetsController : Controller
     }
 
     [HttpPost("Create")]
-    public async Task<bool> Create(AssetsCreateRequestModel assetModel)
+    public async Task<AssetsResponseModel> Create(AssetsCreateRequestModel assetModel)
     {
+        AssetsResponseModel result;
         if (assetModel is null)
         {
-            _logger.LogError("Unable to create an asset because the AssetModel is null.");
-            return false;
+            result = new AssetsResponseModel(
+                successful: false,
+                exception: "Unable to create an asset because the AssetsCreateRequestModel is null.");
+
+            return result;
         }
 
         try
@@ -63,7 +67,7 @@ public class AssetsController : Controller
             if (assetModel.Location != null)
             {
                 attributeSet.Add(new LdapAttribute("l", assetModel.Location));
-            }            
+            }
             if (assetModel.Owner != null)
             {
                 var ownerDn = $"uid={assetModel.Owner}";
@@ -108,14 +112,14 @@ public class AssetsController : Controller
             }
 
             await _ldap.CreateAsset(attributeSet);
-            
-            return true;
+            result = new AssetsResponseModel(successful: true);
         }
         catch (Exception e)
         {
-            _logger.LogError($"Unable to create an asset because of the exception: {e.Message}", e);
-            return false;  
-        }       
+            result = new AssetsResponseModel(successful: false, exception: e.Message);
+        }
+
+        return result;
     }
 
     [HttpDelete("Delete")]

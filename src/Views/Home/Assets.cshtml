@@ -12,7 +12,7 @@
 
     
     <div class="mb-4 d-flex flex-wrap gap-2">
-        <button class="btn btn-outline-primary">Create asset</button>
+        <button class="btn btn-outline-primary">@T["Create asset"]</button>
     </div>
 
     
@@ -38,12 +38,12 @@
                     <td>@assetsTableViewModel.LocationName</td>
                     <td>
                         <div class="d-flex gap-2">
-                            <button class="btn btn-sm btn-primary">Update</button>
+                            <button class="btn btn-sm btn-primary">@T["Update"]</button>
                             <button class="btn btn-sm btn-danger btn-delete" 
                                 data-asset-id="@assetsTableViewModel.AssetCn"
                                 data-bs-toggle="modal"
                                 data-bs-target="#deleteModal">
-                                🗑️ Delete
+                                🗑️ @T["Delete"]
                             </button>
                         </div>
                     </td>

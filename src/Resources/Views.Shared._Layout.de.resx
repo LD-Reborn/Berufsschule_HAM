@@ -19,6 +19,15 @@
     <data name="Home" xml:space="preserve">
         <value>Startseite</value>
     </data>
+    <data name="Inventory" xml:space="preserve">
+        <value>Inventur</value>
+    </data>
+    <data name="Locations" xml:space="preserve">
+        <value>Orte</value>
+    </data>
+    <data name="Users" xml:space="preserve">
+        <value>Benutzer</value>
+    </data>
     <data name="Log out" xml:space="preserve">
         <value>Abmelden</value>
     </data>

@@ -4,6 +4,7 @@ using Berufsschule_HAM.Services;
 using System.Text.Json;
 using Novell.Directory.Ldap;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 [Authorize]
 [Route("[controller]")]
@@ -107,26 +108,26 @@ public class AssetsController : Controller
         }       
     }
 
-    [HttpGet("Delete")]
-    public async Task<AssetsDeleteResponseModel> Delete(string cn)
+    [HttpDelete("Delete")]
+    public async Task<AssetsResponseModel> Delete([BindRequired] string cn)
     {        
-        AssetsDeleteResponseModel response;
+        AssetsResponseModel response;
         return await Task.Run(async () =>
         {
             if (cn is null)
             {
-                response = new AssetsDeleteResponseModel(false, AssetsDeleteErrorEnum.CnIsNull);
+                response = new AssetsResponseModel(false, "Cn was not provided.");
                 return response;
             }
 
             try
             {
                 await _ldap.DeleteAssetAsync(cn);
-                response = new AssetsDeleteResponseModel(true, AssetsDeleteErrorEnum.None);
+                response = new AssetsResponseModel(true);
             }
             catch (Exception e)
             {
-                response = new AssetsDeleteResponseModel(false, AssetsDeleteErrorEnum.UnableToDeleteAsset, e.Message);
+                response = new AssetsResponseModel(false, e.Message);
             }
 
             return response;

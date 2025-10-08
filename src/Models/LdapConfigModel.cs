@@ -13,4 +13,5 @@ public class LdapConfig
     public string UsersOu { get; set; } = "ou=users";
     public string GroupsOu { get; set; } = "ou=groups";
     public string MigrationsOu { get; set; } = "ou=migrations";
+    public int ConnectionRetryCount { get; set; } = 10;
 }

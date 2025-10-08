@@ -58,7 +58,7 @@
 Ziel dieses Projekts ist die Entwicklung eines webbasierten Hardware-Asset-Management-Tools für die IT-Abteilung der Firma WalhöferGbR.
 Das System soll firmeneigene Hardware zentral verwalten, LDAP-Daten integrieren und relevante Informationen erfassen und pflegen.
 
-Die Entwicklung erfolgt inkrementell und iterativ nach agilen Prinzipien (Scrum).
+Die Entwicklung erfolgt inkrementell und iterativ nach agilen Prinzipien.
 Das Projektteam liefert funktionsfähige Zwischenversionen (Increment) in kurzen Sprints (2–3 Wochen) aus.
 Änderungswünsche und Prioritäten werden gemeinsam mit dem Product Owner abgestimmt.
 
@@ -195,7 +195,6 @@ Rollen werden über LDAP-Gruppen abgebildet.
 - **Epic:** Agile Beschreibung von Anforderungen aus Nutzersicht
 - **Sprint:** Kurzer Entwicklungszyklus (2-3 Wochen)
 - **Product Owner:** Verantwortlicher des Kunden für Priorisierung
-- **Scrum:** Vorgehensmodell des Projektmanagements
 - **Increment** Funktional lauffähige Softwareversion nach einem Sprint
 - **Asset:** Hardwaregerät (PC, Laptop, Monitor, Drucker, Smartphone)
 - **LDAP:** Lightweight Directory Access Protocol, zentrale Datenhaltung für Nutzer und Geräte
@@ -208,4 +207,4 @@ Rollen werden über LDAP-Gruppen abgebildet.
 | Name            | Funktion      | Unterschrift | Datum |
 | --------------- | ------------- | ------------ | ----- |
 | Jochen Walhöfer | Auftraggeber  |              |       |
-| Lucretia Dietz  | Scrum Master / Projektleiterin |              |       |
+| Lucretia Dietz  | Projektleiterin |              |       |

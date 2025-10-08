@@ -185,7 +185,7 @@ Rollen werden über LDAP-Gruppen abgebildet.
 - **Gesamtbudget:** 40.000 €
 - **Sprintdauer:** 2 Wochen €
 - **Geplante Laufzeit:** 4 Sprints €
-- **Review-Meetings:** Nach jedem Sprint €
+- **Review-Meetings:** Nach jedem Sprint
 - **Zieltermin:** 01.12.2025
 - Entwicklungsaufwand in enger Abstimmung mit der IT-Abteilung
 

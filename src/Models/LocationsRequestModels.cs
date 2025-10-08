@@ -1,10 +1,12 @@
 namespace Berufsschule_HAM.Models;
 
+public class LocationsCreateRequestModel
+{
+    public required LocationsDescription LocationsDescription { get; set; }
+}
+
 public class LocationsModifyRequestModel
 {
-    public required string Cn { get; set; }
-    public string? NewCn { get; set; } = null;
-    public LocationsDescription? Description { get; set; } = null;
-    public string? Location { get; set; } = null;
-    public string? Street { get; set; } = null;
+    public required string Location { get; set; }
+    public required LocationsDescription Description { get; set; }
 }

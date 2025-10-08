@@ -25,8 +25,6 @@ public partial class LdapService : IDisposable
     {
         if (!_conn.Connected)
         {
-            Console.WriteLine(_opts.Host);
-            Console.WriteLine(_opts.Port);
             try
             {
                 await _conn.ConnectAsync(_opts.Host, _opts.Port);

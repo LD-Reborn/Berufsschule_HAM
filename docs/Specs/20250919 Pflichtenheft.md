@@ -76,11 +76,14 @@ Das Projektteam liefert funktionsfähige Zwischenversionen (Increment) in kurzen
 Epic 1:
 - Schreibender und lesender Zugriff auf LDAP, inklusive Schemaerweiterung
 - Einfache Übersichtsseiten („alle Geräte pro Nutzer“)
+
 Epic 2:
 - Assets anlegen, bearbeiten und löschen
 - Assets zu Nutzern zuordnen
+
 Epic 3:
 - Suchen und Filtern von Assets
+
 Epic 4:
 - Inventarisierung von Geräten (durch Inventarisierer)
 - Rollenverwaltung über LDAP-Gruppen

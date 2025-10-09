@@ -165,7 +165,7 @@ Rollen werden über LDAP-Gruppen abgebildet.
 ---
 
 ## 10. Setup, Support & Lizenz
-- Installation und Abnahme erfolgen gemeinsam mit dem Product4 Owner (max. 4 Stunden).
+- Installation und Abnahme erfolgen gemeinsam mit dem Product Owner (max. 4 Stunden).
 - Nach Projektabschluss erfolgt keine dauerhafte Betreuung (siehe MIT-Lizenz).
 - Die Software wird mit der MIT Lizenz geliefert.
 - Support während der Projektlaufzeit im Rahmen des Sprints.
@@ -186,8 +186,8 @@ Rollen werden über LDAP-Gruppen abgebildet.
 ## 12. Budget- und Zeitplanung
 
 - **Gesamtbudget:** 40.000 €
-- **Sprintdauer:** 2 Wochen €
-- **Geplante Laufzeit:** 4 Sprints €
+- **Sprintdauer:** 2 Wochen
+- **Geplante Laufzeit:** 4 Sprints
 - **Review-Meetings:** Nach jedem Sprint
 - **Zieltermin:** 01.12.2025
 - Entwicklungsaufwand in enger Abstimmung mit der IT-Abteilung

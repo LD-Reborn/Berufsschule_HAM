@@ -14,6 +14,7 @@
 | **Version:**                    | 3.0                            |
 | **Projektlaufzeit:**            | 09.10.2025 - 01.12.2025        |
 | **Budget:**                     | 40.000 €                       |
+
 **Kontaktperson Kunde:**
 - Name: Jochen Walhöfer
 - Abteilung: IT-Abteilung

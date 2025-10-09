@@ -109,7 +109,7 @@ Erweiterungen am LDAP-Schema werden nach Sprintplanung umgesetzt.
 | Rolle           | Rechte                                |
 | --------------- | ------------------------------------- |
 | Admin           | Vollzugriff, Rollenverwaltung         |
-| Inventarisierer | Geräte inventarisieren und bearbeiten |
+| Inventaristen   | Geräte inventarisieren und bearbeiten |
 | Nur-Lesen       | Nur Ansicht                           |
 
 Rollen werden über LDAP-Gruppen abgebildet.

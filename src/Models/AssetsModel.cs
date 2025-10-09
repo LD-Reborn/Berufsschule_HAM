@@ -34,6 +34,9 @@ public class AssetModel
 public class AssetDescription
 {
     public string? Type { get; set; }
+    public string? Make { get; set; }
+    public string? Model { get; set; }
+    public Dictionary<string, string>? Attributes { get; set; }
     public AssetPurchase? Purchase { get; set; }
 }
 

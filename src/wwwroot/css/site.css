@@ -35,3 +35,9 @@ body {
   margin: 1rem 0 1rem 0;
   padding: 2rem 4rem 2rem 4rem;
 }
+
+.user-icon {
+  width: 2rem;
+  height: 2rem;
+  float: right;
+}

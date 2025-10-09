@@ -12,40 +12,38 @@ using Microsoft.AspNetCore.Mvc.ModelBinding;
 public class AssetsController : Controller
 {
     private readonly LdapService _ldap;
-    private readonly ILogger<AssetsController> _logger;
 
     public AssetsController(LdapService ldap, ILogger<AssetsController> logger)
     {
         _ldap = ldap ?? throw new ArgumentNullException(nameof(ldap));
-        _logger = logger;
     }
 
     [HttpGet("GetAll")]
-    public async Task<AssetsIndexResponseModel> GetAllAssetModelAsync()
+    public async Task<AssetsResponseModel> GetAllAssetModelAsync()
     {
-        AssetsIndexResponseModel result;
+        AssetsResponseModel result;
         try
         {
             var assetList = await _ldap.ListDeviceAsync();
-            result = new AssetsIndexResponseModel(successful: true, assetsModel: assetList);
+            result = new AssetsResponseModel(successful: true, assetsModels: assetList);
         }
         catch (Exception e)
         {
-            result = new AssetsIndexResponseModel(successful: false, exception: e.Message);
+            result = new AssetsResponseModel(successful: false, exception: e.Message);
         }
         
         return result;
     }
 
     [HttpPost("Create")]
-    public async Task<AssetsCreateResponseModel> Create(AssetsCreateRequestModel assetModel)
+    public async Task<GeneralResponseModel> Create(AssetsModel assetModel)
     {
-        AssetsCreateResponseModel result;
+        GeneralResponseModel result;
         if (assetModel is null)
         {
-            result = new AssetsCreateResponseModel(
+            result = new GeneralResponseModel(
                 successful: false,
-                exception: "Unable to create an asset because the AssetsCreateRequestModel is null.");
+                exception: "Unable to create an asset because the AssetsModel is null.");
 
             return result;
         }
@@ -84,49 +82,40 @@ public class AssetsController : Controller
             }
 
             await _ldap.CreateAsset(attributeSet);
-            result = new AssetsCreateResponseModel(successful: true);
+            result = new GeneralResponseModel(successful: true);
         }
         catch (Exception e)
         {
-            result = new AssetsCreateResponseModel(successful: false, exception: e.Message);
+            result = new GeneralResponseModel(successful: false, exception: e.Message);
         }
 
         return result;
     }
 
     [HttpDelete("Delete")]
-    public async Task<AssetsDeleteResponseModel> Delete([BindRequired] string cn)
+    public async Task<GeneralResponseModel> Delete([BindRequired] string cn)
     {        
-        AssetsDeleteResponseModel response;
-        return await Task.Run(async () =>
+        GeneralResponseModel response;
+        try
         {
-            if (cn is null)
-            {
-                response = new AssetsDeleteResponseModel(successful: false, exception: "Cn was not provided.");
-                return response;
-            }
+            await _ldap.DeleteAssetAsync(cn);
+            response = new GeneralResponseModel(true);
+        }
+        catch (Exception e)
+        {
+            response = new GeneralResponseModel(successful: false, exception: e.Message);
+        }
 
-            try
-            {
-                await _ldap.DeleteAssetAsync(cn);
-                response = new AssetsDeleteResponseModel(true);
-            }
-            catch (Exception e)
-            {
-                response = new AssetsDeleteResponseModel(successful: false, exception: e.Message);
-            }
-
-            return response;
-        });
+        return response;
     }
 
     [HttpPatch("Update")]
-    public async Task<AssetsUpdateResponseModel> Update(AssetsModifyRequestModel requestModel)
+    public async Task<GeneralResponseModel> Update(AssetsModifyRequestModel requestModel)
     {
-        AssetsUpdateResponseModel result;
+        GeneralResponseModel result;
         if (requestModel is null)
         {
-            result = new AssetsUpdateResponseModel(
+            result = new GeneralResponseModel(
                 successful: false,
                 exception: "Unable to update an asset because the AssetsModifyRequestModel is null");
 
@@ -159,17 +148,17 @@ public class AssetsController : Controller
             }
             if (requestModel.Description is not null)
             {
-                AssetModel? asset = null;
+                AssetsModel? asset = null;
                 asset = await _ldap.GetAssetByCnAsync(cn);
                 AttributesHelper.UpdateNonNullProperties(requestModel.Description, asset.Description);
                 await _ldap.UpdateAsset(cn, "description", JsonSerializer.Serialize(requestModel.Description));
             }
 
-            result = new AssetsUpdateResponseModel(successful: true);
+            result = new GeneralResponseModel(successful: true);
         }
         catch (Exception e)
         {
-            result = new AssetsUpdateResponseModel(successful: false, exception: e.Message);
+            result = new GeneralResponseModel(successful: false, exception: e.Message);
         }
         
         return result;

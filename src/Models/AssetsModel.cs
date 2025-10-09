@@ -3,7 +3,7 @@ namespace Berufsschule_HAM.Models;
 using System.Text.Json;
 using Berufsschule_HAM.Exceptions;
 
-public class AssetModel
+public class AssetsModel
 {
     public required string Cn { get; set; }
     public string? SerialNumber { get; set; }
@@ -12,7 +12,7 @@ public class AssetModel
     public string? Owner { get; set; }
     public string? Name { get; set; }
 
-    public AssetModel(Dictionary<string, string> ldapData)
+    public AssetsModel(Dictionary<string, string> ldapData)
     {
         Cn = ldapData.GetValueOrDefault("cn") ?? throw new AssetModelConfigurationException();
         SerialNumber = ldapData.GetValueOrDefault("serialNumber");

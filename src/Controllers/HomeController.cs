@@ -31,10 +31,10 @@ public class HomeController : Controller
     public async Task<IActionResult> Assets()
     {
         IEnumerable<UserModel> users = await _ldap.ListUsersAsync();
-        IEnumerable<AssetModel> assets = await _ldap.ListDeviceAsync();
+        IEnumerable<AssetsModel> assets = await _ldap.ListDeviceAsync();
         IEnumerable<LocationModel> locations = await _ldap.ListLocationsAsync();
         List<AssetsTableViewModel> assetsTableViewModels = [];
-        foreach (AssetModel asset in assets)
+        foreach (AssetsModel asset in assets)
         {
             assetsTableViewModels.Add(new()
             {

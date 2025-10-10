@@ -26,3 +26,11 @@ public class LocationsDescription
     public string? RoomNumber { get; set; }
     public string? Seat { get; set; }
 }
+
+public class LocationTableViewModel
+{
+    public required string LocationID { get; set; }
+    public required string LocationName { get; set; }
+    public required string RoomNumber { get; set; }
+    public required string Seat { get; set; }
+}

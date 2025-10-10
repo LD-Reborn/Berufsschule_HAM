@@ -38,7 +38,7 @@ public class AssetsController : Controller
     }
 
     [HttpPost("Create")]
-    public async Task<AssetsCreateResponseModel> Create(AssetsCreateRequestModel assetModel)
+    public async Task<AssetsCreateResponseModel> Create([FromBody]AssetsCreateRequestModel assetModel)
     {
         AssetsCreateResponseModel result;
         if (assetModel is null)

@@ -1,0 +1,23 @@
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2016    65.329201/s
+    checks_succeeded...: 100.00% 2016 out of 2016
+    checks_failed......: 0.00%   0 out of 2016
+
+    ✓ authorized request succeeded
+
+    HTTP
+    http_req_duration..............: avg=13.38ms min=4.54ms med=11.01ms max=993.51ms p(90)=18.27ms p(95)=21.24ms
+      { expected_response:true }...: avg=13.38ms min=4.54ms med=11.01ms max=993.51ms p(90)=18.27ms p(95)=21.24ms
+    http_req_failed................: 0.00%  0 out of 4044
+    http_reqs......................: 4044   131.047267/s
+
+    EXECUTION
+    iteration_duration.............: avg=27.16ms min=14.2ms med=20.91ms max=1s       p(90)=34ms    p(95)=38.13ms
+    iterations.....................: 2016   65.329201/s
+    vus............................: 16     min=16        max=16
+    vus_max........................: 16     min=16        max=16
+
+    NETWORK
+    data_received..................: 73 MB  2.4 MB/s
+    data_sent......................: 2.0 MB 66 kB/s

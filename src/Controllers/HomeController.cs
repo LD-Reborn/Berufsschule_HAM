@@ -88,7 +88,14 @@ public class HomeController : Controller
                 Workplace = user.Description?.Workplace ?? ""
             });
         }
-        return View(new UsersIndexViewModel() { UserTableViewModels = UserTableViewModels });    }
+        return View(new UsersIndexViewModel() { UserTableViewModels = UserTableViewModels });
+    }
+
+    [HttpGet("Groups")]
+    public async Task<ActionResult> GroupsAsync()
+    {
+        return View(); // TODO: Add viewmodel
+    }
 
     [HttpPost("Login")]
     public async Task<ActionResult> Login(string username, string password)

@@ -84,7 +84,7 @@ public class AssetsController : Controller
     }
     
     [HttpGet("Get")]
-    public async Task<AssetResponseModel> GetAssetModelAsync(string Cn)
+    public async Task<AssetResponseModel> GetAssetModelAsync([BindRequired] string Cn)
     {
         AssetResponseModel result;
         try

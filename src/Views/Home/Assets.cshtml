@@ -12,7 +12,9 @@
 
     
     <div class="mb-4 d-flex flex-wrap gap-2">
-        <button class="btn btn-outline-primary">@T["Create asset"]</button>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createAssetModal">
+            @T["Create asset"]
+        </button>
     </div>
 
     
@@ -20,11 +22,11 @@
         <table class="table table-striped align-middle">
             <thead>
                 <tr>
-                    <th>User</th>
-                    <th>Asset ID</th>
-                    <th>Asset Name</th>
-                    <th>Location</th>
-                    <th>Action</th>
+                    <th>@T["Owner"]</th>
+                    <th>@T["Asset ID"]</th>
+                    <th>@T["Asset Name"]</th>
+                    <th>@T["Location"]</th>
+                    <th>@T["Action"]</th>
                 </tr>
             </thead>
             <tbody>
@@ -38,12 +40,17 @@
                     <td>@assetsTableViewModel.LocationName</td>
                     <td>
                         <div class="d-flex gap-2">
-                            <button class="btn btn-sm btn-primary">@T["Update"]</button>
+                            <button class="btn btn-sm btn-warning btn-update"
+                                data-asset-id="@assetsTableViewModel.AssetCn"
+                                data-bs-toggle="modal"
+                                data-bs-target="#updateAssetModal">
+                                @T["Update"]
+                            </button>
                             <button class="btn btn-sm btn-danger btn-delete" 
                                 data-asset-id="@assetsTableViewModel.AssetCn"
                                 data-bs-toggle="modal"
                                 data-bs-target="#deleteModal">
-                                🗑️ @T["Delete"]
+                                @T["Delete"]
                             </button>
                         </div>
                     </td>
@@ -78,6 +85,32 @@
 
 
 <script>
+    function createToastContainer() {
+        const container = document.createElement('div');
+        container.id = 'toastContainer';
+        container.className = 'toast-container position-fixed bottom-0 end-0 p-3';
+        document.body.appendChild(container);
+        return container;
+    }
+
+    // Simple toast helper
+    function showToast(message, type) {
+        const toastContainer = document.getElementById('toastContainer') || createToastContainer();
+        const toast = document.createElement('div');
+        toast.className = `toast align-items-center text-white bg-${type} border-0`;
+        toast.role = 'alert';
+        toast.innerHTML = `
+            <div class="d-flex">
+                <div class="toast-body">${message}</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        `;
+        toastContainer.appendChild(toast);
+        const bsToast = new bootstrap.Toast(toast, { delay: 3000 });
+        bsToast.show();
+        toast.addEventListener('hidden.bs.toast', () => toast.remove());
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         const deleteModal = document.getElementById('deleteModal');
         let currentButton = null; // The delete button that opened the modal
@@ -104,7 +137,7 @@
 
             try {
                 const response = await fetch(url, {
-                    method: 'GET',
+                    method: 'DELETE',
                     headers: {
                         'Content-Type': 'application/json',
                         'Accept': 'application/json'
@@ -126,80 +159,434 @@
 
                     showToast('Asset deleted successfully', 'success');
                 } else {
-                    showToast(`❌ ${result.reason}: ${result.exception || 'Unknown error'}`, 'danger');
+                    showToast(`${result.reason}: ${result.exception || 'Unknown error'}`, 'danger');
                 }
             } catch (error) {
                 console.error(error);
                 showToast('Error contacting server', 'danger');
             }
         });
-
-        // Simple toast helper
-        function showToast(message, type) {
-            const toastContainer = document.getElementById('toastContainer') || createToastContainer();
-            const toast = document.createElement('div');
-            toast.className = `toast align-items-center text-white bg-${type} border-0`;
-            toast.role = 'alert';
-            toast.innerHTML = `
-                <div class="d-flex">
-                    <div class="toast-body">${message}</div>
-                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-                </div>
-            `;
-            toastContainer.appendChild(toast);
-            const bsToast = new bootstrap.Toast(toast, { delay: 3000 });
-            bsToast.show();
-            toast.addEventListener('hidden.bs.toast', () => toast.remove());
-        }
-
-        function createToastContainer() {
-            const container = document.createElement('div');
-            container.id = 'toastContainer';
-            container.className = 'toast-container position-fixed bottom-0 end-0 p-3';
-            document.body.appendChild(container);
-            return container;
-        }
     });
 </script>
-@* <script>
+
+<!-- Asset Create Modal -->
+<div class="modal fade" id="createAssetModal" tabindex="-1" aria-labelledby="createAssetModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="createAssetModalLabel">@T["Create Asset"]</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form id="createAssetForm">
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <!-- Basic Info -->
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Asset ID (Cn)"] *</label>
+                            <input type="text" class="form-control" name="Cn" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Name"]</label>
+                            <input type="text" class="form-control" name="Name" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Location"]</label>
+                            <input type="text" class="form-control" name="Location" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Owner"]</label>
+                            <input type="text" class="form-control" name="Owner" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Serial Number"]</label>
+                            <input type="text" class="form-control" name="SerialNumber" />
+                        </div>
+
+                        <hr class="my-3" />
+
+                        <!-- Description Section -->
+                        <h6 class="fw-bold">@T["Description"]</h6>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Type"]</label>
+                            <input type="text" class="form-control" name="Description.Type" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Make"]</label>
+                            <input type="text" class="form-control" name="Description.Make" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Model"]</label>
+                            <input type="text" class="form-control" name="Description.Model" />
+                        </div>
+
+
+                        <!-- Attributes Section -->
+                        <div class="col-12 mt-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="fw-bold mb-0">@T["Attributes"]</h6>
+                            </div>
+                            <div id="attributesContainer" class="d-flex flex-column gap-2">
+                                <!-- Dynamic attribute rows will appear here -->
+                            </div>
+                            <button type="button" class="btn btn-sm btn-success mt-3" id="addAttributeBtn">
+                                ➕ @T["Add Attribute"]
+                            </button>
+                        </div>
+
+                        <hr class="my-3" />
+
+                        <!-- Purchase Info -->
+                        <h6 class="fw-bold">@T["Purchase Information"]</h6>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Purchase Date"]</label>
+                            <input type="date" class="form-control" name="Description.Purchase.PurchaseDate" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Purchase Value"]</label>
+                            <input type="text" class="form-control" name="Description.Purchase.PurchaseValue" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Purchased At"]</label>
+                            <input type="text" class="form-control" name="Description.Purchase.PurchaseAt" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Purchased By"]</label>
+                            <input type="text" class="form-control" name="Description.Purchase.PurchaseBy" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
+                    <button type="submit" class="btn btn-primary">@T["Create"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script>
     document.addEventListener('DOMContentLoaded', () => {
-        alert("DEBUG@1");
-        const deleteModal = document.getElementById('deleteModal');
-        deleteModal.addEventListener('show.bs.modal', event => {
-            alert("DEBUG@2");
-            const button = event.relatedTarget; // Button that triggered the modal
-            const assetId = button.getAttribute('data-asset-id');
-            const assetName = button.getAttribute('data-asset-name');
+        const attributesContainer = document.getElementById('attributesContainer');
+        const addAttributeBtn = document.getElementById('addAttributeBtn');
 
-            // Update modal content
-            deleteModal.querySelector('#assetId').textContent = assetId;
-            deleteModal.querySelector('#assetName').textContent = assetName;
+        addAttributeBtn.addEventListener('click', () => {
+            const row = document.createElement('div');
+            row.className = 'd-flex gap-2 align-items-center attribute-row';
+            row.innerHTML = `
+                <input type="text" class="form-control" placeholder="Attribute name" data-attr-name />
+                <input type="text" class="form-control" placeholder="Attribute value" data-attr-value />
+                <button type="button" class="btn btn-danger btn-sm btn-remove-attribute">✖</button>
+            `;
+            attributesContainer.appendChild(row);
+        });
 
-            // Set the form action dynamically
-            const form = deleteModal.querySelector('#deleteForm');
-            form.action = `/Assets/Delete/${assetId}`; // <-- adjust controller/action as needed
+        attributesContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('btn-remove-attribute')) {
+                e.target.closest('.attribute-row').remove();
+            }
+        });
+
+        const createForm = document.getElementById('createAssetForm');
+        const originalHandler = createForm.onsubmit;
+        createForm.addEventListener('submit', (e) => {
+            const formData = new FormData(createForm);
+            const jsonData = {};
+
+            for (const [key, value] of formData.entries()) {
+                if (!value) continue;
+                const keys = key.split('.');
+                let target = jsonData;
+                for (let i = 0; i < keys.length - 1; i++) {
+                    target[keys[i]] = target[keys[i]] || {};
+                    target = target[keys[i]];
+                }
+                target[keys[keys.length - 1]] = value;
+            }
+
+            const attributes = {};
+            document.querySelectorAll('#attributesContainer .attribute-row').forEach(row => {
+                const name = row.querySelector('[data-attr-name]').value.trim();
+                const value = row.querySelector('[data-attr-value]').value.trim();
+                if (name) attributes[name] = value;
+            });
+
+            if (Object.keys(attributes).length > 0) {
+                jsonData.Description = jsonData.Description || {};
+                jsonData.Description.Attributes = attributes;
+            }
+
+            e.preventDefault();
+
+            fetch('/Assets/Create', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(jsonData)
+            })
+            .then(res => res.json())
+            .then(result => {
+                const createModalEl = document.getElementById('createAssetModal');
+                if (result.success) {
+                    bootstrap.Modal.getInstance(createModalEl).hide();
+                    createForm.reset();
+                    attributesContainer.innerHTML = '';
+                    showToast('Asset created successfully', 'success');
+                } else {
+                    showToast(`${result.reason || 'Error creating asset'}`, 'danger');
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                showToast('Error contacting server', 'danger');
+            });
         });
     });
-</script> *@
+</script>
 
-<!-- 
 
-In case someone wants to reread this:
+<div class="modal fade" id="updateAssetModal" tabindex="-1" aria-labelledby="updateAssetModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="updateAssetModalLabel">@T["Update Asset"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
 
-<div class="text-center">
-    <h1 class="display-4">Crashcourse zu "MVC"</h1>
-    <p>Die HTML, die grad gerendert wird, liegt in /Views/Home/ - dort sollte auch das Login später rein (bspw. als Login.cshtml)</p>
-    <p>Die Web-App folgt der MVC Struktur. D.h. man hat ein Model, ein View und einen Controller. (Wobei dieses View hier hat kein Model. Ist also mehr oder weniger optional.)</p>
-    <h2>McDonalds Vergleich:</h2>
-    <p>Der Controller ist der Kassierer; der nimmt die Informationen entgegen, verarbeitet diese und setzt eine Bestellnotiz zusammen.</p>
-    <p>Das Model ist die Bestellnotiz, die zur Küche weitergegeben wird mit den Informationen, wie es zubereitet werden muss.</p>
-    <p>Der View ist der Angestellte, der die Burger zusammensetzt; er kocht nichts und macht nichts groß kompliziertes, sondern tut nur die Teile in den Burger und gibt das Ergebnis zum Kassierer (d.h. Controller).</p>
-    <h2>Normale Erklärung:</h2>
-    <p>Ein Controller ist zwingend erforderlich und stellt den Endpoint unter einer Route bereit (d.h. das, was man im Browser eingibt, bspw. "/Home/Index")</p>
-    <p>Im Controller von diesem View ("/Controllers/HomeControllers.cs") findet man ein simples "return View();", was dafür sorgt, dass einfach diese .cshtml returned wird.</p>
-    <p>("Warum diese .cshtml?" - Bestimmt er selber anhand der Controller Route. Die Controller Route setzt er zusammen aus dem Namen der Klasse (wenn oberhalb der Klasse "[Route("[controller]")]" steht) und dem, was man vor eine Methode schreibt, bspw. "[HttpGet("Index")]" -> "/Home/Index" und "[HttpGet("/")]" -> "/".)</p>
-    <p>Wenn man Informationen vom Controller an das View übergeben will, tut man das mit einem Model; bspw. "return View(new AssetViewModel { cn = assetName, id = assetId });" </p>
-    <p>Ein Model ist ganz einfach eine Klasse, wie man sie kennt.</p>
-    <p>Logik kommt in den Controller und das HTML kommt in das View (... in der Praxis kommt ins View öfters mal auch bissl mehr Logik rein. Lässt sich nicht verhindern.)</p>
+            <form id="updateAssetForm">
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <!-- Same fields as in Create -->
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Asset ID (Cn)"] *</label>
+                            <input type="text" class="form-control" name="Cn" readonly />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Name"]</label>
+                            <input type="text" class="form-control" name="Name" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Location"]</label>
+                            <input type="text" class="form-control" name="Location" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Owner"]</label>
+                            <input type="text" class="form-control" name="Owner" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Serial Number"]</label>
+                            <input type="text" class="form-control" name="SerialNumber" />
+                        </div>
+
+                        <hr class="my-3" />
+
+                        <h6 class="fw-bold">@T["Description"]</h6>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Type"]</label>
+                            <input type="text" class="form-control" name="Description.Type" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Make"]</label>
+                            <input type="text" class="form-control" name="Description.Make" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Model"]</label>
+                            <input type="text" class="form-control" name="Description.Model" />
+                        </div>
+
+                        <div class="col-12 mt-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="fw-bold mb-0">@T["Attributes"]</h6>
+                            </div>
+                            <div id="updateAttributesContainer" class="d-flex flex-column gap-2"></div>
+                            <button type="button" class="btn btn-sm btn-success mt-3" id="updateAddAttributeBtn">
+                                ➕ @T["Add Attribute"]
+                            </button>
+                        </div>
+
+                        <hr class="my-3" />
+
+                        <h6 class="fw-bold">@T["Purchase Information"]</h6>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Purchase Date"]</label>
+                            <input type="date" class="form-control" name="Description.Purchase.PurchaseDate" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Purchase Value"]</label>
+                            <input type="text" class="form-control" name="Description.Purchase.PurchaseValue" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Purchased At"]</label>
+                            <input type="text" class="form-control" name="Description.Purchase.PurchaseAt" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">@T["Purchased By"]</label>
+                            <input type="text" class="form-control" name="Description.Purchase.PurchaseBy" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
+                    <button type="submit" class="btn btn-warning">@T["Save Changes"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
--->
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const updateButtons = document.querySelectorAll('.btn-update');
+    const updateModal = document.getElementById('updateAssetModal');
+    const updateForm = document.getElementById('updateAssetForm');
+    const updateAttributesContainer = document.getElementById('updateAttributesContainer');
+    const addAttrBtn = document.getElementById('updateAddAttributeBtn');
+
+    addAttrBtn.addEventListener('click', () => {
+        const row = document.createElement('div');
+        row.className = 'd-flex gap-2 align-items-center attribute-row';
+        row.innerHTML = `
+            <input type="text" class="form-control" placeholder="Attribute name" data-attr-name />
+            <input type="text" class="form-control" placeholder="Attribute value" data-attr-value />
+            <button type="button" class="btn btn-danger btn-sm btn-remove-attribute">✖</button>
+        `;
+        updateAttributesContainer.appendChild(row);
+    });
+
+    updateAttributesContainer.addEventListener('click', e => {
+        if (e.target.classList.contains('btn-remove-attribute')) {
+            e.target.closest('.attribute-row').remove();
+        }
+    });
+
+    updateModal.addEventListener('show.bs.modal', async event => {
+        const button = event.relatedTarget;
+        const assetId = button.getAttribute('data-asset-id');
+
+        updateAttributesContainer.innerHTML = '';
+        updateForm.reset();
+
+        try {
+            const response = await fetch(`/Assets/Get?cn=${assetId}`);
+            const responseJson = await response.json();
+            const asset = responseJson.assetsModel;
+            
+            for (const [key, value] of Object.entries(asset)) {
+                const input = updateForm.querySelector(`[name="${key}"]`);
+                if (input) input.value = value;
+            }
+            console.log("responseJson:");
+            console.log(responseJson);
+            console.log("asset:");
+            console.log(asset);
+
+            // Handle nested description fields
+            if (asset.Description) {
+                for (const [descKey, descVal] of Object.entries(asset.Description)) {
+                    const field = updateForm.querySelector(`[name="Description.${descKey}"]`);
+                    if (field && typeof descVal === 'string') field.value = descVal;
+                }
+
+                // Attributes
+                if (asset.Description.Attributes) {
+                    for (const [attrName, attrValue] of Object.entries(asset.Description.Attributes)) {
+                        const row = document.createElement('div');
+                        row.className = 'd-flex gap-2 align-items-center attribute-row';
+                        row.innerHTML = `
+                            <input type="text" class="form-control" value="${attrName}" data-attr-name />
+                            <input type="text" class="form-control" value="${attrValue}" data-attr-value />
+                            <button type="button" class="btn btn-danger btn-sm btn-remove-attribute">✖</button>
+                        `;
+                        updateAttributesContainer.appendChild(row);
+                    }
+                }
+
+                // Purchase info
+                if (asset.Description.Purchase) {
+                    for (const [pKey, pValue] of Object.entries(asset.Description.Purchase)) {
+                        const field = updateForm.querySelector(`[name="Description.Purchase.${pKey}"]`);
+                        if (field) field.value = pValue;
+                    }
+                }
+            }
+        } catch (err) {
+            console.error(err);
+            showToast('Error loading asset data', 'danger');
+        }
+    });
+
+    updateForm.addEventListener('submit', async e => {
+        e.preventDefault();
+
+        const formData = new FormData(updateForm);
+        const jsonData = {};
+        console.log("DEBUG@1");
+        console.log(jsonData);
+        for (const [key, value] of formData.entries()) {
+            console.log("DEBUG@1.1");
+            console.log(key);
+            console.log(value);
+            if (!value) continue;
+            const keys = key.split('.');
+            let target = jsonData;
+            for (let i = 0; i < keys.length - 1; i++) {
+                target[keys[i]] = target[keys[i]] || {};
+                target = target[keys[i]];
+            }
+            target[keys[keys.length - 1]] = value;
+        }
+        console.log("DEBUG@2");
+        console.log(jsonData);
+
+        const attributes = {};
+        document.querySelectorAll('#updateAttributesContainer .attribute-row').forEach(row => {
+            const name = row.querySelector('[data-attr-name]').value.trim();
+            const value = row.querySelector('[data-attr-value]').value.trim();
+            if (name) attributes[name] = value;
+        });
+
+        if (Object.keys(attributes).length > 0) {
+            jsonData.Description = jsonData.Description || {};
+            jsonData.Description.Attributes = attributes;
+        }
+
+        try {
+            const response = await fetch('/Assets/Update', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(jsonData)
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                bootstrap.Modal.getInstance(updateModal).hide();
+                showToast('Asset updated successfully', 'success');
+
+                // Optionally refresh the row
+                const row = [...document.querySelectorAll('tr')]
+                    .find(r => r.querySelector(`[data-asset-id="${jsonData.Cn}"]`));
+                if (row) {
+                    row.children[0].textContent = jsonData.Owner || '';
+                    row.children[1].textContent = jsonData.Cn || '';
+                    row.children[2].textContent = jsonData.Name || '';
+                    row.children[3].textContent = jsonData.Location || '';
+                }
+            } else {
+                showToast(result.reason || 'Error updating asset', 'danger');
+            }
+        } catch (err) {
+            console.error(err);
+            showToast('Error contacting server', 'danger');
+        }
+    });
+});
+</script>

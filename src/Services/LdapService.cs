@@ -189,6 +189,15 @@ public partial class LdapService : IDisposable
         devices.ToList().ForEach(x => models.Add(new AssetsModel(x) {Cn = x["cn"]}));        
         return models;
     }
+    
+    public async Task<AssetModel> ListDeviceAsync(string Cn)
+    {
+        IEnumerable<Dictionary<string, string>> devices = await ListObjectBy(AssetsBaseDn, $"(objectClass=device)", AssetsAttributes);
+        Dictionary<string, string> entry = devices.ToList().First(x => x.GetValueOrDefault("cn") != null && x["cn"] == Cn);
+        AssetModel model = new(entry) { Cn = entry["cn"] };
+        
+        return model;
+    }
 
     public async Task CreateUser(string uid, LdapAttributeSet attributeSet)
     {

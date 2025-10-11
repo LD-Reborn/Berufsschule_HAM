@@ -16,6 +16,41 @@ public class AssetsController : Controller
     public AssetsController(LdapService ldap, ILogger<AssetsController> logger)
     {
         _ldap = ldap ?? throw new ArgumentNullException(nameof(ldap));
+        _logger = logger;
+    }
+
+    [HttpGet("Get")]
+    public async Task<AssetsGetResponseModel> GetAllAssetModelAsync(string Cn)
+    {
+        AssetsGetResponseModel result;
+        try
+        {
+            var assetList = await _ldap.ListDeviceAsync(Cn);
+            result = new AssetsGetResponseModel(successful: true, assetModel: assetList);
+        }
+        catch (Exception e)
+        {
+            result = new AssetsGetResponseModel(successful: false, exception: e.Message);
+        }
+        
+        return result;
+    }
+
+    [HttpGet("GetAll")]
+    public async Task<AssetsGetAllResponseModel> GetAllAssetModelAsync()
+    {
+        AssetsGetAllResponseModel result;
+        try
+        {
+            var assetList = await _ldap.ListDeviceAsync();
+            result = new AssetsGetAllResponseModel(successful: true, assetsModel: assetList);
+        }
+        catch (Exception e)
+        {
+            result = new AssetsGetAllResponseModel(successful: false, exception: e.Message);
+        }
+        
+        return result;
     }
 
     [HttpPost("Create")]

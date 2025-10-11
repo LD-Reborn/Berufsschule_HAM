@@ -40,7 +40,7 @@ public class LocationsController : Controller
                 new LdapAttribute("l", location),
                 new LdapAttribute("description", JsonSerializer.Serialize(room))
             ];
-            
+
             await _ldap.CreateLocation(attributeSet);
             return true;
         }
@@ -52,22 +52,20 @@ public class LocationsController : Controller
     }
 
     [HttpGet("Delete")]
-    public async Task<bool> Delete(string cn)
+    public async Task<LocationsDeleteRequestModel> DeleteAsync(string cn)
     {
-        if (cn is null) { return false; }
-        return await Task.Run(async () =>
+        if (cn is null) { return new(false); }
+        try
         {
-            try
-            {
-                await _ldap.DeleteLocationAsync(cn);
-                return true;
-            }
-            catch (Exception)
-            {
-                return false;
-            }
-        });
+            await _ldap.DeleteLocationAsync(cn);
+            return new(true);
+        }
+        catch (Exception ex)
+        {
+            return new(false, ex.Message);
+        }
     }
+    
     [HttpPost("Update")]
     public async Task<bool> Update(LocationsModifyRequestModel requestModel)
     {

@@ -9,3 +9,12 @@ public class AssetsResponseModel(bool successful, IEnumerable<AssetsModel>? asse
     public string? Exception { get; set; } = exception;
 }
 
+public class AssetsGetResponseModel(bool successful, AssetModel? assetModel = null, string exception = "None")
+{
+    public bool Success { get; set; } = successful;
+
+    public AssetModel? AssetsModel { get; set; } = assetModel;
+
+    public string? Exception { get; set; } = exception;
+}
+

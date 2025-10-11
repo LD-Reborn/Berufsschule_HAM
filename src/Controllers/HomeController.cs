@@ -54,9 +54,21 @@ public class HomeController : Controller
     }
 
     [HttpGet("Locations")]
-    public ActionResult Locations()
+    public async Task<ActionResult> LocationsAsync()
     {
-        return View();
+        IEnumerable<LocationModel> locations = await _ldap.ListLocationsAsync();
+        List<LocationTableViewModel> LocationsTableViewModels = [];
+        foreach (LocationModel location in locations)
+        {
+            LocationsTableViewModels.Add(new()
+            {
+                LocationID = location.Location,
+                LocationName = location.Description?.Location ?? "",
+                RoomNumber = location.Description?.RoomNumber ?? "",
+                Seat = location.Description?.Seat ?? ""
+            });
+        }
+        return View(new LocationsIndexViewModel() { LocationTableViewModels = LocationsTableViewModels });
     }
 
     [HttpGet("Users")]

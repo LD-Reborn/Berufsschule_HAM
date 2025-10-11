@@ -18,36 +18,10 @@ public class AssetsController : Controller
         _ldap = ldap ?? throw new ArgumentNullException(nameof(ldap));
     }
 
-    [HttpGet("GetAll")]
-    public async Task<AssetsResponseModel> GetAllAssetModelAsync()
-    {
-        AssetsResponseModel result;
-        try
-        {
-            var assetList = await _ldap.ListDeviceAsync();
-            result = new AssetsResponseModel(successful: true, assetsModels: assetList);
-        }
-        catch (Exception e)
-        {
-            result = new AssetsResponseModel(successful: false, exception: e.Message);
-        }
-        
-        return result;
-    }
-
     [HttpPost("Create")]
-    public async Task<GeneralResponseModel> Create(AssetsModel assetModel)
+    public async Task<GeneralResponseModel> Create([FromBody] AssetsModel assetModel)
     {
         GeneralResponseModel result;
-        if (assetModel is null)
-        {
-            result = new GeneralResponseModel(
-                successful: false,
-                exception: "Unable to create an asset because the AssetsModel is null.");
-
-            return result;
-        }
-
         try
         {
             LdapAttributeSet attributeSet =
@@ -109,8 +83,25 @@ public class AssetsController : Controller
         return response;
     }
 
+        [HttpGet("GetAll")]
+    public async Task<AssetsResponseModel> GetAllAssetModelAsync()
+    {
+        AssetsResponseModel result;
+        try
+        {
+            var assetList = await _ldap.ListDeviceAsync();
+            result = new AssetsResponseModel(successful: true, assetsModels: assetList);
+        }
+        catch (Exception e)
+        {
+            result = new AssetsResponseModel(successful: false, exception: e.Message);
+        }
+        
+        return result;
+    }
+
     [HttpPatch("Update")]
-    public async Task<GeneralResponseModel> Update(AssetsModifyRequestModel requestModel)
+    public async Task<GeneralResponseModel> Update([FromBody] AssetsModifyRequestModel requestModel)
     {
         GeneralResponseModel result;
         if (requestModel is null)
@@ -150,7 +141,7 @@ public class AssetsController : Controller
             {
                 AssetsModel? asset = null;
                 asset = await _ldap.GetAssetByCnAsync(cn);
-                AttributesHelper.UpdateNonNullProperties(requestModel.Description, asset.Description);
+                AttributesHelper.UpdateNonNullProperties(requestModel.Description, asset.Description!);
                 await _ldap.UpdateAsset(cn, "description", JsonSerializer.Serialize(requestModel.Description));
             }
 

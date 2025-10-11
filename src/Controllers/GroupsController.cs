@@ -4,6 +4,7 @@ using Novell.Directory.Ldap;
 using Berufsschule_HAM.Models;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 [Authorize]
 [Route("[controller]")]
@@ -18,8 +19,57 @@ public class GroupsController : Controller
         _logger = logger;
     }
 
+
+    [HttpPost("Create")]
+    public async Task<GeneralResponseModel> Create([FromBody] GroupModel groupModel)
+    {
+        GeneralResponseModel result;
+
+        try
+        {
+            var description = JsonSerializer.Serialize(new GroupPermissions() { Permissions = [] });
+
+            LdapAttributeSet attributeSet =
+            [
+                new LdapAttribute("objectClass", "posixGroup"),
+                new LdapAttribute("objectClass", "top"),
+            ];
+
+            if (groupModel.Cn != null)
+            {
+                attributeSet.Add(new LdapAttribute("cn", groupModel.Cn));
+            }
+            if (groupModel.GidNumber != null)
+            {
+                attributeSet.Add(new LdapAttribute("gidNumber", groupModel.GidNumber));
+            }
+            if (groupModel.Permissions != null)
+            {
+                attributeSet.Add(new LdapAttribute(
+                    "description",
+                    JsonSerializer.Serialize(
+                        new GroupPermissions()
+                        {
+                            Permissions = [.. groupModel.Permissions]
+                        }
+                    )
+                ));
+            }
+
+            await _ldap.CreateGroup(groupModel.Cn!, attributeSet);
+
+            result = new GeneralResponseModel(true);
+        }
+        catch (Exception e)
+        {
+            result = new GeneralResponseModel(false, e.Message);
+        }
+        
+        return result;
+    }
+    
     [HttpGet("Index")]
-    public async Task<IEnumerable<GroupModel>> Index(GroupsIndexRequestModel requestModel)
+    public async Task<IEnumerable<GroupModel>> Index([FromBody] GroupsIndexRequestModel requestModel)
     {
         string? cn = requestModel.Cn;
         List<string> attributes = [.. _ldap.GroupsAttributes];
@@ -44,77 +94,57 @@ public class GroupsController : Controller
         return groups;
     }
 
-    [HttpGet("Delete")]
-    public async Task<bool> Delete(string uid)
+    [HttpDelete("Delete")]
+    public async Task<GeneralResponseModel> Delete([BindRequired] string uid)
     {
-        return await Task.Run(async () =>
-        {
-            try
-            {
-                await _ldap.DeleteGroupAsync(uid);
-                return true;
-            }
-            catch (Exception)
-            {
-                return false;
-            }
-        });
-    }
-
-    [HttpGet("Create")]
-    public async Task<bool> Create(string cn, string gidNumber, GroupPermission[] permissions, string description)
-    {
+        GeneralResponseModel response;
         try
         {
-            description ??= JsonSerializer.Serialize(new GroupPermissions() {Permissions = []});
-
-            LdapAttributeSet attributeSet =
-            [
-                new LdapAttribute("objectClass", "posixGroup"),
-                new LdapAttribute("objectClass", "top"),
-                new LdapAttribute("cn", cn),
-                new LdapAttribute("gidNumber", gidNumber),
-                new LdapAttribute(
-                    "description",
-                    JsonSerializer.Serialize(new GroupPermissions()
-                    {
-                        Permissions = [.. permissions]
-                    }))
-            ];
-            
-            await _ldap.CreateGroup(cn, attributeSet);
-            return true;
+            await _ldap.DeleteGroupAsync(uid);
+            response = new GeneralResponseModel(true);
         }
-        catch (Exception ex)
+        catch (Exception e)
         {
-            _logger.LogError("Unable to create user: {ex.Message} - {ex.StackTrace}", [ex.Message, ex.StackTrace]);
-            return false;
+            response = new GeneralResponseModel(false, e.Message);
         }
+
+        return response;
     }
-    
-    [HttpPost("Update")]
-    public async Task<bool> Update([FromBody]GroupsModifyRequestModel requestModel)
+
+    [HttpPatch("Update")]
+    public async Task<GeneralResponseModel> Update([FromBody] GroupsModifyRequestModel requestModel)
     {
+        GeneralResponseModel result;
         if (requestModel is null)
         {
-            _logger.LogError("Unable to update a group because the GroupsModifyRequestModel is null");
-            return false;
+            result = new GeneralResponseModel(false, "Unable to update a group because the GroupsModifyRequestModel is null");
+            return result;
         }
-        string cn = requestModel.Cn;
 
-        if (requestModel.NewCn is not null)
+        var cn = requestModel.Cn;
+
+        try
         {
-            await _ldap.UpdateGroup(cn, "cn", requestModel.NewCn);
-            cn = requestModel.NewCn;
+            if (requestModel.NewCn is not null)
+            {
+                await _ldap.UpdateGroupAsync(cn, "cn", requestModel.NewCn);
+                cn = requestModel.NewCn;
+            }
+            if (requestModel.GidNumber is not null)
+            {
+                await _ldap.UpdateGroupAsync(cn, "gidNumber", requestModel.GidNumber);
+            }
+            if (requestModel.Permissions is not null)
+            {
+                await _ldap.UpdateGroupAsync(cn, "description", JsonSerializer.Serialize(requestModel.Permissions));
+            }
+            result = new GeneralResponseModel(true);
         }
-        if (requestModel.GidNumber is not null)
+        catch (Exception e)
         {
-            await _ldap.UpdateGroup(cn, "gidNumber", requestModel.GidNumber);
+            result = new GeneralResponseModel(false, e.Message);
         }
-        if (requestModel.Permissions is not null)
-        {
-            await _ldap.UpdateGroup(cn, "description", JsonSerializer.Serialize(requestModel.Permissions));
-        }
-        return true;
+
+        return result;
     }
 }

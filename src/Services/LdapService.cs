@@ -337,7 +337,7 @@ public async Task CreateAsset(LdapAttributeSet attributeSet)
         await UpdateObject(UsersBaseDn, "uid", uid, attributeName, attributeValue);
     }
 
-    public async Task UpdateGroup(string cn, string attributeName, string attributeValue)
+    public async Task UpdateGroupAsync(string cn, string attributeName, string attributeValue)
     {
         await UpdateObject(GroupsBaseDn, "cn", cn, attributeName, attributeValue);
     }

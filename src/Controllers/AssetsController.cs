@@ -13,44 +13,9 @@ public class AssetsController : Controller
 {
     private readonly LdapService _ldap;
 
-    public AssetsController(LdapService ldap, ILogger<AssetsController> logger)
+    public AssetsController(LdapService ldap)
     {
         _ldap = ldap ?? throw new ArgumentNullException(nameof(ldap));
-        _logger = logger;
-    }
-
-    [HttpGet("Get")]
-    public async Task<AssetResponseModel> GetAllAssetModelAsync(string Cn)
-    {
-        AssetResponseModel result;
-        try
-        {
-            var assetList = await _ldap.ListDeviceAsync(Cn);
-            result = new AssetsGetResponseModel(successful: true, assetModel: assetList);
-        }
-        catch (Exception e)
-        {
-            result = new AssetResponseModel(successful: false, exception: e.Message);
-        }
-        
-        return result;
-    }
-
-    [HttpGet("GetAll")]
-    public async Task<AssetResponseModel> GetAllAssetModelAsync()
-    {
-        AssetResponseModel result;
-        try
-        {
-            var assetList = await _ldap.ListDeviceAsync();
-            result = new AssetsGetResponseModel(successful: true, assetModel: assetList);
-        }
-        catch (Exception e)
-        {
-            result = new AssetResponseModel(successful: false, exception: e.Message);
-        }
-        
-        return result;
     }
 
     [HttpPost("Create")]
@@ -103,7 +68,7 @@ public class AssetsController : Controller
 
     [HttpDelete("Delete")]
     public async Task<GeneralResponseModel> Delete([BindRequired] string cn)
-    {        
+    {
         GeneralResponseModel response;
         try
         {
@@ -117,9 +82,27 @@ public class AssetsController : Controller
 
         return response;
     }
+    
+    [HttpGet("Get")]
+    public async Task<AssetResponseModel> GetAssetModelAsync(string Cn)
+    {
+        AssetResponseModel result;
+        try
+        {
+            var assetList = await _ldap.ListDeviceAsync(Cn);
+            result = new AssetResponseModel(successful: true, assetModel: assetList);
+        }
+        catch (Exception e)
+        {
+            result = new AssetResponseModel(successful: false, exception: e.Message);
+        }
+        
+        return result;
+    }
 
-        [HttpGet("GetAll")]
-    public async Task<AssetListResponseModel> GetAllAssetModelAsync()
+
+    [HttpGet("GetAll")]
+    public async Task<AssetListResponseModel> GetAllAssetModelsAsync()
     {
         AssetListResponseModel result;
         try

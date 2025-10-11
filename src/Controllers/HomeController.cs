@@ -94,7 +94,8 @@ public class HomeController : Controller
     [HttpGet("Groups")]
     public async Task<ActionResult> GroupsAsync()
     {
-        return View(); // TODO: Add viewmodel
+        IEnumerable<GroupModel> groups = await _ldap.ListGroupsAsync();
+        return View(new GroupsIndexViewModel(groups));
     }
 
     [HttpPost("Login")]

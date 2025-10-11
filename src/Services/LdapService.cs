@@ -173,20 +173,20 @@ public partial class LdapService : IDisposable
         return new LocationModel((await ListObjectBy(LocationsBaseDn, $"l={location}", attributes)).First()) { Location = location };
     }
 
-    public async Task<AssetsModel> GetAssetByCnAsync(string cn)
+    public async Task<AssetModel> GetAssetByCnAsync(string cn)
     {
         return await GetAssetByCnAsync(cn, AssetsAttributes);
     }
-    public async Task<AssetsModel> GetAssetByCnAsync(string cn, string[] attributes)
+    public async Task<AssetModel> GetAssetByCnAsync(string cn, string[] attributes)
     {
-        return new AssetsModel((await ListObjectBy(AssetsBaseDn, $"cn={cn}", attributes)).First()) { Cn = cn };
+        return new AssetModel((await ListObjectBy(AssetsBaseDn, $"cn={cn}", attributes)).First()) { Cn = cn };
     }
 
-    public async Task<IEnumerable<AssetsModel>> ListDeviceAsync()
+    public async Task<IEnumerable<AssetModel>> ListDeviceAsync()
     {
         IEnumerable<Dictionary<string, string>> devices = await ListObjectBy(AssetsBaseDn, "(objectClass=device)", AssetsAttributes);
-        List<AssetsModel> models = [];
-        devices.ToList().ForEach(x => models.Add(new AssetsModel(x) {Cn = x["cn"]}));        
+        List<AssetModel> models = [];
+        devices.ToList().ForEach(x => models.Add(new AssetModel(x) {Cn = x["cn"]}));        
         return models;
     }
     

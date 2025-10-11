@@ -20,9 +20,9 @@ public class AssetsController : Controller
     }
 
     [HttpGet("Get")]
-    public async Task<AssetsGetResponseModel> GetAllAssetModelAsync(string Cn)
+    public async Task<AssetResponseModel> GetAllAssetModelAsync(string Cn)
     {
-        AssetsGetResponseModel result;
+        AssetResponseModel result;
         try
         {
             var assetList = await _ldap.ListDeviceAsync(Cn);
@@ -30,31 +30,31 @@ public class AssetsController : Controller
         }
         catch (Exception e)
         {
-            result = new AssetsGetResponseModel(successful: false, exception: e.Message);
+            result = new AssetResponseModel(successful: false, exception: e.Message);
         }
         
         return result;
     }
 
     [HttpGet("GetAll")]
-    public async Task<AssetsGetAllResponseModel> GetAllAssetModelAsync()
+    public async Task<AssetResponseModel> GetAllAssetModelAsync()
     {
-        AssetsGetAllResponseModel result;
+        AssetResponseModel result;
         try
         {
             var assetList = await _ldap.ListDeviceAsync();
-            result = new AssetsGetAllResponseModel(successful: true, assetsModel: assetList);
+            result = new AssetsGetResponseModel(successful: true, assetModel: assetList);
         }
         catch (Exception e)
         {
-            result = new AssetsGetAllResponseModel(successful: false, exception: e.Message);
+            result = new AssetResponseModel(successful: false, exception: e.Message);
         }
         
         return result;
     }
 
     [HttpPost("Create")]
-    public async Task<GeneralResponseModel> Create([FromBody] AssetsModel assetModel)
+    public async Task<GeneralResponseModel> Create([FromBody] AssetModel assetModel)
     {
         GeneralResponseModel result;
         try
@@ -119,17 +119,17 @@ public class AssetsController : Controller
     }
 
         [HttpGet("GetAll")]
-    public async Task<AssetsResponseModel> GetAllAssetModelAsync()
+    public async Task<AssetListResponseModel> GetAllAssetModelAsync()
     {
-        AssetsResponseModel result;
+        AssetListResponseModel result;
         try
         {
             var assetList = await _ldap.ListDeviceAsync();
-            result = new AssetsResponseModel(successful: true, assetsModels: assetList);
+            result = new AssetListResponseModel(successful: true, assetsModels: assetList);
         }
         catch (Exception e)
         {
-            result = new AssetsResponseModel(successful: false, exception: e.Message);
+            result = new AssetListResponseModel(successful: false, exception: e.Message);
         }
         
         return result;
@@ -174,7 +174,7 @@ public class AssetsController : Controller
             }
             if (requestModel.Description is not null)
             {
-                AssetsModel? asset = null;
+                AssetModel? asset = null;
                 asset = await _ldap.GetAssetByCnAsync(cn);
                 AttributesHelper.UpdateNonNullProperties(requestModel.Description, asset.Description!);
                 await _ldap.UpdateAsset(cn, "description", JsonSerializer.Serialize(requestModel.Description));

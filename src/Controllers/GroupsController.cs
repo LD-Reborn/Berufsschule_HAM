@@ -120,7 +120,7 @@ public class GroupsController : Controller
     }
 
     [HttpPatch("Update")]
-    public async Task<GeneralResponseModel> Update([FromBody] GroupsModifyRequestModel requestModel)
+    public async Task<GeneralResponseModel> Update([FromBody] GroupModifyRequestModel requestModel)
     {
         GeneralResponseModel result;
         if (requestModel is null)

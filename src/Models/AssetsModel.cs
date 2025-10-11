@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Berufsschule_HAM.Exceptions;
 
-public class AssetsModel
+public class AssetModel
 {
     [JsonPropertyName("Cn")]
     public required string Cn { get; set; }
@@ -19,7 +19,7 @@ public class AssetsModel
     [JsonPropertyName("Name")]
     public string? Name { get; set; }
 
-    public AssetsModel(Dictionary<string, string> ldapData)
+    public AssetModel(Dictionary<string, string> ldapData)
     {
         Cn = ldapData.GetValueOrDefault("cn") ?? throw new AssetModelConfigurationException();
         SerialNumber = ldapData.GetValueOrDefault("serialNumber");

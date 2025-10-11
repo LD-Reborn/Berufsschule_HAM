@@ -134,6 +134,11 @@ public partial class LdapService : IDisposable
         return returnValue;
     }
 
+    public async Task<IEnumerable<GroupModel>> ListGroupsAsync()
+    {
+        return await ListGroupsAsync(GroupsAttributes);
+    }
+
     public async Task<IEnumerable<GroupModel>> ListGroupsAsync(string[] attributes)
     {
         List<GroupModel> returnValue = [];

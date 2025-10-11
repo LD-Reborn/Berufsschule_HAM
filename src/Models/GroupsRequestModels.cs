@@ -2,9 +2,9 @@ namespace Berufsschule_HAM.Models;
 
 public class GroupsIndexRequestModel
 {
-    public string? Cn { get; set; }
-    public bool GidNumber { get; set; } = true;
-    public bool Permissions { get; set; } = true;
+    public required string Cn { get; set; }
+    public bool ShouldContainGidNumberInResponse { get; set; } = true;
+    public bool ShouldContainPermissionsInResponse { get; set; } = true;
 }
 
 public class GroupsModifyRequestModel

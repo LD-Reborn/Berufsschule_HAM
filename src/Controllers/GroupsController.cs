@@ -5,20 +5,19 @@ using Berufsschule_HAM.Models;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using System.Collections;
+using System.ComponentModel;
 
 [Authorize]
 [Route("[controller]")]
 public class GroupsController : Controller
 {
     private readonly LdapService _ldap;
-    private readonly ILogger<UsersController> _logger;
 
-    public GroupsController(LdapService ldap, ILogger<UsersController> logger)
+    public GroupsController(LdapService ldap)
     {
-        _ldap = ldap;
-        _logger = logger;
+        _ldap = ldap ?? throw new ArgumentNullException(nameof(ldap));
     }
-
 
     [HttpPost("Create")]
     public async Task<GeneralResponseModel> Create([FromBody] GroupModel groupModel)
@@ -67,33 +66,42 @@ public class GroupsController : Controller
         
         return result;
     }
-    
-    [HttpGet("Index")]
-    public async Task<IEnumerable<GroupModel>> Index([FromBody] GroupsIndexRequestModel requestModel)
+
+    [HttpGet("Get")]
+    public async Task<GroupResponseModel> GetByCn([BindRequired] string cn)
     {
-        string? cn = requestModel.Cn;
-        List<string> attributes = [.. _ldap.GroupsAttributes];
-        if (!requestModel.GidNumber) attributes.Remove("gidNumber");
-        if (!requestModel.Permissions) attributes.Remove("description");
-        IEnumerable<GroupModel> groups;
-        if (cn is null)
+        GroupResponseModel result;
+        try
         {
-            groups = await _ldap.ListGroupsAsync([.. attributes]);
+            var groupModel = await _ldap.GetGroupByCnAsync(cn, _ldap.GroupsAttributes);
+            result = new GroupResponseModel(successful: true, group: groupModel);
         }
-        else
+        catch (Exception e)
         {
-            try
-            {
-                groups = [await _ldap.GetGroupByCnAsync(cn, [.. attributes])];
-            }
-            catch (InvalidOperationException)
-            {
-                groups = [];
-            }
+            result = new GroupResponseModel(successful: false, exception: e.Message);
         }
-        return groups;
+
+        return result;
     }
 
+    [HttpGet("GetAll")]
+    public async Task<GroupListResponseModel> GetAll()
+    {
+        GroupListResponseModel result;
+        try
+        {
+            var groups = await _ldap.ListGroupsAsync(_ldap.AssetsAttributes);
+            result = new GroupListResponseModel(successful: true, groups: groups);
+        }
+
+        catch (Exception e)
+        {
+            result = new GroupListResponseModel(successful: false, exception: e.Message);
+        }
+
+        return result;
+    }
+    
     [HttpDelete("Delete")]
     public async Task<GeneralResponseModel> Delete([BindRequired] string uid)
     {

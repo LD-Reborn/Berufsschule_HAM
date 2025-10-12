@@ -286,7 +286,7 @@
                     const newRow = document.createElement('tr');
 
                     newRow.innerHTML = `
-                        <td style="text-align: center">${jsonData.Cn}</td>
+                        <td style="text-align: center">${jsonData.DisplayName}</td>
                         <td class="text-center ${jsonData.Permissions.includes("CanInventorize") ? "text-success" : "text-danger"}">${jsonData.Permissions.includes("CanInventorize") ? "✓" : "✗"}</td>
                         <td class="text-center ${jsonData.Permissions.includes("CanManageUsers") ? "text-success" : "text-danger"}">${jsonData.Permissions.includes("CanManageUsers") ? "✓" : "✗"}</td>
                         <td class="text-center ${jsonData.Permissions.includes("CanManageLocations") ? "text-success" : "text-danger"}">${jsonData.Permissions.includes("CanManageLocations") ? "✓" : "✗"}</td>

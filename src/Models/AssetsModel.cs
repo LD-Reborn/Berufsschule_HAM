@@ -71,3 +71,8 @@ public class AssetsTableViewModel
     public string? AssetName { get; set; }
     public string? LocationName { get; set; }
 }
+
+public class AssetsMetadataModel
+{
+    public int CnCounter { get; set; }
+}

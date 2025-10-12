@@ -484,10 +484,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const input = updateForm.querySelector(`[name="${key}"]`);
                 if (input) input.value = value;
             }
-            console.log("responseJson:");
-            console.log(responseJson);
-            console.log("asset:");
-            console.log(asset);
 
             // Handle nested description fields
             if (asset.Description) {
@@ -529,12 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const formData = new FormData(updateForm);
         const jsonData = {};
-        console.log("DEBUG@1");
-        console.log(jsonData);
         for (const [key, value] of formData.entries()) {
-            console.log("DEBUG@1.1");
-            console.log(key);
-            console.log(value);
             if (!value) continue;
             const keys = key.split('.');
             let target = jsonData;
@@ -544,8 +535,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             target[keys[keys.length - 1]] = value;
         }
-        console.log("DEBUG@2");
-        console.log(jsonData);
 
         const attributes = {};
         document.querySelectorAll('#updateAttributesContainer .attribute-row').forEach(row => {

@@ -88,7 +88,15 @@ public class HomeController : Controller
                 Workplace = user.Description?.Workplace ?? ""
             });
         }
-        return View(new UsersIndexViewModel() { UserTableViewModels = UserTableViewModels });    }
+        return View(new UsersIndexViewModel() { UserTableViewModels = UserTableViewModels });
+    }
+
+    [HttpGet("Groups")]
+    public async Task<ActionResult> GroupsAsync()
+    {
+        IEnumerable<GroupModel> groups = await _ldap.ListGroupsAsync();
+        return View(new GroupsIndexViewModel(groups));
+    }
 
     [HttpPost("Login")]
     public async Task<ActionResult> Login(string username, string password)

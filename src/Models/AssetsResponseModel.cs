@@ -1,8 +1,9 @@
 using Berufsschule_HAM.Models;
 
-public class AssetsCreateResponseModel(bool successful, string exception = "None")
+public class AssetsCreateResponseModel(bool successful, string? assetId = null, string exception = "None")
 {
     public bool Success { get; set; } = successful;
+    public string? AssetId { get; set; } = assetId;
 
     public string? Exception { get; set; } = exception;
 }

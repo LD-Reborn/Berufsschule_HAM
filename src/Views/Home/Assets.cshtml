@@ -333,6 +333,39 @@
                     bootstrap.Modal.getInstance(createModalEl).hide();
                     createForm.reset();
                     attributesContainer.innerHTML = '';
+                    const tableBody = document.querySelector('table tbody');
+                    if (tableBody) {
+                        const newRow = document.createElement('tr');
+                        newRow.innerHTML = `
+                            <td>${jsonData.Owner || ''}</td>
+                            <td>${result.assetId || ''}</td>
+                            <td>${jsonData.Name || ''}</td>
+                            <td>${jsonData.Location || ''}</td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-warning btn-update"
+                                        data-asset-id="${result.assetId}"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#updateAssetModal">
+                                        @T["Update"]
+                                    </button>
+                                    <button class="btn btn-sm btn-danger btn-delete"
+                                        data-asset-id="${result.assetId}"
+                                        data-asset-name="${jsonData.Name || ''}"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal">
+                                        @T["Delete"]
+                                    </button>
+                                </div>
+                            </td>
+                        `;
+
+                        newRow.classList.add('table-success');
+                        setTimeout(() => {
+                            newRow.classList.toggle('table-success');
+                        }, 500);
+                        tableBody.append(newRow);
+                    }
                     showToast('@T["Asset created successfully"]', 'success');
                 } else {
                     showToast(`${result.reason || '@T["Error creating asset"]'}`, 'danger');

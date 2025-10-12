@@ -18,55 +18,86 @@ public class GroupsController : Controller
         _logger = logger;
     }
 
-    [HttpGet("Index")]
-    public async Task<IEnumerable<GroupModel>> Index(GroupsIndexRequestModel requestModel)
+    [HttpGet("Get")]
+    public async Task<GroupsGetResponseModel> GetAsync(GroupsIndexRequestModel model)
     {
-        string? cn = requestModel.Cn;
-        List<string> attributes = [.. _ldap.GroupsAttributes];
-        if (!requestModel.GidNumber) attributes.Remove("gidNumber");
-        if (!requestModel.Permissions) attributes.Remove("description");
-        IEnumerable<GroupModel> groups;
-        if (cn is null)
+        if (model is null)
         {
-            groups = await _ldap.ListGroupsAsync([.. attributes]);
+            return new GroupsGetResponseModel(
+                successful: false,
+                groupModels: null,
+                exception: "Unable to create a group because the GroupsCreateRequestModel is null.");
         }
-        else
+        try
         {
-            try
+            
+            string? cn = model.Cn;
+            List<string> attributes = [.. _ldap.GroupsAttributes];
+            if (!model.GidNumber) attributes.Remove("gidNumber");
+            if (!model.Permissions) attributes.Remove("description");
+            IEnumerable<GroupModel> groups;
+            if (cn is null)
             {
-                groups = [await _ldap.GetGroupByCnAsync(cn, [.. attributes])];
+                groups = await _ldap.ListGroupsAsync([.. attributes]);
             }
-            catch (InvalidOperationException)
+            else
             {
-                groups = [];
+                try
+                {
+                    groups = [await _ldap.GetGroupByCnAsync(cn, [.. attributes])];
+                }
+                catch (InvalidOperationException)
+                {
+                    groups = [];
+                }
             }
+            return new(true, groups);
+        } catch (Exception ex)
+        {
+            if (model.Cn is not null)
+            {
+                _logger.LogError("Unable to get group {model.Cn}: {ex.Message} - {ex.StackTrace}", [model.Cn, ex.Message, ex.StackTrace]);
+            }
+            else
+            {
+                _logger.LogError("Unable to get groups: {ex.Message} - {ex.StackTrace}", [ex.Message, ex.StackTrace]);
+            }
+            return new(false, null, ex.Message);
         }
-        return groups;
     }
 
-    [HttpGet("Delete")]
-    public async Task<bool> Delete(string uid)
+    [HttpDelete("Delete")]
+    public async Task<GroupsDeleteResponseModel> Delete(string uid)
     {
         return await Task.Run(async () =>
         {
             try
             {
                 await _ldap.DeleteGroupAsync(uid);
-                return true;
+                return new GroupsDeleteResponseModel(true);
             }
             catch (Exception)
             {
-                return false;
+                return new GroupsDeleteResponseModel(false);
             }
         });
     }
 
-    [HttpGet("Create")]
-    public async Task<bool> Create(string cn, string gidNumber, GroupPermission[] permissions, string description)
-    {
+    [HttpPost("Create")]
+    public async Task<GroupsCreateResponseModel> Create([FromBody]GroupsCreateRequestModel model)
+    { 
+        if (model is null)
+        {
+            return new GroupsCreateResponseModel(
+                successful: false,
+                exception: "Unable to create a group because the GroupsCreateRequestModel is null.");
+        }
         try
         {
-            description ??= JsonSerializer.Serialize(new GroupPermissions() {Permissions = []});
+            List<GroupPermission> permissions = model.Permissions;
+            string gidNumber = "0"; // TODO implement counter
+            string cn = model.Cn;
+            string displayName = model.DisplayName;
 
             LdapAttributeSet attributeSet =
             [
@@ -76,29 +107,26 @@ public class GroupsController : Controller
                 new LdapAttribute("gidNumber", gidNumber),
                 new LdapAttribute(
                     "description",
-                    JsonSerializer.Serialize(new GroupPermissions()
-                    {
-                        Permissions = [.. permissions]
-                    }))
+                    JsonSerializer.Serialize(new GroupDescription(){DisplayName = displayName, Permissions = permissions}))
             ];
             
             await _ldap.CreateGroup(cn, attributeSet);
-            return true;
+            return new(true);
         }
         catch (Exception ex)
         {
-            _logger.LogError("Unable to create user: {ex.Message} - {ex.StackTrace}", [ex.Message, ex.StackTrace]);
-            return false;
+            _logger.LogError("Unable to create group: {ex.Message} - {ex.StackTrace}", [ex.Message, ex.StackTrace]);
+            return new(false, ex.Message);
         }
     }
     
-    [HttpPost("Update")]
-    public async Task<bool> Update([FromBody]GroupsModifyRequestModel requestModel)
+    [HttpPatch("Update")]
+    public async Task<GroupsUpdateResponseModel> Update([FromBody]GroupsModifyRequestModel requestModel)
     {
         if (requestModel is null)
         {
             _logger.LogError("Unable to update a group because the GroupsModifyRequestModel is null");
-            return false;
+            return new(false, "Unable to update a group because the GroupsModifyRequestModel is null");
         }
         string cn = requestModel.Cn;
 
@@ -111,10 +139,10 @@ public class GroupsController : Controller
         {
             await _ldap.UpdateGroup(cn, "gidNumber", requestModel.GidNumber);
         }
-        if (requestModel.Permissions is not null)
+        if (requestModel.Description is not null)
         {
-            await _ldap.UpdateGroup(cn, "description", JsonSerializer.Serialize(requestModel.Permissions));
+            await _ldap.UpdateGroup(cn, "description", JsonSerializer.Serialize(requestModel.Description));
         }
-        return true;
+        return new(true);
     }
 }

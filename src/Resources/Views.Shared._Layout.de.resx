@@ -16,8 +16,8 @@
     <data name="Jump to content" xml:space="preserve">
         <value>Zum Inhalt springen</value>
     </data>
-    <data name="Home" xml:space="preserve">
-        <value>Startseite</value>
+    <data name="Quick-Actions" xml:space="preserve">
+        <value>Schnellaktionen</value>
     </data>
     <data name="Inventory" xml:space="preserve">
         <value>Inventur</value>

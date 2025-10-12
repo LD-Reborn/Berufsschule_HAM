@@ -100,4 +100,16 @@
     <data name="Save Changes" xml:space="preserve">
         <value>Änderungen anwenden</value>
     </data>
+    <data name="Confirm Delete" xml:space="preserve">
+        <value>Gruppe löschen</value>
+    </data>
+    <data name="GroupDeleteConfirmation1" xml:space="preserve">
+        <value>Sind Sie sicher, dass Sie die Gruppe </value>
+    </data>
+    <data name="GroupDeleteConfirmation2" xml:space="preserve">
+        <value> löschen wollen?</value>
+    </data>
+    <data name="Yes, Delete" xml:space="preserve">
+        <value>Ja, löschen</value>
+    </data>
 </root>

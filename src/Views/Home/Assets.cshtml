@@ -671,7 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
 .asset-row > td {    
     transition: 0.1s ease;
 }
-.asset-row:hover > td {
+.asset-row:has(td:not(:last-child):hover) > td {
     background-color: #17a2b8;
 }
 </style>

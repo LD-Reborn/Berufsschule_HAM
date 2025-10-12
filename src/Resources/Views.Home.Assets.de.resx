@@ -148,4 +148,13 @@
     <data name="Close" xml:space="preserve">
         <value>Schließen</value>
     </data>
+    <data name="Barcode" xml:space="preserve">
+        <value>Barcode</value>
+    </data>
+    <data name="Download Barcode" xml:space="preserve">
+        <value>Barcode herunterladen</value>
+    </data>
+    <data name="Print Barcode" xml:space="preserve">
+        <value>Barcode ausdrucken</value>
+    </data>
 </root>

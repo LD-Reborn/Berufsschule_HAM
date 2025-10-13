@@ -5,8 +5,6 @@ using Berufsschule_HAM.Models;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-using System.Collections;
-using System.ComponentModel;
 
 [Authorize]
 [Route("[controller]")]
@@ -26,8 +24,7 @@ public class GroupsController : Controller
 
         try
         {
-            var description = JsonSerializer.Serialize(new GroupPermissions() { Permissions = [] });
-
+            var description = JsonSerializer.Serialize(new GroupPermission());
             LdapAttributeSet attributeSet =
             [
                 new LdapAttribute("objectClass", "posixGroup"),
@@ -46,12 +43,7 @@ public class GroupsController : Controller
             {
                 attributeSet.Add(new LdapAttribute(
                     "description",
-                    JsonSerializer.Serialize(
-                        new GroupPermissions()
-                        {
-                            Permissions = [.. groupModel.Permissions]
-                        }
-                    )
+                    JsonSerializer.Serialize(groupModel.Permissions)
                 ));
             }
 
@@ -63,25 +55,13 @@ public class GroupsController : Controller
         {
             result = new GeneralResponseModel(false, e.Message);
         }
-        
+
         return result;
     }
 
     [HttpGet("Get")]
-    public async Task<GroupResponseModel> GetByCn([BindRequired] string cn)
+    public async Task<GroupResponseModel> GetAsync([BindRequired] string cn)
     {
-        return await Task.Run(async () =>
-        {
-            try
-            {
-                await _ldap.DeleteGroupAsync(uid);
-                return new GroupsDeleteResponseModel(true);
-            }
-            catch (Exception)
-            {
-                return new GroupsDeleteResponseModel(false);
-            }
-        });
         GroupResponseModel result;
         try
         {
@@ -96,15 +76,6 @@ public class GroupsController : Controller
         return result;
     }
 
-    [HttpPost("Create")]
-    public async Task<GroupsCreateResponseModel> Create([FromBody]GroupsCreateRequestModel model)
-    { 
-        if (model is null)
-        {
-            return new GroupsCreateResponseModel(
-                successful: false,
-                exception: "Unable to create a group because the GroupsCreateRequestModel is null.");
-        }
     [HttpGet("GetAll")]
     public async Task<GroupListResponseModel> GetAll()
     {
@@ -122,7 +93,7 @@ public class GroupsController : Controller
 
         return result;
     }
-    
+
     [HttpDelete("Delete")]
     public async Task<GeneralResponseModel> Delete([BindRequired] string uid)
     {
@@ -163,9 +134,9 @@ public class GroupsController : Controller
             {
                 await _ldap.UpdateGroupAsync(cn, "gidNumber", requestModel.GidNumber);
             }
-            if (requestModel.Permissions is not null)
+            if (requestModel.Description is not null)
             {
-                await _ldap.UpdateGroupAsync(cn, "description", JsonSerializer.Serialize(requestModel.Permissions));
+                await _ldap.UpdateGroupAsync(cn, "description", JsonSerializer.Serialize(requestModel.Description));
             }
             result = new GeneralResponseModel(true);
         }

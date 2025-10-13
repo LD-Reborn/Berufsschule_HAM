@@ -159,7 +159,6 @@ public class AssetsController : Controller
             asset.Description ??= new();
             if (requestModel.Description is not null)
             {
-                AssetModel? asset = null;
                 asset = await _ldap.GetAssetByCnAsync(cn);
                 AttributesHelper.UpdateNonNullProperties(requestModel.Description, asset.Description!);
                 await _ldap.UpdateAsset(cn, "description", JsonSerializer.Serialize(requestModel.Description));

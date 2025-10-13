@@ -27,6 +27,7 @@ public class HomeController : Controller
         return View();
     }
 
+    [Authorize]
     [HttpGet("Assets")]
     public async Task<IActionResult> Assets()
     {
@@ -47,12 +48,14 @@ public class HomeController : Controller
         return View(new HomeIndexViewModel() { AssetsTableViewModels = assetsTableViewModels });
     }
 
+    [Authorize]
     [HttpGet("Inventory")]
     public ActionResult Inventory()
     {
         return View();
     }
 
+    [Authorize]
     [HttpGet("Locations")]
     public async Task<ActionResult> LocationsAsync()
     {
@@ -71,6 +74,7 @@ public class HomeController : Controller
         return View(new LocationsIndexViewModel() { LocationTableViewModels = LocationsTableViewModels });
     }
 
+    [Authorize]
     [HttpGet("Users")]
     public async Task<ActionResult> UsersAsync()
     {
@@ -91,6 +95,7 @@ public class HomeController : Controller
         return View(new UsersIndexViewModel() { UserTableViewModels = UserTableViewModels });
     }
 
+    [Authorize]
     [HttpGet("Groups")]
     public async Task<ActionResult> GroupsAsync()
     {

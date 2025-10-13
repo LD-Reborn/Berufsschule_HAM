@@ -28,4 +28,6 @@ public class AssetsModifyRequestModel
     public string? Owner { get; set; } = null;
     [JsonPropertyName("SerialNumber")]
     public string? SerialNumber { get; set; } = null;
+    [JsonPropertyName("UpdateInventory")]
+    public bool UpdateInventory { get; set; } = false;
 }

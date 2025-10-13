@@ -50,6 +50,8 @@ public class AssetDescription
     public Dictionary<string, string>? Attributes { get; set; }
     [JsonPropertyName("Purchase")]
     public AssetPurchase? Purchase { get; set; }
+    [JsonPropertyName("Inventory")]
+    public AssetInventory? Inventory { get; set; }
 }
 
 public class AssetPurchase
@@ -62,6 +64,15 @@ public class AssetPurchase
     public string? PurchasedAt { get; set; }
     [JsonPropertyName("PurchaseBy")]
     public string? PurchasedBy { get; set; }
+}
+
+public class AssetInventory
+{
+    [JsonPropertyName("Date")]
+    public required string Date { get; set; }
+    [JsonPropertyName("PersonUid")]
+    public required string PersonUid { get; set; }
+
 }
 
 public class AssetsTableViewModel

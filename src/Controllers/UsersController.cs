@@ -3,10 +3,10 @@ using Berufsschule_HAM.Services;
 using Microsoft.AspNetCore.Mvc;
 using Novell.Directory.Ldap;
 using Berufsschule_HAM.Models;
-using Berufsschule_HAM.Helpers;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 [Authorize]
 [Route("[controller]")]
@@ -20,84 +20,108 @@ public class UsersController : Controller
         _ldap = ldap;
         _logger = logger;
     }
-
-    [HttpGet("Index")]
-    public async Task<IEnumerable<UserModel>> Index(UsersIndexRequestModel requestModel)
+    
+    [HttpGet("Get")]
+    public async Task<UserResponseModel> GetAsync([BindRequired] string uid)
     {
-        string? uid = requestModel.Uid;
-        List<string> attributes = ["cn", "sn", "title", "uid", "jpegPhoto", "userPassword", "description"];
-        if (!requestModel.Cn) attributes.Remove("cn");
-        if (!requestModel.Sn) attributes.Remove("sn");
-        if (!requestModel.Title) attributes.Remove("title");
-        if (!requestModel.JpegPhoto) attributes.Remove("jpegPhoto");
-        if (!requestModel.UserPassword) attributes.Remove("userPassword");
-        if (!requestModel.Description) attributes.Remove("description");
-
-        if (uid is null)
-        {
-            var users = await _ldap.ListUsersAsync([.. attributes]);
-            return users;
-        }
-        else
-        {
-            var user = await _ldap.GetUserByUidAsync(uid, [.. attributes]);
-            return [user];
-        }
-    }
-
-    [HttpGet("Delete")]
-    public async Task<UsersDeleteRequestModel> Delete(string uid)
-    {
+        UserResponseModel result;
         try
         {
-            await _ldap.DeleteUserAsync(uid);
-            return new UsersDeleteRequestModel(true);
+            var user = await _ldap.GetUserByUidAsync(uid, _ldap.UsersAttributes);
+            result = new UserResponseModel(successful: true, userModel: user);
         }
-        catch (Exception ex)
+        catch (Exception e)
         {
-            return new UsersDeleteRequestModel(false, ex.Message);
+            _logger.LogError("Konnte den angegebenen User nicht finden: {Exception} {Stack}", e.Message, e.StackTrace);
+            result = new UserResponseModel(successful: false, exception: e.Message);
         }
+
+        return result;
     }
 
-    [HttpGet("Create")]
-    public async Task<bool> Create(string cn, string sn, string? title, string? uid, string userPassword, string? description, string jpegPhoto)
+    [HttpGet("GetAll")]
+    public async Task<UserListResponseModel> GetAllAsync()
     {
+        UserListResponseModel result;
         try
         {
-            jpegPhoto ??= Convert.ToBase64String(System.IO.File.ReadAllBytes("wwwroot/user_default.jpeg")); // TODO: cleanup - make this a config setting
-            uid ??= sn.ToLower() + cn.ToLower();
-            title ??= "";
-            description ??= "{}";
-            if (!userPassword.StartsWith('{'))
+            var users = await _ldap.ListUsersAsync(_ldap.UsersAttributes);
+            result = new UserListResponseModel(successful: true, userModels: users);
+
+        }
+        catch (Exception e)
+        {
+            _logger.LogError("Konnte nicht alle User laden: {Exception} {Stack}", e.Message, e.StackTrace);
+            result = new UserListResponseModel(successful: false, exception: e.Message);
+        }
+
+        return result;
+    }
+    
+    
+    [HttpPost("Create")]
+    public async Task<GeneralResponseModel> CreateAsync(UserModel user)
+    {
+        // string cn, string sn, string? title, string? uid, string userPassword, string? description, string jpegPhoto
+        GeneralResponseModel result;
+        try
+        {
+            user.JpegPhoto ??= Convert.ToBase64String(System.IO.File.ReadAllBytes("wwwroot/user_default.jpeg")); // TODO: cleanup - make this a config setting
+            user.Uid ??= user.Sn!.ToLower() + user.Cn!.ToLower();
+            user.Title ??= "";
+            user.Description ??= new UserDescription()
             {
-                byte[] passwordBytes = Encoding.UTF8.GetBytes(userPassword);
+                Address = new UserAddress(),
+                BirthDate = "",
+                Workplace = ""
+            };
+
+            if (!user.UserPassword!.StartsWith('{'))
+            {
+                byte[] passwordBytes = Encoding.UTF8.GetBytes(user.UserPassword);
                 byte[] hashedPassword = SHA256.HashData(passwordBytes);
-                userPassword = "{SHA256}" + Convert.ToBase64String(hashedPassword);
+                user.UserPassword = "{SHA256}" + Convert.ToBase64String(hashedPassword);
             }
 
             LdapAttributeSet attributeSet =
             [
                 new LdapAttribute("objectClass", "inetOrgPerson"),
-                new LdapAttribute("cn", cn),
-                new LdapAttribute("sn", sn),
-                new LdapAttribute("title", title),
-                new LdapAttribute("uid", uid),
-                new LdapAttribute("jpegPhoto", jpegPhoto),
-                new LdapAttribute("description", description),
-                new LdapAttribute("userPassword", userPassword),
+                new LdapAttribute("cn", user.Cn),
+                new LdapAttribute("sn", user.Sn),
+                new LdapAttribute("title", user.Title),
+                new LdapAttribute("uid", user.Uid),
+                new LdapAttribute("jpegPhoto", user.JpegPhoto),
+                new LdapAttribute("description", user.Description.ToString()),
+                new LdapAttribute("userPassword", user.UserPassword),
             ];
-            await _ldap.CreateUser(uid, attributeSet);
-            return true;
+
+            await _ldap.CreateUser(user.Uid, attributeSet);
+            result = new GeneralResponseModel(true);
+        }
+        catch (Exception e)
+        {
+            result = new GeneralResponseModel(false, e.Message);
+        }
+
+        return result;
+    }
+    
+    [HttpDelete("Delete")]
+    public async Task<GeneralResponseModel> DeleteAsync(string uid)
+    {
+        try
+        {
+            await _ldap.DeleteUserAsync(uid);
+            return new GeneralResponseModel(true);
         }
         catch (Exception ex)
         {
-            _logger.LogError("Unable to create user: {ex.Message} - {ex.StackTrace}", [ex.Message, ex.StackTrace]);
-            return false;
+            return new GeneralResponseModel(false, ex.Message);
         }
     }
-    
-    [HttpPost("Update")]
-    public async Task<bool> Update([FromBody]UsersModifyRequestModel requestModel)
+
+    [HttpPatch("Update")]
+    public async Task<bool> UpdateAsync([FromBody]UsersModifyRequestModel requestModel)
     {
         if (requestModel is null)
         {

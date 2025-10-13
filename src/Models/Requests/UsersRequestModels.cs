@@ -1,16 +1,5 @@
 namespace Berufsschule_HAM.Models;
 
-public class UsersIndexRequestModel
-{
-    public string? Uid { get; set; } = null;
-    public bool Cn { get; set; } = true;
-    public bool Sn { get; set; } = true;
-    public bool Title { get; set; } = true;
-    public bool Description { get; set; } = true;
-    public bool JpegPhoto { get; set; } = true;
-    public bool UserPassword { get; set; } = true;
-}
-
 public class UsersModifyRequestModel
 {
     public required string uid { get; set; }

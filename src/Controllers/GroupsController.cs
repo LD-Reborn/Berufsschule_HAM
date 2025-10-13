@@ -70,6 +70,18 @@ public class GroupsController : Controller
     [HttpGet("Get")]
     public async Task<GroupResponseModel> GetByCn([BindRequired] string cn)
     {
+        return await Task.Run(async () =>
+        {
+            try
+            {
+                await _ldap.DeleteGroupAsync(uid);
+                return new GroupsDeleteResponseModel(true);
+            }
+            catch (Exception)
+            {
+                return new GroupsDeleteResponseModel(false);
+            }
+        });
         GroupResponseModel result;
         try
         {
@@ -84,6 +96,15 @@ public class GroupsController : Controller
         return result;
     }
 
+    [HttpPost("Create")]
+    public async Task<GroupsCreateResponseModel> Create([FromBody]GroupsCreateRequestModel model)
+    { 
+        if (model is null)
+        {
+            return new GroupsCreateResponseModel(
+                successful: false,
+                exception: "Unable to create a group because the GroupsCreateRequestModel is null.");
+        }
     [HttpGet("GetAll")]
     public async Task<GroupListResponseModel> GetAll()
     {

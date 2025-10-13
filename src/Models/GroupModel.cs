@@ -6,8 +6,13 @@ namespace Berufsschule_HAM.Models;
 
 public class GroupModel
 {
+    [JsonPropertyName("Cn")]
     public required string Cn { get; set; }
+    [JsonPropertyName("DisplayName")]
+    public string DisplayName { get; set; }
+    [JsonPropertyName("GidNumber")]
     public string? GidNumber { get; set; }
+    [JsonPropertyName("Permissions")]
     public List<GroupPermission> Permissions { get; set; }
     public GroupModel(Dictionary<string, string> ldapData)
     {
@@ -20,13 +25,18 @@ public class GroupModel
         }
         else
         {
-            Permissions = JsonSerializer.Deserialize<GroupPermissions>(descriptionValue)?.Permissions ?? [];
+            GroupDescription? description = JsonSerializer.Deserialize<GroupDescription>(descriptionValue);
+            DisplayName = description?.DisplayName ?? Cn;
+            Permissions = description?.Permissions ?? [];
         }
     }
 }
 
-public class GroupPermissions
+public class GroupDescription
 {
+    [JsonPropertyName("DisplayName")]
+    public required string DisplayName { get; set; }
+    [JsonPropertyName("Permissions")]
     public required List<GroupPermission> Permissions { get; set; }
 }
 

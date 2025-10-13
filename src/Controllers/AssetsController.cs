@@ -26,7 +26,7 @@ public class AssetsController : Controller
         {
             LdapAttributeSet attributeSet =
             [
-                new LdapAttribute("objectClass", new[] {"top", "device", "extensibleObject"}),
+                new LdapAttribute("objectClass", ["top", "device", "extensibleObject"]),
             ];
 
             if (assetModel.Cn != null)
@@ -149,12 +149,14 @@ public class AssetsController : Controller
             }
             if (requestModel.Owner is not null)
             {
-                await _ldap.UpdateAsset(cn, "owner", requestModel.Owner);
+                await _ldap.UpdateAsset(cn, "owner", $"uid={requestModel.Owner}");
             }
             if (requestModel.SerialNumber is not null)
             {
                 await _ldap.UpdateAsset(cn, "serialNumber", requestModel.SerialNumber);
             }
+            AssetModel asset = await _ldap.ListDeviceAsync(requestModel.Cn);
+            asset.Description ??= new();
             if (requestModel.Description is not null)
             {
                 AssetModel? asset = null;

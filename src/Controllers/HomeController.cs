@@ -27,6 +27,7 @@ public class HomeController : Controller
         return View();
     }
 
+    [Authorize]
     [HttpGet("Assets")]
     public async Task<IActionResult> Assets()
     {
@@ -47,12 +48,14 @@ public class HomeController : Controller
         return View(new HomeIndexViewModel() { AssetsTableViewModels = assetsTableViewModels });
     }
 
+    [Authorize]
     [HttpGet("Inventory")]
     public ActionResult Inventory()
     {
         return View();
     }
 
+    [Authorize]
     [HttpGet("Locations")]
     public async Task<ActionResult> LocationsAsync()
     {
@@ -71,6 +74,7 @@ public class HomeController : Controller
         return View(new LocationsIndexViewModel() { LocationTableViewModels = LocationsTableViewModels });
     }
 
+    [Authorize]
     [HttpGet("Users")]
     public async Task<ActionResult> UsersAsync()
     {
@@ -88,7 +92,16 @@ public class HomeController : Controller
                 Workplace = user.Description?.Workplace ?? ""
             });
         }
-        return View(new UsersIndexViewModel() { UserTableViewModels = UserTableViewModels });    }
+        return View(new UsersIndexViewModel() { UserTableViewModels = UserTableViewModels });
+    }
+
+    [Authorize]
+    [HttpGet("Groups")]
+    public async Task<ActionResult> GroupsAsync()
+    {
+        IEnumerable<GroupModel> groups = await _ldap.ListGroupsAsync();
+        return View(new GroupsIndexViewModel(groups));
+    }
 
     [HttpPost("Login")]
     public async Task<ActionResult> Login(string username, string password)
@@ -121,14 +134,14 @@ public class HomeController : Controller
         switch (authenticationResult.AuthenticationState)
         {
             case UserNotAuthenticatedReason.InvalidCredentials:
-                return View(new LoginViewModel() { ErrorText = "Invalid login credentials" }); // TODO add localization (e.g. T["Invalid login credentials"]; see: https://learn.microsoft.com/de-de/dotnet/core/extensions/localization)
+                return View(new LoginViewModel() { ErrorText = "Invalid login credentials" });
             case UserNotAuthenticatedReason.UserLockedOut:
-                return View(new LoginViewModel() { ErrorText = "Your account has been locked. Wait a few minutes or ask an administrator to unlock you" }); // TODO add localization (e.g. T["Invalid login credentials"]; see: https://learn.microsoft.com/de-de/dotnet/core/extensions/localization)
+                return View(new LoginViewModel() { ErrorText = "Your account has been locked. Wait a few minutes or ask an administrator to unlock you" });
             case UserNotAuthenticatedReason.UserNotAuthorized:
-                return View(new LoginViewModel() { ErrorText = "You are not authorized for login. Ask an administrator to authorize you." }); // TODO add localization (e.g. T["Invalid login credentials"]; see: https://learn.microsoft.com/de-de/dotnet/core/extensions/localization)
+                return View(new LoginViewModel() { ErrorText = "You are not authorized for login. Ask an administrator to authorize you." });
             default:
                 await HttpContext.RaiseError(new HellFrozeOverException());
-                return View(new LoginViewModel() { ErrorText = "Hell froze over. Make a screenshot and send it to an administrator." }); // TODO add localization (e.g. T["Invalid login credentials"]; see: https://learn.microsoft.com/de-de/dotnet/core/extensions/localization)
+                return View(new LoginViewModel() { ErrorText = "Hell froze over. Make a screenshot and send it to an administrator." });
         }
     }
 

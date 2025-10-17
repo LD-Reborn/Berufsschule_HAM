@@ -13,8 +13,6 @@
         <div class="col-md-3 text-center">
             <input type="text" id="barcodeInput" class="form-control mt-3" placeholder="@T["Asset ID"]" />
             <button id="enterAssetIdManuallyButton" class="btn btn-secondary mt-3">@T["Enter asset ID manually"]</button>
-        </div>
-        <div class="col-md-6 text-center">
             <div id="reader" style="display:none" class="mt-3"></div>
             <button id="scanBarcodeButton" class="btn btn-primary mt-3">@T["Scan barcode"]</button>
         </div>
@@ -174,7 +172,6 @@
             const modal = new bootstrap.Modal(viewModal);
 
             viewContent.innerHTML = '<p class="text-center text-muted">@T["Loading..."]</p>';
-            modal.show();
 
             try {
                 const response = await fetch(`/Assets/Get?cn=${decodedText}`);
@@ -182,9 +179,12 @@
                 const asset = json.assetsModel;
 
                 if (!asset) {
-                    viewContent.innerHTML = `<p class="text-danger text-center">@T["Asset not found."]</p>`;
+                    const input = document.getElementById("barcodeInput");
+                    input.classList.add("is-invalid");
+                    showToast('@T["Asset not found."]', 'danger');
                     return;
                 }
+                modal.show();
 
                 const html = `
                     <div class="row g-3">
@@ -311,16 +311,6 @@
                     onScanSuccess,
                     onScanError
                 );
-                
-
-                document.getElementById('viewAssetModal').addEventListener('hidden.bs.modal', () => {
-                    html5QrCode.start(
-                        { facingMode: "environment" },
-                        { fps: 10, qrbox: { width: 300, height: 150 } },
-                        onScanSuccess,
-                        onScanError
-                    ).catch(err => console.error("Error restarting scanner:", err));
-                });
             });
         }
 
@@ -378,6 +368,11 @@
                 }
             });
         }
+
+        document.getElementById("barcodeInput").addEventListener("input", e => {
+            e.target.classList.remove("is-invalid");
+        });
+
     </script>
 }
 

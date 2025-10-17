@@ -29,3 +29,15 @@ public class UsersDeleteRequestModel(bool successful, string exception = "None")
 
     public string? Exception { get; set; } = exception;
 }
+
+public class UsersAddGroupRequestModel
+{
+    public required string Uid { get; set; }
+    public required string GroupUid { get; set; }
+}
+
+public class UsersRemoveGroupRequestModel
+{
+    public required string Uid { get; set; }
+    public required string GroupUid { get; set; }
+}

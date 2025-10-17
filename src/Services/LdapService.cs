@@ -297,7 +297,7 @@ public async Task CreateAsset(LdapAttributeSet attributeSet)
                 }
                 if (CompareStringToSha256(password, user.UserPassword))
                 {
-                    return new() { Success = true };
+                    return new() { Success = true, UserModel = user };
                 }
                 return new() { Success = false, AuthenticationState = UserNotAuthenticatedReason.InvalidCredentials };
             }

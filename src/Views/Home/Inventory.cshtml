@@ -313,16 +313,6 @@
                     onScanSuccess,
                     onScanError
                 );
-                
-
-                document.getElementById('viewAssetModal').addEventListener('hidden.bs.modal', () => {
-                    html5QrCode.start(
-                        { facingMode: "environment" },
-                        { fps: 10, qrbox: { width: 300, height: 150 } },
-                        onScanSuccess,
-                        onScanError
-                    ).catch(err => console.error("Error restarting scanner:", err));
-                });
             });
         }
 

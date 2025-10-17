@@ -29,6 +29,7 @@ public class UserDescription
     public required string BirthDate { get; set; }
     public required UserAddress Address { get; set; }
     public required string Workplace { get; set; }
+    public List<string>? Groups { get; set; }
 }
 
 public class UserAddress
@@ -40,8 +41,9 @@ public class UserAddress
 
 public class UserAuthenticationResult
 {
-    public required bool Success;
+    public required bool Success { get; set; }
     public UserNotAuthenticatedReason AuthenticationState { get; set; } = UserNotAuthenticatedReason.None;
+    public UserModel? UserModel { get; set; }
 }
 
 public enum UserNotAuthenticatedReason

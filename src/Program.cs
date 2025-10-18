@@ -94,7 +94,7 @@ app.UseStaticFiles(new StaticFileOptions
     OnPrepareResponse = ctx =>
     {
         string requestPath = ctx.Context.Request.Path.ToString();
-        if (requestPath.EndsWith(".css") || requestPath.EndsWith(".js"))
+        if (requestPath.EndsWith(".css") || requestPath.EndsWith(".js") || requestPath.EndsWith(".png") || requestPath.EndsWith(".ico"))
         {
             ctx.Context.Response.GetTypedHeaders().CacheControl =
                 new Microsoft.Net.Http.Headers.CacheControlHeaderValue()

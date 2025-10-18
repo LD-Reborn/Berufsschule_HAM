@@ -13,13 +13,32 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value>
     </resheader>
 
-    <data name="Overview" xml:space="preserve">
-        <value>Übersicht</value>
+    <data name="Home Page" xml:space="preserve">
+        <value>Hauptseite</value>
     </data>
-    <data name="Inventory asset" xml:space="preserve">
-        <value>Asset inventarisieren</value>
+    <data name="Hi, {0}!" xml:space="preserve">
+        <value>Hallo {0}!</value>
     </data>
-    <data name="Create user" xml:space="preserve">
-        <value>Benutzer anlegen</value>
+    <data name="Hi!" xml:space="preserve">
+        <value>Hallo!</value>
     </data>
+    <data name="Inventory" xml:space="preserve">
+        <value>Inventur</value>
+    </data>
+    <data name="Manage Assets" xml:space="preserve">
+        <value>Assets verwalten</value>
+    </data>
+    <data name="Manage Locations" xml:space="preserve">
+        <value>Orte verwalten</value>
+    </data>
+    <data name="Manage Users" xml:space="preserve">
+        <value>Benutzer verwalten</value>
+    </data>
+    <data name="Manage Groups" xml:space="preserve">
+        <value>Gruppen verwalten</value>
+    </data>
+    <data name="Navigate from here or the navigation bar" xml:space="preserve">
+        <value>Navigiere von hier oder über die Navigationsleiste</value>
+    </data>
+    
 </root>

@@ -23,16 +23,13 @@
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar bg border-bottom box-shadow mb-3">
             <a href="#main-content" class="skip-link btn btn-primary">@T["Jump to content"]</a>
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Berufsschule_HAM</a>
+                <a class="" asp-area="" asp-controller="Home" asp-action="Index"><img src="/HAM_Banner_xs.png" alt="Logo" style="max-height: 40px;"></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text" asp-area="" asp-controller="Home" asp-action="Index">@T["Quick-Actions"]</a>
-                        </li>
                         @if (User.Identity?.IsAuthenticated ?? false)
                         {
                             @if (User.HasClaim(ClaimTypes.Role, "CanInventorize"))

@@ -54,8 +54,8 @@
     <data name="Download Barcode" xml:space="preserve">
         <value>Barcode herunterladen</value>
     </data>
-    <data name="Print Barcode" xml:space="preserve">
-        <value>Barcode drucken</value>
+    <data name="Add Barcode to print batch" xml:space="preserve">
+        <value>Barcode zum Druckauftragsstapel hinzufügen</value>
     </data>
     <data name="Name" xml:space="preserve">
         <value>Name</value>

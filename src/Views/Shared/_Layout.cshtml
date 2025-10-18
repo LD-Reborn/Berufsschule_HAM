@@ -19,6 +19,10 @@
     <link rel="stylesheet" href="~/Berufsschule_HAM.styles.css" asp-append-version="true" />
 </head>
 <body data-bs-theme="dark">
+    <script>
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.body.setAttribute('data-bs-theme', prefersDark ? 'dark' : 'light');
+    </script>
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar bg border-bottom box-shadow mb-3">
             <a href="#main-content" class="skip-link btn btn-primary">@T["Jump to content"]</a>

@@ -67,7 +67,7 @@ public class LocationsController : Controller
     }
     
     [HttpPost("Update")]
-    public async Task<bool> Update(LocationsModifyRequestModel requestModel)
+    public async Task<bool> Update([FromBody]LocationsModifyRequestModel requestModel)
     {
         if (requestModel is null)
         {

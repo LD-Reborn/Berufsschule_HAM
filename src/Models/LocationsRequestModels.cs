@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Berufsschule_HAM.Models;
 
 public class LocationsCreateRequestModel
@@ -7,7 +9,9 @@ public class LocationsCreateRequestModel
 
 public class LocationsModifyRequestModel
 {
+    [JsonPropertyName("Location")]
     public required string Location { get; set; }
+    [JsonPropertyName("Description")]
     public required LocationsDescription Description { get; set; }
 }
 

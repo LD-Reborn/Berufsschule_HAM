@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Berufsschule_HAM.Models;
 
@@ -26,17 +27,24 @@ public class UserModel
 
 public class UserDescription
 {
+    [JsonPropertyName("BirthDate")]
     public required string BirthDate { get; set; }
+    [JsonPropertyName("Address")]
     public required UserAddress Address { get; set; }
+    [JsonPropertyName("Workplace")]
     public required string Workplace { get; set; }
+    [JsonPropertyName("Groups")]
     public List<string>? Groups { get; set; }
 }
 
 public class UserAddress
 {
+    [JsonPropertyName("City")]
     public string? City { get; set; }
+    [JsonPropertyName("Street")]
     public string? Street { get; set; }
-    public string? StreetNr { get; set; }
+    [JsonPropertyName("StreetNr")]
+    public int? StreetNr { get; set; }
 }
 
 public class UserAuthenticationResult
@@ -61,5 +69,5 @@ public class UserTableViewModel
     public required string Title { get; set; }
     public required string Name { get; set; }
     public required string Surname { get; set; }
-    public required string Workplace { get; set; }
+    public required UserDescription Description { get; set; }
 }

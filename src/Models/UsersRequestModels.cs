@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Berufsschule_HAM.Models;
 
 public class UsersIndexRequestModel
@@ -13,13 +15,21 @@ public class UsersIndexRequestModel
 
 public class UsersModifyRequestModel
 {
-    public required string uid { get; set; }
+    [JsonPropertyName("Uid")]
+    public required string Uid { get; set; }
+    [JsonPropertyName("NewUid")]
     public string? NewUid { get; set; } = null;
+    [JsonPropertyName("Cn")]
     public string? Cn { get; set; } = null;
+    [JsonPropertyName("Sn")]
     public string? Sn { get; set; } = null;
+    [JsonPropertyName("Title")]
     public string? Title { get; set; } = null;
-    public string? Description { get; set; } = null;
+    [JsonPropertyName("Description")]
+    public UserDescription? Description { get; set; } = null;
+    [JsonPropertyName("JpegPhoto")]
     public string? JpegPhoto { get; set; } = null;
+    [JsonPropertyName("UserPassword")]
     public string? UserPassword { get; set; } = null;
 }
 

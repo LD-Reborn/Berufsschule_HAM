@@ -89,7 +89,7 @@ public class HomeController : Controller
                 Surname = user.Sn ?? "",
                 Title = user.Title ?? "",
                 Uid = user.Uid,
-                Workplace = user.Description?.Workplace ?? ""
+                Description = user.Description ?? new() {Address = new(), BirthDate = "", Workplace = "", Groups = []}
             });
         }
         return View(new UsersIndexViewModel() { UserTableViewModels = UserTableViewModels });

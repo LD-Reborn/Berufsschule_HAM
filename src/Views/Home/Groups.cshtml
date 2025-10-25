@@ -323,7 +323,7 @@
                         default:
                             break;
                     }
-                    showToast("@T["Error"]: " + result.exception || '@T["Error creating group"]', 'danger');
+                    showToast("@T["Error"]: " + exception || '@T["Error creating group"]', 'danger');
                 }
             } catch (err) {
                 console.error(err);
@@ -422,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } catch (err) {
             console.error(err);
-            showToast('Error loading group data', 'danger');
+            showToast('@T["Error loading group data"]', 'danger');
         }
     });
 
@@ -466,7 +466,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (result.success) {
                 bootstrap.Modal.getInstance(updateModal).hide();
-                showToast('Group updated successfully', 'success');
+                showToast('@T["Group updated successfully"]', 'success');
 
                 // Optionally refresh the row
                 const row = [...document.querySelectorAll('tr')]
@@ -509,11 +509,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
             } else {
-                showToast(result.reason || 'Error updating group', 'danger');
+                showToast(result.reason || '@T["Error updating group"]', 'danger');
             }
         } catch (err) {
             console.error(err);
-            showToast('Error contacting server', 'danger');
+            showToast('@T["Error contacting server"]', 'danger');
         }
     });
 });

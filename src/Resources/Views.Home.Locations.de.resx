@@ -19,4 +19,46 @@
     <data name="Create location" xml:space="preserve">
         <value>Ort anlegen</value>
     </data>
+    <data name="Location ID" xml:space="preserve">
+        <value>Ort ID</value>
+    </data>
+    <data name="Location name" xml:space="preserve">
+        <value>Ort Name</value>
+    </data>
+    <data name="Room number" xml:space="preserve">
+        <value>Raumnummer</value>
+    </data>
+    <data name="Seat" xml:space="preserve">
+        <value>Sitz</value>
+    </data>
+    <data name="Action" xml:space="preserve">
+        <value>Aktion</value>
+    </data>
+    <data name="Edit" xml:space="preserve">
+        <value>Anpassen</value>
+    </data>
+    <data name="Delete" xml:space="preserve">
+        <value>Löschen</value>
+    </data>
+    <data name="Location deleted successfully" xml:space="preserve">
+        <value>Ort erfolgreich gelöscht</value>
+    </data>
+    <data name="Unknown error" xml:space="preserve">
+        <value>Unbekannter Fehler</value>
+    </data>
+    <data name="Error contacting server" xml:space="preserve">
+        <value>Server konnte nicht erreicht werden</value>
+    </data>
+    <data name="Location updated successfully" xml:space="preserve">
+        <value>Ort wurde erfolgreich angepasst</value>
+    </data>
+    <data name="Location update failed" xml:space="preserve">
+        <value>Ort konnte nicht angepasst werden</value>
+    </data>
+    <data name="Location created successfully" xml:space="preserve">
+        <value>Ort wurde erfolgreich erstellt</value>
+    </data>
+    <data name="Location creation failed" xml:space="preserve">
+        <value>Erstellung des Ortes ist fehlgeschlagen</value>
+    </data>
 </root>

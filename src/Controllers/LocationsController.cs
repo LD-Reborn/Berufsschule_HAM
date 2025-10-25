@@ -26,8 +26,8 @@ public class LocationsController : Controller
         return list;
     }
 
-    [HttpGet("Create")]
-    public async Task<bool> Create(LocationsCreateRequestModel model)
+    [HttpPost("Create")]
+    public async Task<bool> Create([FromBody]LocationsCreateRequestModel model)
     {
         try
         {
@@ -67,7 +67,7 @@ public class LocationsController : Controller
     }
     
     [HttpPost("Update")]
-    public async Task<bool> Update(LocationsModifyRequestModel requestModel)
+    public async Task<bool> Update([FromBody]LocationsModifyRequestModel requestModel)
     {
         if (requestModel is null)
         {

@@ -112,4 +112,13 @@
     <data name="Yes, Delete" xml:space="preserve">
         <value>Ja, löschen</value>
     </data>
+    <data name="Error loading group data" xml:space="preserve">
+        <value>Fehler beim Laden der Gruppendaten</value>
+    </data>
+    <data name="Group updated successfully" xml:space="preserve">
+        <value>Gruppe wurde erfolgreich angepasst</value>
+    </data>
+    <data name="Error updating group" xml:space="preserve">
+        <value>Fehler beim Anpassen der Gruppe</value>
+    </data>
 </root>

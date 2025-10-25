@@ -13,12 +13,16 @@ public class UsersIndexRequestModel
     public bool UserPassword { get; set; } = true;
 }
 
-public class UsersModifyRequestModel
+public class UsersModifyRequestModel : UsersCreateRequestModel
 {
     [JsonPropertyName("Uid")]
-    public required string Uid { get; set; }
+    public required string Uid { get; set; }    
     [JsonPropertyName("NewUid")]
     public string? NewUid { get; set; } = null;
+}
+
+public class UsersCreateRequestModel
+{
     [JsonPropertyName("Cn")]
     public string? Cn { get; set; } = null;
     [JsonPropertyName("Sn")]

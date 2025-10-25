@@ -4,6 +4,7 @@ namespace Berufsschule_HAM.Models;
 
 public class LocationsCreateRequestModel
 {
+    [JsonPropertyName("Description")]
     public required LocationsDescription LocationsDescription { get; set; }
 }
 

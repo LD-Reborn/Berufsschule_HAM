@@ -26,8 +26,8 @@ public class LocationsController : Controller
         return list;
     }
 
-    [HttpGet("Create")]
-    public async Task<bool> Create(LocationsCreateRequestModel model)
+    [HttpPost("Create")]
+    public async Task<bool> Create([FromBody]LocationsCreateRequestModel model)
     {
         try
         {

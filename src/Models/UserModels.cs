@@ -64,7 +64,6 @@ public enum UserNotAuthenticatedReason
 
 public class UserTableViewModel
 {
-    public required string JpegPhoto { get; set; }
     public required string Uid { get; set; }
     public required string Title { get; set; }
     public required string Name { get; set; }

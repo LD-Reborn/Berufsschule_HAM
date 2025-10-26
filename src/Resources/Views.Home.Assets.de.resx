@@ -166,4 +166,7 @@
     <data name="Select user" xml:space="preserve">
         <value>Benutzer auswählen</value>
     </data>
+    <data name="Successfully added barcode to print batch" xml:space="preserve">
+        <value>Barcode wurde erfolgreich dem Auftragsstapel hinzugefügt</value>
+    </data>
 </root>

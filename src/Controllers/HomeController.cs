@@ -32,9 +32,7 @@ public class HomeController : Controller
     [HttpGet("Assets")]
     public async Task<IActionResult> Assets()
     {
-        IEnumerable<UserModel> users = await _ldap.ListUsersAsync();
         IEnumerable<AssetModel> assets = await _ldap.ListDeviceAsync();
-        IEnumerable<LocationModel> locations = await _ldap.ListLocationsAsync();
         List<AssetsTableViewModel> assetsTableViewModels = [];
         foreach (AssetModel asset in assets)
         {

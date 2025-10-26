@@ -157,4 +157,13 @@
     <data name="Add Barcode to print batch" xml:space="preserve">
         <value>Barcode zum Druckauftragsstapel hinzufügen</value>
     </data>
+    <data name="Select location" xml:space="preserve">
+        <value>Ort auswählen</value>
+    </data>
+    <data name="Select owner" xml:space="preserve">
+        <value>Besitzer auswählen</value>
+    </data>
+    <data name="Select user" xml:space="preserve">
+        <value>Benutzer auswählen</value>
+    </data>
 </root>

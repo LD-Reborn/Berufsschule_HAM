@@ -43,4 +43,7 @@
     <data name="Error loading locations" xml:space="preserve">
         <value>Fehler beim Laden der Orte</value>
     </data>
+    <data name="Select user" xml:space="preserve">
+        <value>Benutzer auswählen</value>
+    </data>
 </root>

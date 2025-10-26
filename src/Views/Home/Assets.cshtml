@@ -70,35 +70,6 @@
     </div>
 </div>
 
-<!-- Table filter -->
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const filters = document.querySelectorAll('.column-filter');
-    const table = document.querySelector('table');
-    const tbody = table.querySelector('tbody');
-
-    filters.forEach(filter => {
-        filter.addEventListener('input', () => {
-            const rows = tbody.querySelectorAll('tr');
-            const filterValues = Array.from(filters).map(f => f.value.toLowerCase().trim());
-
-            rows.forEach(row => {
-                const cells = row.querySelectorAll('td');
-                let visible = true;
-
-                filterValues.forEach((val, i) => {
-                    if (val && !cells[i].textContent.toLowerCase().includes(val)) {
-                        visible = false;
-                    }
-                });
-
-                row.style.display = visible ? '' : 'none';
-            });
-        });
-    });
-});
-</script>
-
 <!-- Asset Delete Confirmation Modal -->
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">

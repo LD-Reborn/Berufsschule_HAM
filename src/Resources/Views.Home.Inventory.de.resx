@@ -144,4 +144,7 @@
     <data name="Select location" xml:space="preserve">
         <value>Ort auswählen</value>
     </data>
+    <data name="Successfully added barcode to print batch" xml:space="preserve">
+        <value>Barcode wurde erfolgreich dem Auftragsstapel hinzugefügt</value>
+    </data>
 </root>

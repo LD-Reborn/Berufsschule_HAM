@@ -37,4 +37,10 @@
     <data name="Login" xml:space="preserve">
         <value>Anmelden</value>
     </data>
+    <data name="Select location" xml:space="preserve">
+        <value>Ort auswählen</value>
+    </data>
+    <data name="Error loading locations" xml:space="preserve">
+        <value>Fehler beim Laden der Orte</value>
+    </data>
 </root>

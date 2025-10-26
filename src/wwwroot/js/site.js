@@ -126,7 +126,7 @@ async function loadLocationsIntoSelect(selectElement, selectedValue = null) {
         selectElement.innerHTML = `<option value="">${appTranslations.selectLocation}</option>`;
 
         locations.forEach(loc => {
-            const text = `${loc.description.Location}, Room ${loc.description.RoomNumber}, Seat ${loc.description.Seat}`;
+            const text = `${loc.location}`;
             const option = document.createElement('option');
             option.value = loc.location;
             option.textContent = text;

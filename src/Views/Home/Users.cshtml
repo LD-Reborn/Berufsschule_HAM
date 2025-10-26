@@ -586,6 +586,10 @@
                                     data-user-title="${data.Title || ''}"
                                     data-user-name="${data.Cn || ''}"
                                     data-user-surname="${data.Sn || ''}"
+                                    data-user-birthdate="${data.BirthDate}"
+                                    data-user-address-city="${data.Description.Address.City}"
+                                    data-user-address-street="${data.Description.Address.Street}"
+                                    data-user-address-streetnr="${data.Description.Address.StreetNr}"
                                     data-user-workplace="${data.Description?.Workplace || ''}"
                                     data-user-groups='${JSON.stringify(data.Description?.Groups || [])}'
                                     data-bs-toggle="modal"
@@ -602,6 +606,9 @@
                             </div>
                         </td>
                     `;
+                    newRow.setAttribute("data-asset-id", result.Uid);
+                    newRow.classList.toggle("user-row");
+                    registerRowDetailviewClick(newRow);
                     tbody.appendChild(newRow);
                 } else {
                     showToast(`${result.Exception || '@T["Create failed"]'}`, 'danger');
@@ -699,52 +706,53 @@
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         const rows = document.querySelectorAll('table tbody tr');
+
+        rows.forEach(row => registerRowDetailviewClick(row));
+    });
+    function registerRowDetailviewClick(row) {
         const detailModalEl = document.getElementById('detailModal');
         const detailModal = new bootstrap.Modal(detailModalEl);
+        row.addEventListener('click', (e) => {
+            // Don’t trigger when clicking inside the action buttons
+            if (e.target.closest('button')) return;
 
-        rows.forEach(row => {
-            row.addEventListener('click', (e) => {
-                // Don’t trigger when clicking inside the action buttons
-                if (e.target.closest('button')) return;
+            const updateBtn = row.querySelector('.btn-warning[data-user-id]');
+            if (!updateBtn) return;
 
-                const updateBtn = row.querySelector('.btn-warning[data-user-id]');
-                if (!updateBtn) return;
-
-                // Extract data from update button
-                const data = {
-                    uid: updateBtn.dataset.userId,
-                    title: updateBtn.dataset.userTitle,
-                    name: updateBtn.dataset.userName,
-                    surname: updateBtn.dataset.userSurname,
-                    workplace: updateBtn.dataset.userWorkplace,
-                    birthdate: updateBtn.dataset.userBirthdate,
-                    city: updateBtn.dataset.userAddressCity,
-                    street: updateBtn.dataset.userAddressStreet,
-                    streetNr: updateBtn.dataset.userAddressStreetnr,
-                    groups: JSON.parse(updateBtn.dataset.userGroups || '[]'),
-                };
+            // Extract data from update button
+            const data = {
+                uid: updateBtn.dataset.userId,
+                title: updateBtn.dataset.userTitle,
+                name: updateBtn.dataset.userName,
+                surname: updateBtn.dataset.userSurname,
+                workplace: updateBtn.dataset.userWorkplace,
+                birthdate: updateBtn.dataset.userBirthdate,
+                city: updateBtn.dataset.userAddressCity,
+                street: updateBtn.dataset.userAddressStreet,
+                streetNr: updateBtn.dataset.userAddressStreetnr,
+                groups: JSON.parse(updateBtn.dataset.userGroups || '[]'),
+            };
 
 
-                // Fill modal fields
-                document.getElementById('detailUid').value = data.uid || '';
-                document.getElementById('detailTitle').value = data.title || '';
-                document.getElementById('detailName').value = data.name || '';
-                document.getElementById('detailSurname').value = data.surname || '';
-                document.getElementById('detailBirthdate').value = data.birthdate || '';
-                document.getElementById('detailCity').value = data.city || '';
-                document.getElementById('detailStreet').value = data.street || '';
-                document.getElementById('detailStreetNr').value = data.streetNr || '';
-                document.getElementById('detailWorkplace').value = data.workplace || '';
-                document.getElementById('detailGroups').value = data.groups.join(', ') || '';
+            // Fill modal fields
+            document.getElementById('detailUid').value = data.uid || '';
+            document.getElementById('detailTitle').value = data.title || '';
+            document.getElementById('detailName').value = data.name || '';
+            document.getElementById('detailSurname').value = data.surname || '';
+            document.getElementById('detailBirthdate').value = data.birthdate || '';
+            document.getElementById('detailCity').value = data.city || '';
+            document.getElementById('detailStreet').value = data.street || '';
+            document.getElementById('detailStreetNr').value = data.streetNr || '';
+            document.getElementById('detailWorkplace').value = data.workplace || '';
+            document.getElementById('detailGroups').value = data.groups.join(', ') || '';
 
-                // Photo
-                const imgEl = row.querySelector('td:first-child img');
-                const detailPhoto = document.getElementById('detailPhoto');
-                detailPhoto.src = `/Home/UserPhoto?uid=${data.uid}&size=256`;
-                detailModal.show();
-            });
+            // Photo
+            const imgEl = row.querySelector('td:first-child img');
+            const detailPhoto = document.getElementById('detailPhoto');
+            detailPhoto.src = `/Home/UserPhoto?uid=${data.uid}&size=256`;
+            detailModal.show();
         });
-    });
+    }
 </script>
 
 <style>

@@ -495,9 +495,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const asset = responseJson.assetsModel;
             
             const locationSelect = updateForm.querySelector('#updateLocationSelect');
-            await loadLocationsIntoSelect(locationSelect, asset.Location);
             const usersSelect = updateForm.querySelector('#updateUsersSelect');
-            await loadUsersIntoSelect(usersSelect, asset.Owner);
+            await Promise.all([
+                loadLocationsIntoSelect(locationSelect, asset.Location),
+                loadUsersIntoSelect(usersSelect, asset.Owner)
+            ]);
 
             for (const [key, value] of Object.entries(asset)) {
                 const input = updateForm.querySelector(`[name="${key}"]`);

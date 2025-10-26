@@ -138,4 +138,10 @@
     <data name="Asset updated successfully" xml:space="preserve">
         <value>Asset wurde erfolgreich angepasst</value>
     </data>
+    <data name="Select user" xml:space="preserve">
+        <value>Benutzer auswählen</value>
+    </data>
+    <data name="Select location" xml:space="preserve">
+        <value>Ort auswählen</value>
+    </data>
 </root>

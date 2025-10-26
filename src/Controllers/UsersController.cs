@@ -63,6 +63,10 @@ public class UsersController : Controller
     [HttpPost("Create")]
     public async Task<UsersCreateResponseModel> Create([FromBody] UsersCreateRequestModel requestModel)
     {
+        if (requestModel is null)
+        {
+            return new() { Success = false, Exception = "The request model is null" };
+        }
         try
         {
             string? jpegPhoto = requestModel.JpegPhoto;

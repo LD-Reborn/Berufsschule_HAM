@@ -83,10 +83,8 @@ public class HomeController : Controller
         List<UserTableViewModel> UserTableViewModels = [];
         foreach (UserModel user in users)
         {
-            string photo = user.JpegPhoto is not null && user.JpegPhoto.Length > 0 ? ImageHelper.ResizeAndConvertToBase64(Convert.FromBase64String(user.JpegPhoto), 32) : "";
             UserTableViewModels.Add(new()
             {
-                JpegPhoto = photo,
                 Name = user.Cn ?? "",
                 Surname = user.Sn ?? "",
                 Title = user.Title ?? "",

@@ -41,3 +41,26 @@ body {
   height: 2rem;
   float: right;
 }
+
+/* Tomselect dark mode theme */
+[data-bs-theme="dark"] .ts-control,
+[data-bs-theme="dark"] .ts-dropdown {
+  color: #f8f9fa !important;
+  border-color: #444 !important;
+}
+
+[data-bs-theme="dark"] .ts-control input,
+[data-bs-theme="dark"] .ts-dropdown .option,
+[data-bs-theme="dark"] .ts-dropdown .item {
+  color: #f8f9fa !important;
+}
+
+[data-bs-theme="dark"] .ts-dropdown .option:hover,
+[data-bs-theme="dark"] .ts-dropdown .active {
+  color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .ts-control .item {
+  color: #f8f9fa !important;
+  border-color: #666 !important;
+}

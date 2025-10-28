@@ -16,9 +16,8 @@ public class LocationsModifyRequestModel
     public required LocationsDescription Description { get; set; }
 }
 
-public class LocationsDeleteRequestModel(bool successful, string exception = "None")
+public class LocationsDeleteRequestModel
 {
-    public bool Success { get; set; } = successful;
-
-    public string? Exception { get; set; } = exception;
+    [JsonPropertyName("cn")]
+    public required string Cn { get; set; }
 }

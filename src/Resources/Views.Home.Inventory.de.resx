@@ -25,6 +25,9 @@
     <data name="Scan barcode" xml:space="preserve">
         <value>Barcode scannen</value>
     </data>
+    <data name="Add a new asset" xml:space="preserve">
+        <value>Asset hinzufügen</value>
+    </data>
     <data name="Asset Details" xml:space="preserve">
         <value>Asset Details</value>
     </data>

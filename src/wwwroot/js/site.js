@@ -124,7 +124,8 @@ document.addEventListener('DOMContentLoaded', () => {
 async function loadLocationsIntoSelect(selectElement, selectedValue = null) {
     try {
         const response = await fetch('/Locations/Index');
-        const locations = await response.json();
+        const data = await response.json();
+        const locations = data.locations;
 
         const ts = selectElement.tomselect;
 

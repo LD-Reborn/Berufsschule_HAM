@@ -77,16 +77,16 @@
             const BARCODE_TYPE = "@barcodeType";
             switch (BARCODE_TYPE.toUpperCase()) {
                 case "EAN13":
-                    decodedText = decodedText.substr(0, 11);
+                    decodedText = decodedText.slice(0,-1);
                     break;
                 case "EAN8":
-                    decodedText = decodedText.substr(0, 6);
+                    decodedText = decodedText.slice(0,-1);
                     break;
                 case "UPC":
-                    decodedText = decodedText.substr(0, 10);
+                    decodedText = decodedText.slice(0,-1);
                     break;
                 case "ITF14":
-                    decodedText = decodedText.substr(0, 12);
+                    decodedText = decodedText.slice(0,-1);
                     break;
                 case "MSI10":
                     decodedText = decodedText.slice(0,-1);

@@ -6,5 +6,8 @@ This Project serves the purpose of managing Hardware-Assets
 # Development documentation
 All information regarding development can be found [here](docs/Development.md).
 
+# Administration documentation
+All information regarding configuration and administration can be found [here](docs/Administration.md).
+
 # User documentation
 All information regarding general usage can be found [here](docs/Userdocumentation.md).

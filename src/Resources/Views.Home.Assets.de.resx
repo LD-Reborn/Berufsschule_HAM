@@ -151,6 +151,12 @@
     <data name="Barcode" xml:space="preserve">
         <value>Barcode</value>
     </data>
+    <data name="Inventory" xml:space="preserve">
+        <value>Inventur</value>
+    </data>
+    <data name="Information" xml:space="preserve">
+        <value>Informationen</value>
+    </data>
     <data name="Download Barcode" xml:space="preserve">
         <value>Barcode herunterladen</value>
     </data>

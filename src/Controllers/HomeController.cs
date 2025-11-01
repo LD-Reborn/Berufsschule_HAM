@@ -77,7 +77,7 @@ public class HomeController : Controller
     [HttpGet("Users")]
     public async Task<ActionResult> UsersAsync()
     {
-        IEnumerable<UserModel> users = await _ldap.ListUsersAsync();
+        IEnumerable<UserModel> users = await _ldap.ListUsersAsync([.. _ldap.UsersAttributes.Where(attr => attr != "jpegPhoto" && attr != "userPassword")]);
         List<UserTableViewModel> UserTableViewModels = [];
         foreach (UserModel user in users)
         {

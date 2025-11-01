@@ -77,10 +77,7 @@ public partial class LdapService : IDisposable
 
     public async Task<IEnumerable<UserModel>> ListUsersAsync()
     {
-        IEnumerable<Dictionary<string, string>> users = await ListObjectBy(UsersBaseDn, "", UsersAttributes);
-        List<UserModel> models = [];
-        users.ToList().ForEach(x => models.Add(new UserModel(x) {Uid = x["uid"]}));        
-        return models;
+        return await ListUsersAsync(UsersAttributes);
     }
 
     public async Task<MigrationModel> GetMigrationVersionAsync()

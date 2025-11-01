@@ -82,4 +82,7 @@
     <data name="Confirm Delete" xml:space="preserve">
         <value>Löschen bestätigen</value>
     </data>
+    <data name="Entry already exists" xml:space="preserve">
+        <value>Eintrag mit diesem Namen existiert bereits</value>
+    </data>
 </root>

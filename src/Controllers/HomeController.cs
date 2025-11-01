@@ -95,6 +95,7 @@ public class HomeController : Controller
 
     [Authorize(Roles = "CanManageUsers")]
     [HttpGet("UserPhoto")]
+    [ResponseCache(Duration = 3600, Location = ResponseCacheLocation.Any, VaryByQueryKeys = new[] { "uid", "size" })]
     public async Task<IActionResult> UserPhotoAsync(string uid, int? size)
     {
         UserModel? user = await _ldap.GetUserByUidAsync(uid, _ldap.UsersAttributes);

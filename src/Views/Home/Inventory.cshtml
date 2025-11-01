@@ -23,7 +23,7 @@
             <button id="scanBarcodeButton" class="btn btn-primary mt-3">@T["Scan barcode"]</button>
             @if (User.IsInRole("CanManageAssets"))
             {
-                <a asp-controller="Home" asp-action="Assets" class="mt-3" style="display: block;">@T["Add a new asset"]</a>
+                <a asp-controller="Home" asp-action="Assets" asp-route-CreateModal="true" class="mt-3" style="display: block;">@T["Add a new asset"]</a>
             }
         </div>
     </div>

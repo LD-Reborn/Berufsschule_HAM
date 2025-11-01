@@ -256,6 +256,17 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+        // Open modal if URL contains parameter: CreateModal=true
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('CreateModal') === 'true') {
+            const button = document.querySelector('[data-bs-toggle="modal"][data-bs-target="#createAssetModal"]');
+            if (button) {
+                button.click();                
+                urlParams.delete('CreateModal');
+                const newUrl = window.location.pathname + '?' + urlParams.toString();
+                history.replaceState({}, '', newUrl);
+            }
+        }
         const attributesContainer = document.getElementById('attributesContainer');
         const addAttributeBtn = document.getElementById('addAttributeBtn');
 

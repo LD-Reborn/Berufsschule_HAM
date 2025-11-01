@@ -490,10 +490,16 @@
                 </head>
                 <body>
                     <div id="barcodeGrid" class="barcode-grid"></div>
-                    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script>
+                    <script id="jsbarcodeScript" src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script>
                 </body>
             </html>
         `);
+        const waitForJsBarcode = new Promise(resolve => {
+            const script = printWindow.document.getElementById("jsbarcodeScript");
+            script.onload = () => resolve();
+        });
+
+        await waitForJsBarcode;
         const grid = printWindow.document.getElementById("barcodeGrid");
 
         for (let i = 0; i < batch.length; i++) {

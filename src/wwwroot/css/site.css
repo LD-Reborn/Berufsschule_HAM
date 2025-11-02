@@ -64,3 +64,7 @@ body {
   color: #f8f9fa !important;
   border-color: #666 !important;
 }
+
+h3.modal-title {
+  font-size: 1.25rem;
+}

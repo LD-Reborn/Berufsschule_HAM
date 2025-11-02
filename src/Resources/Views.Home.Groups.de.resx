@@ -37,6 +37,9 @@
     <data name="manage groups" xml:space="preserve">
         <value>Gruppen verwalten</value>
     </data>
+    <data name="manage settings" xml:space="preserve">
+        <value>Einstellungen verwalten</value>
+    </data>
     <data name="Action" xml:space="preserve">
         <value>Aktion</value>
     </data>
@@ -78,6 +81,9 @@
     </data>
     <data name="Can manage locations" xml:space="preserve">
         <value>Kann Orte verwalten</value>
+    </data>
+    <data name="Can manage settings" xml:space="preserve">
+        <value>Kann Einstellungen verwalten</value>
     </data>
     <data name="Cancel" xml:space="preserve">
         <value>Abbrechen</value>

@@ -16,7 +16,8 @@ public class GroupsIndexViewModel
                 CanManageAssets = model.Permissions.Any(x => x == GroupPermission.CanManageAssets),
                 CanManageGroups = model.Permissions.Any(x => x == GroupPermission.CanManageGroups),
                 CanManageLocations = model.Permissions.Any(x => x == GroupPermission.CanManageLocations),
-                CanManageUsers = model.Permissions.Any(x => x == GroupPermission.CanManageUsers)
+                CanManageUsers = model.Permissions.Any(x => x == GroupPermission.CanManageUsers),
+                CanManageSettings = model.Permissions.Any(x => x == GroupPermission.CanManageSettings)
             });
         }
     }
@@ -35,4 +36,5 @@ public class GroupsTableViewModel
     public required bool CanManageLocations { get; set; }
     public required bool CanManageAssets { get; set; }
     public required bool CanManageGroups { get; set; }
+    public required bool CanManageSettings { get; set; }
 }

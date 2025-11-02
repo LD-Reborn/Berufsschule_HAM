@@ -29,7 +29,7 @@
 - gidNumber = group id number (e.g. 1)
 - displayName = display name (e.g. "Administrator")
 - description = json string containing data as JSON. E.g.:
-    - `{"Permissions": ["CanInventorize", "CanManageUsers", "CanManageLocations", "CanManageAssets", "CanManageGroups"]}`
+    - `{"Permissions": ["CanInventorize", "CanManageUsers", "CanManageLocations", "CanManageAssets", "CanManageGroups", "CanManageSettings"]}`
 
 ## assets
 - ObjectClass:

@@ -105,6 +105,30 @@ public class MigrationService : IHostedService
         return 2;
     }
 
+    public static async Task<int> UpdateFrom2Async(LdapService ldapService)
+    {
+        // Create the settings ou
+        AdminSettingsModel adminSettings = new() {
+            BarcodeText = "HAM",
+            BarcodeType = "code128",
+            MaxDownloadableUserImageSize = 256,
+            DefaultHashAlgorithm = "SSHA512",
+            Presets = []
+        };
+        string settingsString = JsonSerializer.Serialize(adminSettings);
+        LdapAttributeSet settingsAttributes =
+        [
+            new("objectClass", "organizationalUnit"),
+            new("objectClass", "top"),
+            new("ou", "settings"),
+            new("description", settingsString)
+        ];
+        await TryCreateObjectIgnoreAlreadyExists(ldapService, ldapService.SettingsBaseDn, settingsAttributes);
+
+        return 3;
+    }
+
+
     private static async Task TryCreateObjectIgnoreAlreadyExists(LdapService ldapService, string dn, LdapAttributeSet ldapAttributes)
     {
         try

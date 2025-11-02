@@ -69,6 +69,7 @@ public class UsersController : Controller
         }
         try
         {
+            Task<AdminSettingsModel> settingsTask = _ldap.GetAdminSettingsModelAsync();
             string? jpegPhoto = requestModel.JpegPhoto;
             string? title = requestModel.Title;
             string userPassword = requestModel.UserPassword ?? "";
@@ -79,9 +80,10 @@ public class UsersController : Controller
             description ??= new() {Address = new(), BirthDate = "", Workplace = "", Groups = []};
             if (!userPassword.StartsWith('{'))
             {
+                AdminSettingsModel settings = await settingsTask;
                 byte[] passwordBytes = Encoding.UTF8.GetBytes(userPassword);
-                byte[] hashedPassword = SHA256.HashData(passwordBytes);
-                userPassword = "{SHA256}" + Convert.ToBase64String(hashedPassword);
+                byte[] hashedPassword = settings.hashAlgorithm?.ComputeHash(passwordBytes) ?? throw new Exception("Hash algorithm not instantiated yet");
+                userPassword = $"{{{settings.DefaultHashAlgorithm.ToUpperInvariant()}}}{Convert.ToBase64String(hashedPassword)}";
             }
 
             LdapAttributeSet attributeSet =
@@ -115,6 +117,7 @@ public class UsersController : Controller
         }
         try
         {
+            Task<AdminSettingsModel> settingsTask = _ldap.GetAdminSettingsModelAsync();
             string uid = requestModel.Uid;
             UserModel? user = null;
             if (requestModel.NewUid is not null && requestModel.NewUid.Length > 0)
@@ -136,7 +139,11 @@ public class UsersController : Controller
             }
             if (requestModel.UserPassword is not null && requestModel.UserPassword.Length > 0)
             {
-                await _ldap.UpdateUser(uid, "userPassword", "{SHA256}" + Convert.ToBase64String(SHA256.HashData(Encoding.UTF8.GetBytes(requestModel.UserPassword))));
+                AdminSettingsModel settings = await settingsTask;
+                byte[] passwordBytes = Encoding.UTF8.GetBytes(requestModel.UserPassword);
+                byte[] hashedPassword = settings.hashAlgorithm?.ComputeHash(passwordBytes) ?? throw new Exception("Hash algorithm not instantiated yet");
+                requestModel.UserPassword = $"{{{settings.DefaultHashAlgorithm.ToUpperInvariant()}}}{Convert.ToBase64String(hashedPassword)}";
+                await _ldap.UpdateUser(uid, "userPassword", requestModel.UserPassword);
             }
 
             string newUid = uid;

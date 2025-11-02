@@ -175,4 +175,7 @@
     <data name="Successfully added barcode to print batch" xml:space="preserve">
         <value>Barcode wurde erfolgreich dem Auftragsstapel hinzugefügt</value>
     </data>
+    <data name="Date" xml:space="preserve">
+        <value>Datum</value>
+    </data>
 </root>

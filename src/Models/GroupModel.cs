@@ -48,5 +48,6 @@ public enum GroupPermission
     CanManageUsers,
     CanManageLocations,
     CanManageAssets,
-    CanManageGroups
+    CanManageGroups,
+    CanManageSettings
 }

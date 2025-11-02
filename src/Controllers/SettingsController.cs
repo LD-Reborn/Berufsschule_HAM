@@ -23,14 +23,31 @@ public class SettingsController : Controller
     }
 
     [HttpGet("User")]
-    public new IActionResult User(UsersIndexRequestModel requestModel)
+    public new IActionResult User()
     {
         return View();
     }
-    
+
     [HttpGet("Admin")]
-    public IActionResult Admin(UsersIndexRequestModel requestModel)
+    public async Task<IActionResult> AdminAsync()
     {
+        AdminSettingsModel adminSettingsModel = await _ldap.GetAdminSettingsModelAsync();
         return View();
+    }
+    [HttpPut("Admin")]
+    public async Task<AdminUpdateResponseModel> UpdateAdminAsync([FromBody]AdminUpdateRequestModel adminSettingsRequestModel)
+    {
+        if (adminSettingsRequestModel is null)
+        {
+            _logger.LogWarning("adminUpdateRequestModel is null");
+            return new() {
+                Success = false,
+                ErrorMessage = "adminUpdateRequestModel is null"
+            };
+        }
+        await _ldap.SetAdminSettingsModelAsync(adminSettingsRequestModel.AdminSettingsModel);
+        return new() {
+            Success = true
+        };
     }
 }

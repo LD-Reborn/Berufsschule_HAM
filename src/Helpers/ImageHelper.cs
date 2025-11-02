@@ -13,7 +13,6 @@ public static class ImageHelper
 {
     public static string ResizeAndConvertToBase64(byte[] imageBytes, int size = 32)
     {
-        size = Math.Min(size, 256);
         using var inputStream = new MemoryStream(imageBytes);
         using var image = Image.Load(inputStream);
 

@@ -98,6 +98,7 @@ public class HomeController : Controller
     [ResponseCache(Duration = 3600, Location = ResponseCacheLocation.Any, VaryByQueryKeys = new[] { "uid", "size" })]
     public async Task<IActionResult> UserPhotoAsync(string uid, int? size)
     {
+        Task<AdminSettingsModel> adminSettingsModelTask = _ldap.GetAdminSettingsModelAsync();
         UserModel? user = await _ldap.GetUserByUidAsync(uid, _ldap.UsersAttributes);
         if (user is null || user.JpegPhoto is null)
         {
@@ -106,6 +107,11 @@ public class HomeController : Controller
         if (size is null)
         {
             return File(Convert.FromBase64String(user.JpegPhoto), "image/jpeg");
+        }
+        if (size is not null)
+        {
+            AdminSettingsModel adminSettingsModel = await adminSettingsModelTask;
+            size = Math.Min((int)size, adminSettingsModel.MaxDownloadableUserImageSize);
         }
         string encodedFile = ImageHelper.ResizeAndConvertToBase64(Convert.FromBase64String(user.JpegPhoto), size ?? 32);
         return File(Convert.FromBase64String(encodedFile), "image/jpeg");

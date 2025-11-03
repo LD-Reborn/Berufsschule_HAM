@@ -23,7 +23,10 @@ public class MigrationService : IHostedService
         await MigrateAsync();
     }
 
-    public async Task StopAsync(CancellationToken cancellationToken) { }
+    public async Task StopAsync(CancellationToken cancellationToken)
+    {
+        await Task.CompletedTask;
+    }
     
     public async Task<MigrationModel> MigrateAsync()
     {

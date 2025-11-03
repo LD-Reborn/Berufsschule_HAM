@@ -758,6 +758,7 @@
             // Photo
             const imgEl = row.querySelector('td:first-child img');
             const detailPhoto = document.getElementById('detailPhoto');
+            detailPhoto.src = '';
             detailPhoto.src = `/Home/UserPhoto?uid=${data.uid}&size=256`;
             detailModal.show();
         });

@@ -19,7 +19,7 @@ public class GroupsController : Controller
     }
 
     [HttpGet("Get")]
-    public async Task<GroupsGetResponseModel> GetAsync(GroupsIndexRequestModel model)
+    public async Task<GroupsGetResponseModel> GetAsync(GroupsGetRequestModel model)
     {
         if (model is null)
         {

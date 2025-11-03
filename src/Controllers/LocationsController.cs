@@ -59,7 +59,7 @@ public class LocationsController : Controller
         }
     }
 
-    [HttpGet("Delete")]
+    [HttpDelete("Delete")]
     public async Task<LocationsDeleteResponseModel> DeleteAsync(string cn)
     {
         if (cn is null)

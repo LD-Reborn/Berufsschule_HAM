@@ -46,7 +46,7 @@ public class UsersController : Controller
         }
     }
 
-    [HttpGet("Delete")]
+    [HttpDelete("Delete")]
     public async Task<UsersDeleteRequestModel> Delete(string uid)
     {
         try

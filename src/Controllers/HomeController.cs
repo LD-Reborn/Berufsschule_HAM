@@ -75,22 +75,56 @@ public class HomeController : Controller
 
     [Authorize(Roles = "CanManageUsers")]
     [HttpGet("Users")]
-    public async Task<ActionResult> UsersAsync()
+    public async Task<ActionResult> UsersAsync([FromQuery] int page = 1, [FromQuery] int pageSize = 50)
     {
-        IEnumerable<UserModel> users = await _ldap.ListUsersAsync([.. _ldap.UsersAttributes.Where(attr => attr != "jpegPhoto" && attr != "userPassword")]);
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 10, 100);
+
+        // Fetch all users with jpegPhoto (but not userPassword)
+        IEnumerable<UserModel> allUsers = await _ldap.ListUsersAsync([.. _ldap.UsersAttributes.Where(attr => attr != "userPassword")]);
+        List<UserModel> usersList = allUsers.ToList();
+        int totalUsers = usersList.Count;
+
+        List<UserModel> paginatedUsers = usersList
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToList();
+
         List<UserTableViewModel> UserTableViewModels = [];
-        foreach (UserModel user in users)
+        foreach (UserModel user in paginatedUsers)
         {
+            string? jpegPhotoBase64 = null;
+            if (user.JpegPhoto != null)
+            {
+                try
+                {
+                    byte[] photoBytes = Convert.FromBase64String(user.JpegPhoto);
+                    jpegPhotoBase64 = ImageHelper.ResizeAndConvertToBase64(photoBytes, 48);
+                }
+                catch
+                {
+                    // If image processing fails, leave as null
+                }
+            }
+
             UserTableViewModels.Add(new()
             {
                 Name = user.Cn ?? "",
                 Surname = user.Sn ?? "",
                 Title = user.Title ?? "",
                 Uid = user.Uid,
-                Description = user.Description ?? new() {Address = new(), BirthDate = "", Workplace = "", Groups = []}
+                Description = user.Description ?? new() {Address = new(), BirthDate = "", Workplace = "", Groups = []},
+                JpegPhotoBase64 = jpegPhotoBase64
             });
         }
-        return View(new UsersIndexViewModel() { UserTableViewModels = UserTableViewModels });
+
+        return View(new UsersIndexViewModel()
+        {
+            UserTableViewModels = UserTableViewModels,
+            CurrentPage = page,
+            PageSize = pageSize,
+            TotalUsers = totalUsers
+        });
     }
 
     [Authorize(Roles = "CanManageUsers")]

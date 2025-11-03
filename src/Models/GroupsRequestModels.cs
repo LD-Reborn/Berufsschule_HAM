@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace Berufsschule_HAM.Models;
 
-public class GroupsIndexRequestModel
+public class GroupsGetRequestModel
 {
     public string? Cn { get; set; }
     public bool GidNumber { get; set; } = true;

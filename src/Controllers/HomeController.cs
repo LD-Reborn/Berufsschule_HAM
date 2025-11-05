@@ -75,7 +75,14 @@ public class HomeController : Controller
 
     [Authorize(Roles = "CanManageUsers")]
     [HttpGet("Users")]
-    public async Task<ActionResult> UsersAsync([FromQuery] int page = 1, [FromQuery] int pageSize = 50)
+    public async Task<ActionResult> UsersAsync(
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 50,
+        [FromQuery] string? username = null,
+        [FromQuery] string? title = null,
+        [FromQuery] string? name = null,
+        [FromQuery] string? surname = null,
+        [FromQuery] string? workplace = null)
     {
         page = Math.Max(1, page);
         pageSize = Math.Clamp(pageSize, 10, 100);
@@ -83,6 +90,29 @@ public class HomeController : Controller
         // Fetch all users with jpegPhoto (but not userPassword)
         IEnumerable<UserModel> allUsers = await _ldap.ListUsersAsync([.. _ldap.UsersAttributes.Where(attr => attr != "userPassword")]);
         List<UserModel> usersList = allUsers.ToList();
+
+        // Apply filters
+        if (!string.IsNullOrWhiteSpace(username))
+        {
+            usersList = usersList.Where(u => u.Uid?.Contains(username, StringComparison.OrdinalIgnoreCase) == true).ToList();
+        }
+        if (!string.IsNullOrWhiteSpace(title))
+        {
+            usersList = usersList.Where(u => u.Title?.Contains(title, StringComparison.OrdinalIgnoreCase) == true).ToList();
+        }
+        if (!string.IsNullOrWhiteSpace(name))
+        {
+            usersList = usersList.Where(u => u.Cn?.Contains(name, StringComparison.OrdinalIgnoreCase) == true).ToList();
+        }
+        if (!string.IsNullOrWhiteSpace(surname))
+        {
+            usersList = usersList.Where(u => u.Sn?.Contains(surname, StringComparison.OrdinalIgnoreCase) == true).ToList();
+        }
+        if (!string.IsNullOrWhiteSpace(workplace))
+        {
+            usersList = usersList.Where(u => u.Description?.Workplace?.Contains(workplace, StringComparison.OrdinalIgnoreCase) == true).ToList();
+        }
+
         int totalUsers = usersList.Count;
 
         List<UserModel> paginatedUsers = usersList

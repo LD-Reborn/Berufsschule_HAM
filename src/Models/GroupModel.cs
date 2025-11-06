@@ -21,6 +21,7 @@ public class GroupModel
         string? descriptionValue = ldapData.GetValueOrDefault("description");
         if (descriptionValue is null)
         {
+            DisplayName = Cn;
             Permissions = [];
         }
         else

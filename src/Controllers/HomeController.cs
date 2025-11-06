@@ -100,9 +100,9 @@ public class HomeController : Controller
     {
         Task<AdminSettingsModel> adminSettingsModelTask = _ldap.GetAdminSettingsModelAsync();
         UserModel? user = await _ldap.GetUserByUidAsync(uid, _ldap.UsersAttributes);
-        if (user is null || user.JpegPhoto is null)
+        if (user is null || user.JpegPhoto is null || user.JpegPhoto == "")
         {
-            return NotFound();
+            return File("user_default.jpeg", "image/jpeg");
         }
         if (size is null)
         {

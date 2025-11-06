@@ -173,10 +173,6 @@ public class AssetsController : Controller
             {
                 await _ldap.UpdateAsset(cn, "l", requestModel.Location);
             }
-            else
-            {
-                await _ldap.DeleteAttribute(_ldap.AssetsBaseDn, "cn", cn, "l");
-            }
             if (requestModel.Name is not null)
             {
                 await _ldap.UpdateAsset(cn, "name", requestModel.Name);

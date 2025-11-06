@@ -659,7 +659,7 @@
             <div class="modal-body">
                 <div class="row g-3">
                     <div class="col-md-4 text-center">
-                    <img id="detailPhoto" alt="Photo" class="img-thumbnail rounded-circle" style="max-height:150px;" />
+                    <img id="detailPhoto" alt="Photo" class="img-thumbnail rounded-circle" style="height:150px;" />
                     </div>
                     <div class="col-md-6">
                         <label class="form-label" for="detailUid">@T["Username"]</label>
@@ -758,7 +758,11 @@
             // Photo
             const imgEl = row.querySelector('td:first-child img');
             const detailPhoto = document.getElementById('detailPhoto');
-            detailPhoto.src = `/Home/UserPhoto?uid=${data.uid}&size=256`;
+            detailPhoto.src = '';
+            detailPhoto.src = `/Home/UserPhoto?uid=${data.uid}&size=48`;
+            detailPhoto.onload = () => {
+                detailPhoto.src = `/Home/UserPhoto?uid=${data.uid}&size=256`;
+            };
             detailModal.show();
         });
     }

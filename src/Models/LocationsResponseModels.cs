@@ -7,7 +7,7 @@ public class LocationsDeleteResponseModel(bool successful, string exception = "N
     public string? Exception { get; set; } = exception;
 }
 
-public class LocationsIndexResponseModel
+public class LocationsGetAllResponseModel
 {
     public required IEnumerable<LocationModel> Locations { get; set; }
 }

@@ -19,18 +19,18 @@ public class LocationsController : Controller
         _logger = logger;
     }
 
-    [HttpGet("Index")]
-    public async Task<LocationsIndexResponseModel> Index()
+    [HttpGet("GetAll")]
+    public async Task<LocationsGetAllResponseModel> GetAll()
     {
         try
         {
             IEnumerable<LocationModel> list = await _ldap.ListLocationsAsync();
-            return new LocationsIndexResponseModel { Locations = list };
+            return new LocationsGetAllResponseModel { Locations = list };
         }
         catch (Exception ex)
         {
             _logger.LogError("Unable to list locations: {Message} - {StackTrace}", ex.Message, ex.StackTrace);
-            return new LocationsIndexResponseModel { Locations = [] };
+            return new LocationsGetAllResponseModel { Locations = [] };
         }
     }
 
@@ -59,7 +59,7 @@ public class LocationsController : Controller
         }
     }
 
-    [HttpGet("Delete")]
+    [HttpDelete("Delete")]
     public async Task<LocationsDeleteResponseModel> DeleteAsync(string cn)
     {
         if (cn is null)

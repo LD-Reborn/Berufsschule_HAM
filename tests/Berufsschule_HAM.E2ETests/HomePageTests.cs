@@ -14,13 +14,10 @@ public class HomePageTests : IDisposable
 
     public HomePageTests()
     {
-        serverUrl = "http://localhost:5275";
-        serverUri = new(serverUrl);
-        Task<Process> app = Helper.AppHelper.StartApp(serverUrl);
-
-        var options = new ChromeOptions();
-        //options.AddArgument("--headless");
-        _driver = new ChromeDriver(options);
+        serverUrl = AppHelper.ServerUrl;
+        serverUri = AppHelper.ServerUri;
+        Task<Process> app = AppHelper.StartApp(serverUrl);
+        _driver = AppHelper.GetChromeDriver();
         serverProcess = app.Result;
     }
 
@@ -35,22 +32,35 @@ public class HomePageTests : IDisposable
     [Fact]
     public void HomePage_ShouldSucceedLogin()
     {
-        AppHelper.Login(_driver, serverUrl);
+        AppHelper.Login(_driver);
         Assert.Contains("/Home/Index", _driver.Url);
+    }
+
+    [Fact]
+    public void HomePage_ShouldSucceedLoginAndLogout()
+    {
+        AppHelper.Login(_driver);
+        Assert.Contains("/Home/Index", _driver.Url);
+        IWebElement userDropdown = _driver.FindElement(By.Id("userDropdown"));
+        userDropdown.Click();
+        IWebElement logout = _driver.FindElement(By.CssSelector("a[href=\"/Home/Logout\"]"));
+        Assert.True(logout.Displayed);
+        logout.Click();
+        Thread.Sleep(250);
+        Assert.Contains("/Home/Login", _driver.Url);
     }
 
     [Fact]
     public void HomePage_ShouldContainButtons()
     {
         _driver.Navigate().GoToUrl(new Uri(serverUri, "/Home/Index"));
-        AppHelper.Login(_driver, serverUrl);
-        List<IWebElement> buttons = [
-            _driver.FindElement(By.CssSelector("a[href=\"/Home/Inventory\"]")),
-            _driver.FindElement(By.CssSelector("a[href=\"/Home/Assets\"]")),
-            _driver.FindElement(By.CssSelector("a[href=\"/Home/Locations\"]")),
-            _driver.FindElement(By.CssSelector("a[href=\"/Home/Users\"]")),
-            _driver.FindElement(By.CssSelector("a[href=\"/Home/Groups\"]")),
-        ];
+        AppHelper.Login(_driver);
+
+        _driver.FindElement(By.CssSelector("a[href=\"/Home/Inventory\"]"));
+        _driver.FindElement(By.CssSelector("a[href=\"/Home/Assets\"]"));
+        _driver.FindElement(By.CssSelector("a[href=\"/Home/Locations\"]"));
+        _driver.FindElement(By.CssSelector("a[href=\"/Home/Users\"]"));
+        _driver.FindElement(By.CssSelector("a[href=\"/Home/Groups\"]"));
     }
 
     public void Dispose()

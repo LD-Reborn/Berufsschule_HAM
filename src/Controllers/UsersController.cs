@@ -22,8 +22,8 @@ public class UsersController : Controller
         _logger = logger;
     }
 
-    [HttpGet("Index")]
-    public async Task<IEnumerable<UserModel>> Index(UsersIndexRequestModel requestModel)
+    [HttpGet("GetAll")]
+    public async Task<IEnumerable<UserModel>> GetAll(UsersGetAllRequestModel requestModel)
     {
         string? uid = requestModel.Uid;
         List<string> attributes = ["cn", "sn", "title", "uid", "jpegPhoto", "userPassword", "description"];
@@ -46,7 +46,7 @@ public class UsersController : Controller
         }
     }
 
-    [HttpGet("Delete")]
+    [HttpDelete("Delete")]
     public async Task<UsersDeleteRequestModel> Delete(string uid)
     {
         try

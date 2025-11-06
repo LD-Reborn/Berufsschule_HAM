@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 async function loadLocationsIntoSelect(selectElement, selectedValue = null) {
     try {
-        const response = await fetch('/Locations/Index');
+        const response = await fetch('/Locations/GetAll');
         const data = await response.json();
         const locations = data.locations;
 
@@ -208,7 +208,7 @@ async function loadLocationsIntoSelect(selectElement, selectedValue = null) {
 
 async function loadUsersIntoSelect(selectElement, selectedValue = null) {
     try {
-        const response = await fetch('/Users/Index?Cn=false&Sn=false&Title=false&Description=false&JpegPhoto=false&UserPassword=false');
+        const response = await fetch('/Users/GetAll?Cn=false&Sn=false&Title=false&Description=false&JpegPhoto=false&UserPassword=false');
         const users = await response.json();
 
         const ts = selectElement.tomselect;

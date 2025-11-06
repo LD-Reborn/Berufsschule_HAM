@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace Berufsschule_HAM.Models;
 
-public class UsersIndexRequestModel
+public class UsersGetAllRequestModel
 {
     public string? Uid { get; set; } = null;
     public bool Cn { get; set; } = true;

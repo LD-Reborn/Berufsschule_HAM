@@ -69,5 +69,4 @@ public class UserTableViewModel
     public required string Name { get; set; }
     public required string Surname { get; set; }
     public required UserDescription Description { get; set; }
-    public string? JpegPhotoBase64 { get; set; }
 }

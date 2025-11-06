@@ -3,3 +3,5 @@ src/obj/*
 src/logs/*
 src/Elmah/*
 publish/*
+tests/Berufsschule_HAM.E2ETests/obj/*
+tests/Berufsschule_HAM.E2ETests/bin/*

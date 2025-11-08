@@ -77,13 +77,7 @@ public class InventoryPageTests : IDisposable
         IWebElement okButton = _driver.FindElement(By.CssSelector("#viewAssetModal button.btn.btn-primary[data-bs-dismiss=\"modal\"]"));
         okButton.Click();
         Thread.Sleep(500);
-        IWebElement successToast = _driver.FindElement(By.CssSelector("#toastContainer div.bg-success"));
-        Assert.True(successToast.Displayed);
-        try
-        {
-            IWebElement failToast = _driver.FindElement(By.CssSelector("#toastContainer div.bg-danger"));
-            Assert.False(failToast.Displayed);
-        } catch (Exception) {}
+        Assert.True(AppHelper.TryRetryFindToast(_driver));
     }
 
     [Fact]
@@ -104,13 +98,7 @@ public class InventoryPageTests : IDisposable
         IWebElement okButton = _driver.FindElement(By.CssSelector("#updateAssetModal button.btn.btn-warning[type=\"submit\"]"));
         okButton.Click();
         Thread.Sleep(500);
-        IWebElement successToast = _driver.FindElement(By.CssSelector("#toastContainer div.bg-success"));
-        Assert.True(successToast.Displayed);
-        try
-        {
-            IWebElement failToast = _driver.FindElement(By.CssSelector("#toastContainer div.bg-danger"));
-            Assert.False(failToast.Displayed);
-        } catch (Exception) {}
+        Assert.True(AppHelper.TryRetryFindToast(_driver));
     }
 
     [Fact]

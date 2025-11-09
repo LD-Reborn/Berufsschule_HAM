@@ -69,7 +69,7 @@ public static class AppHelper
     public static bool TryRetryFindSuccessToast(ChromeDriver driver)
     {
         int retryCounter = 0;
-    retry:
+        retry:
         try
         {
 
@@ -100,5 +100,25 @@ public static class AppHelper
     public static bool CheckboxGetState(IWebElement webElement)
     {
         return webElement.GetAttribute("checked") == "true";
+    }
+
+    public static void ScrollIntoViewAndClick(ChromeDriver driver, IWebElement webElement)
+    {
+        driver.ExecuteScript("arguments[0].scrollIntoView();", webElement);
+        int retryCounter = 0;
+        retry:
+        try
+        {
+            Thread.Sleep(250);
+            webElement.Click();
+        }
+        catch (Exception)
+        {
+            if (retryCounter++ < 20)
+            {
+                goto retry;
+            }
+            throw;
+        }
     }
 }

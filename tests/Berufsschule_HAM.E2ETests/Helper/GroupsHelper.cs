@@ -31,7 +31,7 @@ public static class GroupsHelper
     {
         NavigateToGroupsPage(driver);
         IWebElement updateGroupButton = driver.FindElement(By.CssSelector($"button[data-group-id=\"{cn}\"].btn-update"));
-        updateGroupButton.Click();
+        AppHelper.ScrollIntoViewAndClick(driver, updateGroupButton);
         Thread.Sleep(500);
         var cnInput = driver.FindElement(By.CssSelector("input#groupId"));
         cnInput.Click();
@@ -68,7 +68,7 @@ public static class GroupsHelper
     {
         NavigateToGroupsPage(driver);
         IWebElement deleteButton = driver.FindElement(By.CssSelector($"button[data-group-id=\"{cn}\"].btn-delete"));
-        deleteButton.Click();
+        AppHelper.ScrollIntoViewAndClick(driver, deleteButton);
         Thread.Sleep(1000);
         driver.FindElement(By.Id("deleteModal"));
         IWebElement deleteConfirmButton = driver.FindElement(By.CssSelector("#deleteModal .btn-danger"));

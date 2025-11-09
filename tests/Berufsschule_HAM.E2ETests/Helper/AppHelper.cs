@@ -50,6 +50,8 @@ public static class AppHelper
     {
         var options = new ChromeOptions();
         options.AddArgument("--headless");
+        options.AddArgument("--no-sandbox");
+        options.AddArgument("--disable-dev-shm-usage");
         return new ChromeDriver(options);
 
     }

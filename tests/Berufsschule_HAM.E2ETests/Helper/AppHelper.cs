@@ -65,4 +65,40 @@ public static class AppHelper
         submit.Click();
         Thread.Sleep(250);
     }
+
+    public static bool TryRetryFindSuccessToast(ChromeDriver driver)
+    {
+        int retryCounter = 0;
+    retry:
+        try
+        {
+
+            IWebElement successToast = driver.FindElement(By.CssSelector("#toastContainer div.bg-success"));
+            if (successToast.Displayed)
+            {
+                return true;
+            }
+        }
+        catch (Exception) { }
+        try
+        {
+            IWebElement failToast = driver.FindElement(By.CssSelector("#toastContainer div.bg-danger"));
+            if (failToast.Displayed)
+            {
+                return false;
+            }
+        }
+        catch (Exception) { }
+        if (++retryCounter < 5)
+        {
+            Thread.Sleep(250);
+            goto retry;
+        }
+        return false;
+    }
+
+    public static bool CheckboxGetState(IWebElement webElement)
+    {
+        return webElement.GetAttribute("checked") == "true";
+    }
 }

@@ -43,12 +43,14 @@ public class GroupsPageTests : IDisposable
     [Fact]
     public void GroupsPage_ShouldCreateAndUpdateAndDeleteGroup()
     {
+        string randomName = $"RESERVED_TEST_{AppHelper.GetRandomName()}";
+        string randomName2 = $"RESERVED_TEST_{AppHelper.GetRandomName()}";
         AppHelper.Login(_driver);
         GroupsHelper.NavigateToGroupsPage(_driver);
-        GroupsHelper.CreateGroup(_driver, "RESERVED_TEST", "TEST GROUP", true, true, true, true, true, true);
-        GroupsHelper.UpdateGroup(_driver, "RESERVED_TEST", "RESERVED_TEST2", "TEST GROUP", false, false, false, false, false, false);
-        GroupsHelper.UpdateGroup(_driver, "RESERVED_TEST2", "RESERVED_TEST", "TEST GROUP", true, true, true, true, true, true);
-        GroupsHelper.DeleteGroup(_driver, "RESERVED_TEST");
+        GroupsHelper.CreateGroup(_driver, randomName, "TEST GROUP", true, true, true, true, true, true);
+        GroupsHelper.UpdateGroup(_driver, randomName, randomName2, "TEST GROUP", false, false, false, false, false, false);
+        GroupsHelper.UpdateGroup(_driver, randomName2, randomName, "TEST GROUP", true, true, true, true, true, true);
+        GroupsHelper.DeleteGroup(_driver, randomName);
     }
     public void Dispose()
     {

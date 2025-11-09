@@ -49,7 +49,7 @@ public static class AppHelper
     public static ChromeDriver GetChromeDriver()
     {
         var options = new ChromeOptions();
-        //options.AddArgument("--headless");
+        options.AddArgument("--headless");
         return new ChromeDriver(options);
 
     }

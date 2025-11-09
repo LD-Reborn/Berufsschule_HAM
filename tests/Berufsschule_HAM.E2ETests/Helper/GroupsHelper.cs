@@ -3,6 +3,7 @@ using System.Net;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Support.UI;
+using SeleniumExtras.WaitHelpers;
 
 namespace Berufsschule_HAM.E2ETests.Helper;
 
@@ -13,7 +14,7 @@ public static class GroupsHelper
         NavigateToGroupsPage(driver);
         IWebElement createGroupButton = driver.FindElement(By.CssSelector("button[data-bs-target=\"#createGroupModal\"]"));
         createGroupButton.Click();
-        Thread.Sleep(500);
+        AppHelper.AwaitVisible(driver, By.Id("cn"));
         driver.FindElement(By.Id("cn")).SendKeys(cn);
         driver.FindElement(By.Id("displayname")).SendKeys(displayName);
         if (canInventorize) driver.FindElement(By.Id("canInventorize")).Click();
@@ -32,7 +33,7 @@ public static class GroupsHelper
         NavigateToGroupsPage(driver);
         IWebElement updateGroupButton = driver.FindElement(By.CssSelector($"button[data-group-id=\"{cn}\"].btn-update"));
         AppHelper.ScrollIntoViewAndClick(driver, updateGroupButton);
-        Thread.Sleep(500);
+        AppHelper.AwaitVisible(driver, By.CssSelector("input#groupId"));
         var cnInput = driver.FindElement(By.CssSelector("input#groupId"));
         cnInput.Click();
         cnInput.Clear();
@@ -69,7 +70,7 @@ public static class GroupsHelper
         NavigateToGroupsPage(driver);
         IWebElement deleteButton = driver.FindElement(By.CssSelector($"button[data-group-id=\"{cn}\"].btn-delete"));
         AppHelper.ScrollIntoViewAndClick(driver, deleteButton);
-        Thread.Sleep(1000);
+        AppHelper.AwaitVisible(driver, By.Id("deleteModal"));
         driver.FindElement(By.Id("deleteModal"));
         IWebElement deleteConfirmButton = driver.FindElement(By.CssSelector("#deleteModal .btn-danger"));
         deleteConfirmButton.Click();

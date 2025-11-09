@@ -1,6 +1,7 @@
 ﻿using Berufsschule_HAM.E2ETests.Helper;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
+using SeleniumExtras.WaitHelpers;
 using System.Diagnostics;
 
 namespace Berufsschule_HAM.E2ETests;
@@ -46,7 +47,7 @@ public class HomePageTests : IDisposable
         IWebElement logout = _driver.FindElement(By.CssSelector("a[href=\"/Home/Logout\"]"));
         Assert.True(logout.Displayed);
         logout.Click();
-        Thread.Sleep(250);
+        AppHelper.Timeout(_driver).Until(ExpectedConditions.UrlContains("/Home/Login"));
         Assert.Contains("/Home/Login", _driver.Url);
     }
 

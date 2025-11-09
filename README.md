@@ -1,5 +1,6 @@
 # Berufsschule_HAM
 ![Build & Publish](https://github.com/LD-Reborn/Berufsschule_HAM/actions/workflows/deploy.yml/badge.svg)
+[![E2E Tests](https://github.com/LD-Reborn/Berufsschule_HAM/actions/workflows/test.yml/badge.svg)](https://github.com/LD-Reborn/Berufsschule_HAM/actions/workflows/test.yml)
 
 This Project serves the purpose of managing Hardware-Assets
 

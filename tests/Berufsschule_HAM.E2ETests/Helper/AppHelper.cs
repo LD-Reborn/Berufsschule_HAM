@@ -2,6 +2,8 @@ using System.Diagnostics;
 using System.Net;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
+using OpenQA.Selenium.Support.UI;
+using SeleniumExtras.WaitHelpers;
 
 namespace Berufsschule_HAM.E2ETests.Helper;
 
@@ -9,11 +11,12 @@ public static class AppHelper
 {
     public const string ServerUrl = "http://localhost:5275";
     public static Uri ServerUri = new(ServerUrl);
+    public static int DefaultTimeout = 5;
     public static async Task<Process> StartApp(string appUrl)
     {
         var startInfo = new ProcessStartInfo
         {
-            FileName = "/snap/bin/dotnet",
+            FileName = "dotnet",
             Arguments = "run --project ../../../../../src/",
             WorkingDirectory = AppContext.BaseDirectory,
             UseShellExecute = false,
@@ -49,7 +52,10 @@ public static class AppHelper
     public static ChromeDriver GetChromeDriver()
     {
         var options = new ChromeOptions();
-        //options.AddArgument("--headless");
+        options.AddArgument("--headless");
+        options.AddArgument("--no-sandbox");
+        options.AddArgument("--disable-dev-shm-usage");
+        options.AddArgument("--window-size=1920,1080");
         return new ChromeDriver(options);
 
     }
@@ -68,33 +74,8 @@ public static class AppHelper
 
     public static bool TryRetryFindSuccessToast(ChromeDriver driver)
     {
-        int retryCounter = 0;
-        retry:
-        try
-        {
-
-            IWebElement successToast = driver.FindElement(By.CssSelector("#toastContainer div.bg-success"));
-            if (successToast.Displayed)
-            {
-                return true;
-            }
-        }
-        catch (Exception) { }
-        try
-        {
-            IWebElement failToast = driver.FindElement(By.CssSelector("#toastContainer div.bg-danger"));
-            if (failToast.Displayed)
-            {
-                return false;
-            }
-        }
-        catch (Exception) { }
-        if (++retryCounter < 5)
-        {
-            Thread.Sleep(250);
-            goto retry;
-        }
-        return false;
+        Timeout(driver).Until(ExpectedConditions.ElementIsVisible(By.CssSelector("#toastContainer div.bg-success")));
+        return true;
     }
 
     public static bool CheckboxGetState(IWebElement webElement)
@@ -120,5 +101,25 @@ public static class AppHelper
             }
             throw;
         }
+    }
+    
+    public static void AwaitVisible(ChromeDriver driver, By by)
+    {
+        Timeout(driver).Until(ExpectedConditions.ElementIsVisible(by));
+    }
+
+    public static WebDriverWait Timeout(ChromeDriver driver, int timeout)
+    {
+        return new(driver, TimeSpan.FromSeconds(timeout));
+    }
+
+    public static WebDriverWait Timeout(ChromeDriver driver)
+    {
+        return new(driver, TimeSpan.FromSeconds(DefaultTimeout));
+    }
+
+    public static string GetRandomName()
+    {
+        return new string([.. Enumerable.Range(0, 8).Select(_ => (char)('a' + new Random().Next(26)))]);
     }
 }

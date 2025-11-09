@@ -43,12 +43,14 @@ public class LocationsPageTests : IDisposable
     [Fact]
     public void LocationsPage_ShouldCreateAndUpdateAndDeleteGroup()
     {
+        string randomName = $"RESERVED_LOCATION_{AppHelper.GetRandomName()}";
+        string randomName2 = $"RESERVED_LOCATION_{AppHelper.GetRandomName()}";
         AppHelper.Login(_driver);
         LocationsHelper.NavigateToLocationsPage(_driver);
-        LocationsHelper.CreateLocation(_driver, "RESERVED_LOCATION", "RESERVED_ROOM", "RESERVED_ROOMNUMBER");
-        LocationsHelper.UpdateLocation(_driver, "RESERVED_LOCATION", "RESERVED_ROOM", "RESERVED_ROOMNUMBER", "RESERVED_LOCATION2", "RESERVED_ROOM2", "RESERVED_ROOMNUMBER2");
-        LocationsHelper.UpdateLocation(_driver, "RESERVED_LOCATION2", "RESERVED_ROOM2", "RESERVED_ROOMNUMBER2", "RESERVED_LOCATION", "RESERVED_ROOM", "RESERVED_ROOMNUMBER");
-        LocationsHelper.DeleteLocation(_driver, "reservedlocation-reservedroom-reservedroomnumber");
+        LocationsHelper.CreateLocation(_driver, randomName, "RESERVED_ROOM", "RESERVED_ROOMNUMBER");
+        LocationsHelper.UpdateLocation(_driver, randomName, "RESERVED_ROOM", "RESERVED_ROOMNUMBER", randomName2, "RESERVED_ROOM2", "RESERVED_ROOMNUMBER2");
+        LocationsHelper.UpdateLocation(_driver, randomName2, "RESERVED_ROOM2", "RESERVED_ROOMNUMBER2", randomName, "RESERVED_ROOM", "RESERVED_ROOMNUMBER");
+        LocationsHelper.DeleteLocation(_driver, $"{randomName.ToLower().Replace("_", "")}-reservedroom-reservedroomnumber");
     }
     public void Dispose()
     {

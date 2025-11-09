@@ -74,33 +74,8 @@ public static class AppHelper
 
     public static bool TryRetryFindSuccessToast(ChromeDriver driver)
     {
-        int retryCounter = 0;
-        retry:
-        try
-        {
-
-            IWebElement successToast = driver.FindElement(By.CssSelector("#toastContainer div.bg-success"));
-            if (successToast.Displayed)
-            {
-                return true;
-            }
-        }
-        catch (Exception) { }
-        try
-        {
-            IWebElement failToast = driver.FindElement(By.CssSelector("#toastContainer div.bg-danger"));
-            if (failToast.Displayed)
-            {
-                return false;
-            }
-        }
-        catch (Exception) { }
-        if (++retryCounter < 5)
-        {
-            Thread.Sleep(250);
-            goto retry;
-        }
-        return false;
+        Timeout(driver).Until(ExpectedConditions.ElementIsVisible(By.CssSelector("#toastContainer div.bg-success")));
+        return true;
     }
 
     public static bool CheckboxGetState(IWebElement webElement)
@@ -141,5 +116,10 @@ public static class AppHelper
     public static WebDriverWait Timeout(ChromeDriver driver)
     {
         return new(driver, TimeSpan.FromSeconds(DefaultTimeout));
+    }
+
+    public static string GetRandomName()
+    {
+        return new string([.. Enumerable.Range(0, 8).Select(_ => (char)('a' + new Random().Next(26)))]);
     }
 }

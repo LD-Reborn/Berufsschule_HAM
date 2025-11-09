@@ -13,7 +13,7 @@ public static class AppHelper
     {
         var startInfo = new ProcessStartInfo
         {
-            FileName = "/snap/bin/dotnet",
+            FileName = "dotnet",
             Arguments = "run --project ../../../../../src/",
             WorkingDirectory = AppContext.BaseDirectory,
             UseShellExecute = false,

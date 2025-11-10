@@ -69,7 +69,7 @@ public static class AppHelper
         password.SendKeys("Test1234.");
         IWebElement submit = driver.FindElement(By.CssSelector("button[type=\"submit\"]"));
         submit.Click();
-        Thread.Sleep(250);
+        Timeout(driver).Until(ExpectedConditions.UrlContains("/Home/Index"));
     }
 
     public static bool TryRetryFindSuccessToast(ChromeDriver driver)

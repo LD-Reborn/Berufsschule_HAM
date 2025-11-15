@@ -20,6 +20,7 @@ public static class UsersHelper
         driver.FindElement(By.Id("createStreetNr")).SendKeys("42");
 
         driver.FindElement(By.Id("createWorkplace")).Click();
+        AppHelper.AwaitVisible(driver, By.Id("createWorkplace"));
         driver.ExecuteJavaScript("document.getElementById(\"createWorkplace\").children[1].selected = true");
         driver.FindElement(By.Id("createGroups")).FindElement(By.CssSelector("*")).Click();
 

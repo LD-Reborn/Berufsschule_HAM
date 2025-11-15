@@ -1,11 +1,14 @@
+@using Berufsschule_HAM.Services
 @using Microsoft.AspNetCore.Mvc.Localization
 @using Berufsschule_HAM.Models
 @model HomeIndexViewModel
 @inject IViewLocalizer T
-@inject IConfiguration Configuration
+@inject LdapService ldap
 @{
     ViewData["Title"] = T["Assets"];
-    string barcodeType = Configuration["BarcodeType"] ?? "EAN13";
+    var adminSettingsModel = await ldap.GetAdminSettingsModelAsync();
+    string barcodeType = adminSettingsModel.BarcodeType ?? "EAN13";
+    string barcodeText = adminSettingsModel.BarcodeText ?? "HAM";
 }
 <link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.bootstrap5.min.css" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
 <script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js" defer></script>

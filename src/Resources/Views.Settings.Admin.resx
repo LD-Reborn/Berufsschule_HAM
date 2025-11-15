@@ -38,11 +38,11 @@
   </data>
 
   <data name="Presets" xml:space="preserve">
-    <value>Voreinstellungen</value>
+    <value>Vorlagen</value>
   </data>
 
   <data name="Preset name" xml:space="preserve">
-    <value>Name der Voreinstellung</value>
+    <value>Name der Vorlage</value>
   </data>
 
   <data name="Attributes" xml:space="preserve">
@@ -66,15 +66,15 @@
   </data>
 
   <data name="Delete preset" xml:space="preserve">
-    <value>Voreinstellung löschen</value>
+    <value>Vorlage löschen</value>
   </data>
 
   <data name="Add preset" xml:space="preserve">
-    <value>Voreinstellung hinzufügen</value>
+    <value>Vorlage hinzufügen</value>
   </data>
 
   <data name="Apply settings and update presets" xml:space="preserve">
-    <value>Einstellungen übernehmen und Voreinstellungen aktualisieren</value>
+    <value>Einstellungen übernehmen und Vorlagen aktualisieren</value>
   </data>
 
   <data name="Settings updated successfully" xml:space="preserve">

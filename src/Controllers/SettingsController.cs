@@ -36,6 +36,14 @@ public class SettingsController : Controller
         return View(adminSettingsModel);
     }
 
+    [Authorize]
+    [HttpGet("Presets")]
+    public async Task<Dictionary<string, Preset>> PresetsAsync()
+    {
+        AdminSettingsModel adminSettingsModel = await _ldap.GetAdminSettingsModelAsync();
+        return adminSettingsModel.Presets;
+    }
+
     [Authorize(Roles = "CanManageSettings")]
     [HttpPut("Admin")]
     public async Task<AdminUpdateResponseModel> UpdateAdminAsync([FromBody]AdminUpdateRequestModel adminSettingsRequestModel)

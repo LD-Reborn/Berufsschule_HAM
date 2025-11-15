@@ -43,7 +43,13 @@
     <data name="Error loading locations" xml:space="preserve">
         <value>Fehler beim Laden der Orte</value>
     </data>
+    <data name="Error loading presets" xml:space="preserve">
+        <value>Fehler beim Laden der Vorlagen</value>
+    </data>
     <data name="Select user" xml:space="preserve">
         <value>Benutzer auswählen</value>
+    </data>
+    <data name="Select preset" xml:space="preserve">
+        <value>Vorlage auswählen</value>
     </data>
 </root>

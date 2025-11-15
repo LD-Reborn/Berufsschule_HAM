@@ -21,7 +21,18 @@ public static class UsersHelper
 
         driver.FindElement(By.Id("createWorkplace")).Click();
         AppHelper.AwaitVisible(driver, By.Id("createWorkplace"));
-        driver.ExecuteJavaScript("document.getElementById(\"createWorkplace\").children[1].selected = true");
+        for (int i = 0; i < 5; i++)
+        {
+            try
+            {
+                driver.ExecuteJavaScript("document.getElementById(\"createWorkplace\").children[1].selected = true");
+                break;                
+            } catch (Exception)
+            {
+                Thread.Sleep(100);
+                if (i >= 4) throw;
+            }
+        }
         driver.FindElement(By.Id("createGroups")).FindElement(By.CssSelector("*")).Click();
 
         driver.FindElement(By.Id("createPassword")).SendKeys(AppHelper.GetRandomName() + "+42A");

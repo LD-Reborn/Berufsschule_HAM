@@ -240,3 +240,65 @@ function validatePassword(password) {
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+=\[{\]};:'",<.>/?\\|`~]).{8,}$/;
     return strongPasswordRegex.test(password);
 }
+
+function unflatten(obj) {
+    const result = {};
+    for (const [key, value] of Object.entries(obj)) {
+        const parts = key.split(".");
+        let current = result;
+        for (let i = 0; i < parts.length; i++) {
+            const part = parts[i];
+            if (i === parts.length - 1) {
+                if (typeof value === "string" && /^[\[{]/.test(value.trim())) {
+                    try {
+                        current[part] = JSON.parse(value);
+                    } catch {
+                        current[part] = value;
+                    }
+                } else {
+                    current[part] = value;
+                }
+            } else {
+                current[part] = current[part] || {};
+                current = current[part];
+            }
+        }
+    }
+    return result;
+}
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function loadPresetsIntoSelect(selectElement, selectedValue = null) {
+    try {
+        const response = await fetch('/Settings/Presets');
+        const responseJson = await response.json();
+        var presets = [];
+        for (var key in responseJson) {
+            presets.push(key);
+        }
+        console.log(presets);
+        const ts = selectElement.tomselect;
+        if (!ts) {
+            selectElement.innerHTML = `<option value="">${appTranslations.selectPreset}</option>`;
+            presets.forEach(u => {
+                const opt = document.createElement('option');
+                opt.value = u;
+                opt.textContent = u;
+                selectElement.appendChild(opt);
+            });
+            return;
+        }
+        
+        ts.clearOptions();
+        ts.addOption(presets.map(u => ({ value: u, text: u })));
+        ts.refreshOptions(false);
+
+        if (selectedValue) ts.setValue(selectedValue);
+    } catch (err) {
+        console.error('Error loading presets:', err);
+        showToast(appTranslations.errorLoadingPresets, 'danger');
+    }
+}

@@ -5,7 +5,6 @@ using Xunit.Sdk;
 
 namespace Berufsschule_HAM.E2ETests;
 
-[XunitTestCaseDiscoverer("YourNamespace.RetryFactDiscoverer", "YourAssemblyName")]
 public class RetryFactAttribute(int maxRetries = 5) : FactAttribute
 {
     public int MaxRetries { get; } = maxRetries;
@@ -18,8 +17,13 @@ public class RetryTestCase : XunitTestCase
     [Obsolete("Called by the de-serializer", true)]
     public RetryTestCase() { }
 
-    public RetryTestCase(int maxRetries, ITestMethod testMethod)
-        : base(new NullMessageSink(), TestMethodDisplay.Method, TestMethodDisplayOptions.None, testMethod)
+    public RetryTestCase(
+        IMessageSink diagnosticMessageSink,
+        TestMethodDisplay defaultMethodDisplay,
+        TestMethodDisplayOptions defaultMethodDisplayOptions,
+        ITestMethod testMethod,
+        int maxRetries)
+        : base(diagnosticMessageSink, defaultMethodDisplay, defaultMethodDisplayOptions, testMethod)
     {
         _maxRetries = maxRetries;
     }
@@ -45,5 +49,28 @@ public class RetryTestCase : XunitTestCase
         }
 
         return summary;
+    }
+}
+
+public class RetryFactDiscoverer : IXunitTestCaseDiscoverer
+{
+    private readonly IMessageSink _diagnosticMessageSink;
+
+    public RetryFactDiscoverer(IMessageSink diagnosticMessageSink)
+    {
+        _diagnosticMessageSink = diagnosticMessageSink;
+    }
+
+    public IEnumerable<IXunitTestCase> Discover(ITestFrameworkDiscoveryOptions discoveryOptions,
+                                                ITestMethod testMethod,
+                                                IAttributeInfo factAttribute)
+    {
+        var maxRetries = factAttribute.GetNamedArgument<int>("MaxRetries");
+        yield return new RetryTestCase(
+        _diagnosticMessageSink,
+        discoveryOptions.MethodDisplayOrDefault(),
+        discoveryOptions.MethodDisplayOptionsOrDefault(),
+        testMethod,
+        maxRetries);
     }
 }

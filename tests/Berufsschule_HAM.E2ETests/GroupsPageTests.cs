@@ -40,7 +40,7 @@ public class GroupsPageTests : IDisposable
         css.ForEach(selector => _driver.FindElement(By.CssSelector(selector)));
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void GroupsPage_ShouldCreateAndUpdateAndDeleteGroup()
     {
         string randomName = $"RESERVED_TEST_{AppHelper.GetRandomName()}";

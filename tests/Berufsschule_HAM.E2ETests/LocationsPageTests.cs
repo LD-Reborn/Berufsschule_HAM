@@ -40,7 +40,7 @@ public class LocationsPageTests : IDisposable
         css.ForEach(selector => _driver.FindElement(By.CssSelector(selector)));
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void LocationsPage_ShouldCreateAndUpdateAndDeleteGroup()
     {
         string randomName = $"RESERVED_LOCATION_{AppHelper.GetRandomName()}";

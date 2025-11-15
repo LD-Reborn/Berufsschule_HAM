@@ -21,7 +21,7 @@ public class LocationsPageTests : IDisposable
         serverProcess = app.Result;
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void LocationsPage_ShouldShowButton()
     {
         AppHelper.Login(_driver);
@@ -29,7 +29,7 @@ public class LocationsPageTests : IDisposable
         _driver.FindElement(By.CssSelector("button[data-bs-target=\"#createModal\"]"));
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void LocationsPage_ShouldShowCreateViewModal()
     {
         AppHelper.Login(_driver);

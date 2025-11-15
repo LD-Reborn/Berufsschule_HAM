@@ -270,13 +270,25 @@
 
 
 <script defer>
-    document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const createModal = document.getElementById('createAssetModal');
+        createModal.addEventListener('show.bs.modal', async () => {
+            const selectLocations = createModal.querySelector('#createLocationSelect');
+            await loadLocationsIntoSelect(selectLocations);
+            const selectPresets = createModal.querySelector('#createPresetSelect');
+            await loadPresetsIntoSelect(selectPresets);        
+            const selectUsers = createModal.querySelector('#createUsersSelect');
+            await loadUsersIntoSelect(selectUsers);
+        });
         // Open modal if URL contains parameter: CreateModal=true
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get('CreateModal') === 'true') {
             const button = document.querySelector('[data-bs-toggle="modal"][data-bs-target="#createAssetModal"]');
             if (button) {
-                button.click();                
+                button.click();
                 urlParams.delete('CreateModal');
                 const newUrl = window.location.pathname + '?' + urlParams.toString();
                 history.replaceState({}, '', newUrl);
@@ -813,17 +825,6 @@ function registerRowDetailviewClick(row) {
     });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const createModal = document.getElementById('createAssetModal');
-    createModal.addEventListener('show.bs.modal', async () => {
-        const selectLocations = createModal.querySelector('#createLocationSelect');
-        await loadLocationsIntoSelect(selectLocations);
-        const selectPresets = createModal.querySelector('#createPresetSelect');
-        await loadPresetsIntoSelect(selectPresets);        
-        const selectUsers = createModal.querySelector('#createUsersSelect');
-        await loadUsersIntoSelect(selectUsers);
-    });
-});
 
 document.addEventListener('DOMContentLoaded', () => {
     const presetApplyButton = document.getElementById('createPresetApply');
@@ -950,7 +951,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 plugins: ['clear_button'],
                 create: false,
                 sortField: { field: 'text', direction: 'asc' },
-                placeholder: '@T["Select user"]',
+                placeholder: '@T["Select preset"]',
                 maxOptions: 500, // avoid performance hit if there are many
                 render: {
                     no_results: function(data, escape) {

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value>
+    </resheader>
+
+  <data name="Users" xml:space="preserve">
+    <value>Benutzer</value>
+  </data>
+
+  <data name="General settings" xml:space="preserve">
+    <value>Allgemeine Einstellungen</value>
+  </data>
+
+  <data name="Default hash algorithm" xml:space="preserve">
+    <value>Standard-Hashalgorithmus</value>
+  </data>
+
+  <data name="Barcode type" xml:space="preserve">
+    <value>Barcode-Typ</value>
+  </data>
+
+  <data name="Barcode text" xml:space="preserve">
+    <value>Barcode-Text</value>
+  </data>
+
+  <data name="Max downloadable user image size" xml:space="preserve">
+    <value>Maximale Download-Größe für Benutzerbilder</value>
+  </data>
+
+  <data name="Presets" xml:space="preserve">
+    <value>Voreinstellungen</value>
+  </data>
+
+  <data name="Preset name" xml:space="preserve">
+    <value>Name der Voreinstellung</value>
+  </data>
+
+  <data name="Attributes" xml:space="preserve">
+    <value>Attribute</value>
+  </data>
+
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+
+  <data name="Value" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+
+  <data name="Delete attribute" xml:space="preserve">
+    <value>Attribut löschen</value>
+  </data>
+
+  <data name="Add attribute" xml:space="preserve">
+    <value>Attribut hinzufügen</value>
+  </data>
+
+  <data name="Delete preset" xml:space="preserve">
+    <value>Voreinstellung löschen</value>
+  </data>
+
+  <data name="Add preset" xml:space="preserve">
+    <value>Voreinstellung hinzufügen</value>
+  </data>
+
+  <data name="Apply settings and update presets" xml:space="preserve">
+    <value>Einstellungen übernehmen und Voreinstellungen aktualisieren</value>
+  </data>
+
+  <data name="Settings updated successfully" xml:space="preserve">
+    <value>Einstellungen erfolgreich aktualisiert</value>
+  </data>
+
+  <data name="Unknown error" xml:space="preserve">
+    <value>Unbekannter Fehler</value>
+  </data>
+
+  <data name="Error contacting server" xml:space="preserve">
+    <value>Fehler bei der Kommunikation mit dem Server</value>
+  </data>
+</root>

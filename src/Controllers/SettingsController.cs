@@ -33,7 +33,15 @@ public class SettingsController : Controller
     public async Task<IActionResult> AdminAsync()
     {
         AdminSettingsModel adminSettingsModel = await _ldap.GetAdminSettingsModelAsync();
-        return View();
+        return View(adminSettingsModel);
+    }
+
+    [Authorize]
+    [HttpGet("Presets")]
+    public async Task<Dictionary<string, Preset>> PresetsAsync()
+    {
+        AdminSettingsModel adminSettingsModel = await _ldap.GetAdminSettingsModelAsync();
+        return adminSettingsModel.Presets;
     }
 
     [Authorize(Roles = "CanManageSettings")]

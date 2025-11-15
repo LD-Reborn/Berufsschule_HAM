@@ -178,4 +178,13 @@
     <data name="Date" xml:space="preserve">
         <value>Datum</value>
     </data>
+    <data name="Preset" xml:space="preserve">
+        <value>Vorlage</value>
+    </data>
+    <data name="Select preset" xml:space="preserve">
+        <value>Vorlage auswählen</value>
+    </data>
+    <data name="Apply preset" xml:space="preserve">
+        <value>Vorlage anwenden</value>
+    </data>
 </root>

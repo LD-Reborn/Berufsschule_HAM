@@ -192,6 +192,18 @@
 
                         <hr class="my-3" />
 
+                        <h4 class="fw-bold">@T["Preset"]</h4>
+                        <div class="col-md-8">
+                            <select class="form-select" name="Preset" aria-label="@T["Preset"]" id="createPresetSelect">
+                                <option value="">@T["Select preset"]</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <button type="button" id="createPresetApply" class="btn btn-sm btn-warning">@T["Apply preset"]</button>
+                        </div>
+
+                        <hr class="my-3" />
+
                         <!-- Description Section -->
                         <h4 class="fw-bold">@T["Description"]</h4>
                         <div class="col-md-6">
@@ -254,7 +266,7 @@
 </div>
 
 
-<script>
+<script defer>
     document.addEventListener('DOMContentLoaded', () => {
         // Open modal if URL contains parameter: CreateModal=true
         const urlParams = new URLSearchParams(window.location.search);
@@ -803,11 +815,77 @@ document.addEventListener('DOMContentLoaded', () => {
     createModal.addEventListener('show.bs.modal', async () => {
         const selectLocations = createModal.querySelector('#createLocationSelect');
         await loadLocationsIntoSelect(selectLocations);
+        const selectPresets = createModal.querySelector('#createPresetSelect');
+        await loadPresetsIntoSelect(selectPresets);        
         const selectUsers = createModal.querySelector('#createUsersSelect');
         await loadUsersIntoSelect(selectUsers);
     });
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+    const presetApplyButton = document.getElementById('createPresetApply');
+    presetApplyButton.addEventListener('click', async () => {
+        const response = await fetch('/Settings/Presets');
+        const responseJson = await response.json();
+        const presetSelect = document.getElementById('createPresetSelect');
+        const presetSelectValue = presetSelect.value;
+        if (responseJson[presetSelectValue]) {
+            const attributesContainer = document.getElementById('attributesContainer');
+            var attributes = responseJson[presetSelectValue].attribute;
+            for (var attributeKey in attributes) {
+                var attributeValue = attributes[attributeKey];
+                if (attributeKey == "Type" || attributeKey == "@T["Type"]") {
+                    document.getElementById("createType").setAttribute("value", attributeValue);
+                } else if (attributeKey == "Make" || attributeKey == "@T["Make"]") {
+                    document.getElementById("createMake").setAttribute("value", attributeValue);
+                } else if (attributeKey == "Model" || attributeKey == "@T["Model"]") {
+                    document.getElementById("createModel").setAttribute("value", attributeValue);
+                } else if (attributeKey == "Purchase Date" || attributeKey == "@T["Purchase Date"]") {
+                    document.getElementById("createPurchaseDate").setAttribute("value", attributeValue);
+                } else if (attributeKey == "Purchase Value" || attributeKey == "@T["Purchase Value"]") {
+                    document.getElementById("createPurchaseValue").setAttribute("value", attributeValue);
+                } else if (attributeKey == "Purchased At" || attributeKey == "@T["Purchased At"]") {
+                    document.getElementById("createPurchaseAt").setAttribute("value", attributeValue);
+                } else if (attributeKey == "Purchased By" || attributeKey == "@T["Purchased By"]") {
+                    document.getElementById("createPurchaseBy").setAttribute("value", attributeValue);
+                } else if (attributeKey == "Location" || attributeKey == "@T["Location"]") {
+                    document.getElementById("createLocationSelect-ts-control").value = attributeValue;
+                    document.getElementById("createLocationSelect").value = attributeValue;
+                } else if (attributeKey == "User" || attributeKey == "@T["User"]") {
+                    document.getElementById("createUsersSelect-ts-control").value = attributeValue;
+                    document.getElementById("createUsersSelect").value = attributeValue;
+                } else if (attributeKey == "Name" || attributeKey == "@T["Name"]") {
+                    document.getElementById("createName").value = attributeValue;
+                } else if (attributeKey == "Serial Number" || attributeKey == "@T["Serial Number"]") {
+                    document.getElementById("createSerialNumber").value = attributeValue;
+                } else {
+                    var nameInputs = attributesContainer.querySelectorAll("input[data-attr-name]");
+                    var anyEquals = false;
+                    var anyEqualsElement = null;
+                    nameInputs.forEach(element => {
+                        if (element.value == attributeKey) {
+                            anyEquals = true;
+                            anyEqualsElement = element.nextElementSibling;
+                            return;
+                        }
+                    });
+                    if (anyEquals) {
+                        anyEqualsElement.value = attributeValue;
+                    } else {
+                        const row = document.createElement('div');
+                        row.className = 'd-flex gap-2 align-items-center attribute-row';
+                        row.innerHTML = `
+                            <input type="text" class="form-control" placeholder="@T["Attribute name"]" data-attr-name value="${attributeKey}" />
+                            <input type="text" class="form-control" placeholder="@T["Attribute value"]" data-attr-value value="${attributeValue}" />
+                            <button type="button" class="btn btn-danger btn-sm btn-remove-attribute">@T["Remove"]</button>
+                        `;
+                        attributesContainer.appendChild(row);
+                    }
+                }
+            }
+        }
+    });
+});
 </script>
 <!-- TomSelect dropdowns -->
 <script>
@@ -859,6 +937,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
         initUsersSelect(createUsersSelect);
         initUsersSelect(updateUsersSelect);
+
+        const createPresetsSelect = document.getElementById('createPresetsSelect');
+
+        async function initPresetsSelect(selectElement) {
+            if (!selectElement) return;
+            await loadPresetsIntoSelect(selectElement);
+            new TomSelect(selectElement, {
+                plugins: ['clear_button'],
+                create: false,
+                sortField: { field: 'text', direction: 'asc' },
+                placeholder: '@T["Select user"]',
+                maxOptions: 500, // avoid performance hit if there are many
+                render: {
+                    no_results: function(data, escape) {
+                        return `<div class="no-results">@T["No presets found"]</div>`;
+                    }
+                }
+            });
+        }
+
+        initPresetsSelect(createPresetsSelect);
+
     });
 
 </script>

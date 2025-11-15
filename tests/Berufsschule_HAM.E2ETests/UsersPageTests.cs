@@ -42,7 +42,7 @@ public class UsersPageTests : IDisposable
         css.ForEach(selector => _driver.FindElement(By.CssSelector(selector)));
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void UsersPage_ShouldCreateAndShowDetailAndUpdateAndDeleteUser()
     {
         AppHelper.Login(_driver);

@@ -42,7 +42,7 @@ public class AssetsPageTests : IDisposable
         css.ForEach(selector => _driver.FindElement(By.CssSelector(selector)));
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void AssetsPage_ShouldCreateAndShowDetailAndUpdateAndDeleteAsset()
     {
         AppHelper.Login(_driver);

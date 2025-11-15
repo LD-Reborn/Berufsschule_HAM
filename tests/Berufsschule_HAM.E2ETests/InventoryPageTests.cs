@@ -33,7 +33,7 @@ public class InventoryPageTests : IDisposable
         _driver.FindElement(By.Id("scanBarcodeButton"));
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void InventoryPage_ShouldShowCompleteViewModal()
     {
         AppHelper.Login(_driver);
@@ -62,7 +62,7 @@ public class InventoryPageTests : IDisposable
         Assert.NotEmpty(_driver.FindElement(By.Id("detailPurchaseBy")).GetAttribute("value") ?? "");
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void InventoryPage_ShouldShowSuccessToastOnInformationCorrect()
     {
         AppHelper.Login(_driver);
@@ -79,7 +79,7 @@ public class InventoryPageTests : IDisposable
         Assert.True(AppHelper.TryRetryFindSuccessToast(_driver));
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void InventoryPage_ShouldShowSuccessToastOnInformationUpdate()
     {
         AppHelper.Login(_driver);

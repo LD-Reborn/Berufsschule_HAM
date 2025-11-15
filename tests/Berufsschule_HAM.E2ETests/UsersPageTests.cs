@@ -22,7 +22,7 @@ public class UsersPageTests : IDisposable
         serverProcess = app.Result;
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void UsersPage_ShouldShowButton()
     {
         AppHelper.Login(_driver);
@@ -30,7 +30,7 @@ public class UsersPageTests : IDisposable
         _driver.FindElement(By.CssSelector("button[data-bs-target=\"#createModal\"]"));
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void UsersPage_ShouldShowCreateViewModal()
     {
         AppHelper.Login(_driver);

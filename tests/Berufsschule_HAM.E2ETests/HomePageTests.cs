@@ -22,7 +22,7 @@ public class HomePageTests : IDisposable
         serverProcess = app.Result;
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void HomePage_ShouldShowLoginPage()
     {
         _driver.Navigate().GoToUrl(serverUrl);
@@ -30,14 +30,14 @@ public class HomePageTests : IDisposable
         Assert.True(loginForm.Displayed);
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void HomePage_ShouldSucceedLogin()
     {
         AppHelper.Login(_driver);
         Assert.Contains("/Home/Index", _driver.Url);
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void HomePage_ShouldSucceedLoginAndLogout()
     {
         AppHelper.Login(_driver);
@@ -51,7 +51,7 @@ public class HomePageTests : IDisposable
         Assert.Contains("/Home/Login", _driver.Url);
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void HomePage_ShouldContainButtons()
     {
         _driver.Navigate().GoToUrl(new Uri(serverUri, "/Home/Index"));

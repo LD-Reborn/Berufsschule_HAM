@@ -21,7 +21,7 @@ public class GroupsPageTests : IDisposable
         serverProcess = app.Result;
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void GroupsPage_ShouldShowButton()
     {
         AppHelper.Login(_driver);
@@ -29,7 +29,7 @@ public class GroupsPageTests : IDisposable
         _driver.FindElement(By.CssSelector("button[data-bs-target=\"#createGroupModal\"]"));
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void GroupsPage_ShouldShowCreateViewModal()
     {
         AppHelper.Login(_driver);

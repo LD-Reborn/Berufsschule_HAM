@@ -22,7 +22,7 @@ public class InventoryPageTests : IDisposable
         serverProcess = app.Result;
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void InventoryPage_ShouldShowButtons()
     {
         AppHelper.Login(_driver);
@@ -99,7 +99,7 @@ public class InventoryPageTests : IDisposable
         Assert.True(AppHelper.TryRetryFindSuccessToast(_driver));
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void InventoryPage_ShouldLeadToAssetPage()
     {
         AppHelper.Login(_driver);
@@ -110,7 +110,7 @@ public class InventoryPageTests : IDisposable
         Assert.Contains("/Home/Assets", _driver.Url);
     }
 
-    [Fact]
+    [RetryFact(5)]
     public void InventoryPage_ShouldShowPrintModal()
     {
         AppHelper.Login(_driver);

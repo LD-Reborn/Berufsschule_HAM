@@ -22,7 +22,6 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y chromium-browser chromium-chromedriver
-          ls /usr/bin -alh
 
       # Verify the installation
       - name: Verify Chromium and ChromeDriver

@@ -18,7 +18,7 @@ public static class AssetsHelper
         driver.FindElement(By.Id("createName")).SendKeys(AppHelper.GetRandomName());
         AppHelper.AwaitVisible(driver, By.Id("createLocationSelect-ts-control"));
         driver.FindElement(By.Id("createLocationSelect-ts-control")).Click();
-        AppHelper.Timeout(driver, 30).Until(ExpectedConditions.ElementExists(By.Id("createLocationSelect-opt-1")));
+        Thread.Sleep(1); //AppHelper.Timeout(driver, 30).Until(ExpectedConditions.ElementExists(By.Id("createLocationSelect-opt-1")));
         AppHelper.ScrollIntoViewAndClick(driver, driver.FindElement(By.Id("createLocationSelect-opt-1")));
         driver.ExecuteJavaScript("document.getElementById(\"createLocationSelect-ts-control\").value=\"somewhere\"");
         driver.ExecuteJavaScript("document.getElementById(\"createLocationSelect-opt-1\").click()");

@@ -56,6 +56,10 @@ public static class AppHelper
         options.AddArgument("--no-sandbox");
         options.AddArgument("--disable-dev-shm-usage");
         options.AddArgument("--window-size=1920,1080");
+        if (File.Exists("/usr/bin/chromium-browser"))
+        {
+            options.BinaryLocation = "/usr/bin/chromium-browser";
+        }
         return new ChromeDriver(options);
 
     }

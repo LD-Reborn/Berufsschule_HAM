@@ -694,7 +694,7 @@
     });
     function registerRowDetailviewClick(row) {
         const detailModalEl = document.getElementById('detailModal');
-        const detailModal = new bootstrap.Modal(detailModalEl);
+        const detailModal = bootstrap.Modal.getOrCreateInstance(detailModalEl);
         row.addEventListener('click', (e) => {
             // Don’t trigger when clicking inside the action buttons
             if (e.target.closest('button')) return;

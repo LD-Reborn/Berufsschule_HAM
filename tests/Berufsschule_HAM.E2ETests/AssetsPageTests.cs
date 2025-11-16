@@ -3,6 +3,7 @@ using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Support.Extensions;
 using System.Diagnostics;
+using xRetry;
 
 namespace Berufsschule_HAM.E2ETests;
 

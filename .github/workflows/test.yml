@@ -27,7 +27,7 @@ jobs:
       - name: Verify Chromium and ChromeDriver
         run: |
           chromium-browser --version
-          /usr/bin/chromium-chromedriver --version
+          /usr/bin/chromedriver --version
 
       - name: Restore dependencies
         run: dotnet restore src/

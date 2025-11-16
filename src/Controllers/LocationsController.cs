@@ -69,6 +69,8 @@ public class LocationsController : Controller
         }
         try
         {
+            LocationModel location = await _ldap.GetLocationByCnAsync(cn);
+            await SynchronizationHelper.SyncLocationName(_ldap, location.Location, "");
             await _ldap.DeleteLocationAsync(cn);
             return new(true);
         }
@@ -92,7 +94,7 @@ public class LocationsController : Controller
             string location = requestModel.Location;
             LocationsDescription room = requestModel.Description;
             string newLocation = StringHelpers.Slugify(room.Location + " " + room.RoomNumber + " " + room.Seat); // TODO: fix DRY violation
-
+            await SynchronizationHelper.SyncLocationName(_ldap, location, newLocation);
             await _ldap.UpdateLocation(location, "description", JsonSerializer.Serialize(room));
             await _ldap.UpdateLocation(location, "l", newLocation);
             return new LocationsUpdateResponseModel { Success = true };

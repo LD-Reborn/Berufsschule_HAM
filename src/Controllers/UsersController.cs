@@ -51,9 +51,8 @@ public class UsersController : Controller
     {
         try
         {
-            var syncAssetOwnership = SynchronizationHelper.SyncAssetOwnership(_ldap, uid, "");
+            await SynchronizationHelper.SyncAssetOwnership(_ldap, uid, "");
             await _ldap.DeleteUserAsync(uid);
-            await syncAssetOwnership;
             return new UsersDeleteRequestModel(true);
         }
         catch (Exception ex)
@@ -124,10 +123,9 @@ public class UsersController : Controller
             UserModel? user = null;
             if (requestModel.NewUid is not null && requestModel.NewUid.Length > 0)
             {
-                var syncAssetOwnership = SynchronizationHelper.SyncAssetOwnership(_ldap, uid, requestModel.NewUid);
+                await SynchronizationHelper.SyncAssetOwnership(_ldap, uid, requestModel.NewUid);
                 await _ldap.UpdateUser(uid, "uid", requestModel.NewUid);
                 uid = requestModel.NewUid;
-                await syncAssetOwnership;
             }
             if (requestModel.Title is not null)
             {
@@ -170,10 +168,9 @@ public class UsersController : Controller
             }
             if (newUid != uid)
             {
-                var syncAssetOwnership = SynchronizationHelper.SyncAssetOwnership(_ldap, uid, newUid);
+                await SynchronizationHelper.SyncAssetOwnership(_ldap, uid, newUid);
                 await _ldap.UpdateUser(uid, "uid", newUid);
                 uid = newUid;
-                await syncAssetOwnership;
             }
             return new() { Success = true, NewUid = uid };
         } catch (Exception ex)

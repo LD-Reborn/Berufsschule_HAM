@@ -2,7 +2,7 @@ name: E2E Tests
 
 on:
   push:
-    branches: [ "main", "test/**", "316-upgrade-to-dotnet-10" ]
+    branches: [ "main", "test/**"]
   workflow_dispatch:
 
 jobs:

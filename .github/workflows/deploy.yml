@@ -2,7 +2,7 @@ name: Build & Deploy
 
 on:
   push:
-    branches: [ 316-upgrade-to-dotnet-10 ]
+    branches: [ main ]
 
 jobs:
   build:

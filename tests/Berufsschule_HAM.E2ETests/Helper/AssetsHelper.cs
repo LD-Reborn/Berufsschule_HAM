@@ -63,6 +63,7 @@ public static class AssetsHelper
         driver.FindElement(By.Id("updateModel")).SendKeys(AppHelper.GetRandomName());
         driver.ExecuteJavaScript("document.getElementById(\"addAttributeBtn\").click()");
 
+        AppHelper.AwaitVisible(driver, By.CssSelector("#updateAttributesContainer input[data-attr-name]"));
         driver.FindElement(By.CssSelector("#updateAttributesContainer input[data-attr-name]")).SendKeys(AppHelper.GetRandomName());
         driver.FindElement(By.CssSelector("#updateAttributesContainer input[data-attr-value]")).SendKeys(AppHelper.GetRandomName());
 

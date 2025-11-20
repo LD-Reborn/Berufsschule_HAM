@@ -20,7 +20,7 @@ public class ImagePreloadService : IHostedService
         if (adminSettingsModel.UserImagePreloadType is not null && adminSettingsModel.UserImagePreloadType != UserImagePreloadType.None)
         {
             IEnumerable<UserModel> users = _ldap.ListUsersAsync().Result;
-            _logger.LogTrace("Preloading user images");
+            _logger.LogInformation("Preloading user images with preload type {adminSettingsModel.UserImagePreloadType}", [adminSettingsModel.UserImagePreloadType]);
             return ImageHelper.PreloadUsers(users, adminSettingsModel.UserImagePreloadType);
         }
         return Task.CompletedTask;

@@ -40,9 +40,6 @@
     <data name="Delete" xml:space="preserve">
         <value>Löschen</value>
     </data>
-    <data name="Create Asset" xml:space="preserve">
-        <value>Asset erstellen</value>
-    </data>
     <data name="Name" xml:space="preserve">
         <value>Name</value>
     </data>

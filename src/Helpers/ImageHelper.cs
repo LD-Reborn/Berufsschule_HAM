@@ -1,41 +1,38 @@
 using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Processing;
-using SixLabors.ImageSharp.Formats.Jpeg;
-using System.IO;
-using SixLabors.ImageSharp.Formats.Gif;
-using SixLabors.ImageSharp.Processing.Processors.Quantization;
-using SixLabors.ImageSharp.Formats.Png;
 using SixLabors.ImageSharp.Formats.Webp;
+using SixLabors.ImageSharp.Formats;
 
 namespace Berufsschule_HAM.Helpers;
 
 public static class ImageHelper
 {
-    public static string ResizeAndConvertToBase64(byte[] imageBytes, int size = 32)
+    public static Dictionary<int, Dictionary<string, byte[]>> ImageCache = [];
+    public static byte[] ResizeAndConvertToWebp(string imageString, int size = 32)
     {
-        using var inputStream = new MemoryStream(imageBytes);
-        using var image = Image.Load(inputStream);
-
-        // Optional: crop to square before resize
-        int minDimension = Math.Min(image.Width, image.Height);
-        var cropRectangle = new Rectangle(
-            (image.Width - minDimension) / 2,
-            (image.Height - minDimension) / 2,
-            minDimension,
-            minDimension);
-
-        image.Mutate(x =>
+        if (ImageCache.TryGetValue(size, out Dictionary<string, byte[]>? sizeCache)
+        && sizeCache.TryGetValue(imageString, out byte[]? result) && result.Length > 0)
         {
-            x.Crop(cropRectangle);
-            x.Resize(new ResizeOptions
-            {
-                Size = new Size(size, size),
-                Mode = ResizeMode.Crop
-            });
-        });
+            return result;
+        }
+        if (sizeCache is null) ImageCache[size] = [];
+        lock (ImageCache[size])
+        {
+            byte[] imageBytes = Convert.FromBase64String(imageString);
+            using var inputStream = new MemoryStream(imageBytes);
 
-        using var outputStream = new MemoryStream();
-        image.Save(outputStream, new WebpEncoder(){});
-        return Convert.ToBase64String(outputStream.ToArray());
+            var decoderOptions = new DecoderOptions
+            {
+                TargetSize = new Size(size, size),
+                SkipMetadata = true
+            };
+
+            using var image = Image.Load(decoderOptions, inputStream);
+
+            using var outputStream = new MemoryStream();
+            image.Save(outputStream, new WebpEncoder());
+            result = outputStream.ToArray();
+            ImageCache[size][imageString] = result;
+        }
+        return result;
     }
 }

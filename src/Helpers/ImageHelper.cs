@@ -1,6 +1,7 @@
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Formats.Webp;
 using SixLabors.ImageSharp.Formats;
+using Berufsschule_HAM.Models;
 
 namespace Berufsschule_HAM.Helpers;
 
@@ -34,5 +35,21 @@ public static class ImageHelper
             ImageCache[size][imageString] = result;
         }
         return result;
+    }
+
+    public static async Task PreloadUsers(IEnumerable<UserModel> userModels, UserImagePreloadType? preloadType)
+    {
+        if (preloadType is null || preloadType == UserImagePreloadType.None) return;
+
+        foreach (UserModel user in userModels)
+        {
+            Console.WriteLine(user.Cn);
+            if (user.JpegPhoto is null) continue;
+            ResizeAndConvertToWebp(user.JpegPhoto, 48);
+            if (preloadType == UserImagePreloadType.FullSized)
+            {
+                ResizeAndConvertToWebp(user.JpegPhoto, 256);
+            }
+        }
     }
 }

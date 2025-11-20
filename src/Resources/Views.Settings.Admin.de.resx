@@ -88,4 +88,17 @@
   <data name="Error contacting server" xml:space="preserve">
     <value>Fehler bei der Kommunikation mit dem Server</value>
   </data>
+
+  <data name="User image preloading" xml:space="preserve">
+    <value>Benutzerprofilbilder im Voraus laden</value>
+  </data>
+  <data name="userImagePreloadType_None" xml:space="preserve">
+    <value>Benutzerprofilbilder nicht laden</value>
+  </data>
+  <data name="userImagePreloadType_Icons" xml:space="preserve">
+    <value>48x48 (empfohlen)</value>
+  </data>
+  <data name="userImagePreloadType_FullSized" xml:space="preserve">
+    <value>48x48 + 256x256</value>
+  </data>
 </root>

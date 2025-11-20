@@ -104,4 +104,10 @@
   <data name="Cache cleared successfully" xml:space="preserve">
     <value>Cache wurde erfolgreich geleert.</value>
   </data>
+  <data name="Current user image cache utilization:" xml:space="preserve">
+    <value>Aktuell durch den Cache belegt:</value>
+  </data>
+  <data name="Clear user image cache" xml:space="preserve">
+    <value>Cache leeren</value>
+  </data>
 </root>

@@ -34,6 +34,7 @@ builder.Services.AddElmah<XmlFileErrorLog>(Options =>
 
 builder.Services.AddSingleton<LdapService>();
 builder.Services.AddHostedService<MigrationService>();
+builder.Services.AddHostedService<ImagePreloadService>();
 
 builder.Services.AddHealthChecks()
     .AddCheck<DatabaseHealthCheck>("DatabaseHealthCheck");

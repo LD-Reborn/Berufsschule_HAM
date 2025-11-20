@@ -56,9 +56,29 @@ public class SettingsController : Controller
                 ErrorMessage = "adminUpdateRequestModel is null"
             };
         }
+        AdminSettingsModel currentSettingsModel = await _ldap.GetAdminSettingsModelAsync();
         await _ldap.SetAdminSettingsModelAsync(adminSettingsRequestModel.AdminSettingsModel);
+        if (adminSettingsRequestModel.AdminSettingsModel.UserImagePreloadType != UserImagePreloadType.None)
+        {
+            IEnumerable<UserModel> users = await _ldap.ListUsersAsync();
+            Task _ = ImageHelper.PreloadUsers(users, adminSettingsRequestModel.AdminSettingsModel.UserImagePreloadType);
+        }
         return new() {
             Success = true
         };
+    }
+
+    [Authorize(Roles = "CanManageSettings")]
+    [HttpPost("ClearUserImageCache")]
+    public bool ClearUserImageCache()
+    {
+        ImageHelper.ImageCache = [];
+        return true;
+    }
+    [Authorize(Roles = "CanManageSettings")]
+    [HttpPost("UserImageCacheSize")]
+    public string UserImageCacheSize()
+    {
+        return ImageHelper.ToHumanReadableSize(ImageHelper.GetImageCacheSize());
     }
 }

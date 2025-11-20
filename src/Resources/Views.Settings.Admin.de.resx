@@ -101,4 +101,7 @@
   <data name="userImagePreloadType_FullSized" xml:space="preserve">
     <value>48x48 + 256x256</value>
   </data>
+  <data name="Cache cleared successfully" xml:space="preserve">
+    <value>Cache wurde erfolgreich geleert.</value>
+  </data>
 </root>

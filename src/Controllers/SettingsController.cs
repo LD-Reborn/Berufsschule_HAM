@@ -56,7 +56,13 @@ public class SettingsController : Controller
                 ErrorMessage = "adminUpdateRequestModel is null"
             };
         }
+        AdminSettingsModel currentSettingsModel = await _ldap.GetAdminSettingsModelAsync();
         await _ldap.SetAdminSettingsModelAsync(adminSettingsRequestModel.AdminSettingsModel);
+        if (adminSettingsRequestModel.AdminSettingsModel.UserImagePreloadType != currentSettingsModel.UserImagePreloadType)
+        {
+            IEnumerable<UserModel> users = await _ldap.ListUsersAsync();
+            Task _ = ImageHelper.PreloadUsers(users, adminSettingsRequestModel.AdminSettingsModel.UserImagePreloadType);
+        }
         return new() {
             Success = true
         };

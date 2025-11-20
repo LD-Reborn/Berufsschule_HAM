@@ -10,6 +10,7 @@ public static class ImageHelper
     public static Dictionary<int, Dictionary<string, byte[]>> ImageCache = [];
     public static byte[] ResizeAndConvertToWebp(string imageString, int size = 32)
     {
+        if (imageString.Length == 0) return [];
         if (ImageCache.TryGetValue(size, out Dictionary<string, byte[]>? sizeCache)
         && sizeCache.TryGetValue(imageString, out byte[]? result) && result.Length > 0)
         {
@@ -49,6 +50,7 @@ public static class ImageHelper
             {
                 ResizeAndConvertToWebp(user.JpegPhoto, 256);
             }
+            Thread.Sleep(10);
         }
     }
 }

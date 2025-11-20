@@ -52,4 +52,10 @@
     <data name="Select preset" xml:space="preserve">
         <value>Vorlage auswählen</value>
     </data>
+    <data name="User settings" xml:space="preserve">
+        <value>Einstellungen</value>
+    </data>
+    <data name="Admin settings" xml:space="preserve">
+        <value>Administration</value>
+    </data>
 </root>

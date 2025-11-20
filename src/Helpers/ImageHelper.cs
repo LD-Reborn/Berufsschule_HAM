@@ -43,7 +43,6 @@ public static class ImageHelper
 
         foreach (UserModel user in userModels)
         {
-            Console.WriteLine(user.Cn);
             if (user.JpegPhoto is null) continue;
             ResizeAndConvertToWebp(user.JpegPhoto, 48);
             if (preloadType == UserImagePreloadType.FullSized)

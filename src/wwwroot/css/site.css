@@ -72,3 +72,13 @@ h3.modal-title {
 h4.fw-bold, h4.card-title {
   font-size: 1rem;
 }
+
+.table button {
+  word-break: normal;
+}
+
+.skip-link:focus {
+  left: 10px;
+  top: 10px;
+  outline: none;
+}

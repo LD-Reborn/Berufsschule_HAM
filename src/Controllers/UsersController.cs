@@ -75,7 +75,7 @@ public class UsersController : Controller
             string? title = requestModel.Title;
             string userPassword = requestModel.UserPassword ?? "";
             UserDescription? description = requestModel.Description;
-            jpegPhoto ??= Convert.ToBase64String(System.IO.File.ReadAllBytes("wwwroot/user_default.jpeg")); // TODO: cleanup - make this a config setting
+            jpegPhoto ??= ImageHelper.GetDefaultUserImageAsBase64();
             string uid = UsersHelper.CreateUsername(requestModel.Cn ?? "", requestModel.Sn ?? "");
             title ??= "";
             description ??= new() {Address = new(), BirthDate = "", Workplace = "", Groups = []};

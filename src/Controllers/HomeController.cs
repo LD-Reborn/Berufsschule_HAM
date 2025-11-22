@@ -102,7 +102,7 @@ public class HomeController : Controller
         UserModel? user = await _ldap.GetUserByUidAsync(uid, _ldap.UsersAttributes);
         if (user is null || user.JpegPhoto is null || user.JpegPhoto == "")
         {
-            return File("user_default.jpeg", "image/jpeg");
+            return File(ImageHelper.GetDefaultUserImage(size ?? 48), "image/webp");
         }
         if (size is null)
         {

@@ -3,11 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Novell.Directory.Ldap;
 using Berufsschule_HAM.Models;
 using Berufsschule_HAM.Helpers;
-using System.Security.Cryptography;
-using System.Text;
 using Microsoft.AspNetCore.Authorization;
-using System.Text.Json;
-using System.Buffers.Text;
 
 [Authorize]
 [Route("[controller]")]
@@ -23,10 +19,59 @@ public class SettingsController : Controller
     }
 
     [HttpGet("User")]
-    public new IActionResult User()
+    public async Task<IActionResult> UserAsync()
     {
-        return View();
+        try
+        {
+            var userID = User.Identity?.Name ?? throw new Exception("No name specified");
+            UserSettingsModel userSettingsModel = new()
+            {
+                userModel = await _ldap.GetUserByUidAsync(userID)
+            };
+            return View(userSettingsModel);
+        } catch (Exception ex)
+        {
+            _logger.LogWarning("An exception happened when trying to show user settings view: {ex.Message} - {ex.StackTrace}", [ex.Message, ex.StackTrace]);
+            return Redirect("/Home/Logout");
+        }
     }
+
+    [HttpPut("User")]
+    public async Task<UserUpdateResponseModel> UpdateUserAsync([FromBody]UserUpdateRequestModel userUpdateRequestModel)
+    {
+        if (userUpdateRequestModel is null)
+        {
+            return new() {Success = false, ErrorMessage = "userUpdateRequestModel is null"};
+        }
+        try
+        {
+            var userID = User.Identity?.Name ?? throw new Exception("No name specified");
+            bool anyUpdated = false;
+            if (userUpdateRequestModel.Password is not null && userUpdateRequestModel.Password.Length > 0)
+            {
+                await _ldap.UpdateUser(userID, "userPassword", await UsersHelper.HashPassword(_ldap, userUpdateRequestModel.Password));
+                anyUpdated = true;
+            }
+            if (userUpdateRequestModel.Image is not null && userUpdateRequestModel.Image.Length > 0)
+            {
+                await _ldap.UpdateUser(userID, "jpegPhoto", userUpdateRequestModel.Image);
+                anyUpdated = true;
+            }
+            if (anyUpdated)
+            {
+                return new() {Success = true};
+            }
+            else
+            {
+                return new() {Success = false, ErrorMessage = "Nothing was updated"};
+            }
+        } catch (Exception ex)
+        {
+            _logger.LogWarning("An exception happened when trying to update a user: {ex.Message} - {ex.StackTrace}", [ex.Message, ex.StackTrace]);
+            return new() {Success = false, ErrorMessage = ex.Message};
+        }
+    }
+
 
     [Authorize(Roles = "CanManageSettings")]
     [HttpGet("Admin")]

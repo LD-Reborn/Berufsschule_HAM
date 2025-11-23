@@ -92,8 +92,9 @@ async function generateCriticalCSSForViews() {
             cookie: cookies.map(c => `${c.name}=${c.value}`).join('; ')
           },
           forceInclude: [
-            '[data-bs-theme="dark"]',
+            '[data-bs-theme=dark]',
             '.navbar',
+            '.nav-link',
             '.dropdown-menu',
             '.me-2',
             '.align-items-center',

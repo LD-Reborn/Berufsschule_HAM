@@ -127,4 +127,10 @@
     <data name="Error updating group" xml:space="preserve">
         <value>Fehler beim Anpassen der Gruppe</value>
     </data>
+    <data name="Yes" xml:space="preserve">
+        <value>Ja</value>
+    </data>
+    <data name="No" xml:space="preserve">
+        <value>Nein</value>
+    </data>
 </root>

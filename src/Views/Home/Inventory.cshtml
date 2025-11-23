@@ -144,19 +144,19 @@
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label" for="detailName">@T["Name"]</label>
-                            <input type="text" class="form-control" id="detailName" name="Name" value="${asset.Name || ''}" disabled />
+                            <input type="text" class="form-control" id="detailName" name="Name" value="${asset.Name || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailLocation">@T["Location"]</label>
-                            <input type="text" class="form-control" id="detailLocation" name="Location" value="${asset.Location || ''}" disabled />
+                            <input type="text" class="form-control" id="detailLocation" name="Location" value="${asset.Location || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailOwner">@T["Owner"]</label>
-                            <input type="text" class="form-control" id="detailOwner" name="Owner" value="${asset.Owner || ''}" disabled />
+                            <input type="text" class="form-control" id="detailOwner" name="Owner" value="${asset.Owner || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailSerialNumber">@T["Serial Number"]</label>
-                            <input type="text" class="form-control" id="detailSerialNumber" name="SerialNumber" value="${asset.SerialNumber || ''}" disabled />
+                            <input type="text" class="form-control" id="detailSerialNumber" name="SerialNumber" value="${asset.SerialNumber || ''}" readonly />
                         </div>
                     </div>
                     <hr class="my-3" />
@@ -164,15 +164,15 @@
                         <h4 class="fw-bold">@T["Description"]</h4>
                         <div class="col-md-6">
                             <label class="form-label" for="detailType">@T["Type"]</label>
-                            <input type="text" class="form-control" id="detailType" name="Description.Type" value="${asset.Description?.Type || ''}" disabled />
+                            <input type="text" class="form-control" id="detailType" name="Description.Type" value="${asset.Description?.Type || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailMake">@T["Make"]</label>
-                            <input type="text" class="form-control" id="detailMake" name="Description.Make" value="${asset.Description?.Make || ''}" disabled />
+                            <input type="text" class="form-control" id="detailMake" name="Description.Make" value="${asset.Description?.Make || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailModel">@T["Model"]</label>
-                            <input type="text" class="form-control" id="detailModel" name="Description.Model" value="${asset.Description?.Model || ''}" disabled />
+                            <input type="text" class="form-control" id="detailModel" name="Description.Model" value="${asset.Description?.Model || ''}" readonly />
                         </div>
                     </div>
                     ${asset.Description?.Attributes ? `
@@ -182,8 +182,8 @@
                             ${Object.entries(asset.Description.Attributes)
                                 .map(([k,v]) => `
                                 <div class="d-flex gap-2 align-items-center attribute-row">
-                                    <input type="text" class="form-control w-50" placeholder="@T["Attribute name"]" aria-label="@T["Attribute name"]" data-attr-name disabled value="${k}" />:
-                                    <input type="text" class="form-control" placeholder="@T["Attribute value"]" aria-label="@T["Attribute value"]" data-attr-value disabled value="${v}" />
+                                    <input type="text" class="form-control w-50" placeholder="@T["Attribute name"]" aria-label="@T["Attribute name"]" data-attr-name readonly value="${k}" />:
+                                    <input type="text" class="form-control" placeholder="@T["Attribute value"]" aria-label="@T["Attribute value"]" data-attr-value readonly value="${v}" />
                                 </div>`)
                                 .join('')}
                         </div>` : ''}
@@ -194,19 +194,19 @@
                         <h4 class="fw-bold">@T["Purchase Information"]</h4>
                         <div class="col-md-6">
                             <label class="form-label" for="detailPurchaseDate">@T["Purchase Date"]</label>
-                            <input type="date" class="form-control" id="detailPurchaseDate" name="Description.Purchase.PurchaseDate" value="${asset.Description.Purchase.PurchaseDate || ''}" disabled />
+                            <input type="date" class="form-control" id="detailPurchaseDate" name="Description.Purchase.PurchaseDate" value="${asset.Description.Purchase.PurchaseDate || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailPurchaseValue">@T["Purchase Value"]</label>
-                            <input type="text" class="form-control" id="detailPurchaseValue" name="Description.Purchase.PurchaseValue" value="${asset.Description.Purchase.PurchaseValue || ''}" disabled />
+                            <input type="text" class="form-control" id="detailPurchaseValue" name="Description.Purchase.PurchaseValue" value="${asset.Description.Purchase.PurchaseValue || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailPurchaseAt">@T["Purchased At"]</label>
-                            <input type="text" class="form-control" id="detailPurchaseAt" name="Description.Purchase.PurchaseAt" value="${asset.Description.Purchase.PurchaseAt || ''}" disabled />
+                            <input type="text" class="form-control" id="detailPurchaseAt" name="Description.Purchase.PurchaseAt" value="${asset.Description.Purchase.PurchaseAt || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailPurchaseBy">@T["Purchased By"]</label>
-                            <input type="text" class="form-control" id="detailPurchaseBy" name="Description.Purchase.PurchaseBy" value="${asset.Description.Purchase.PurchaseBy || ''}" disabled />
+                            <input type="text" class="form-control" id="detailPurchaseBy" name="Description.Purchase.PurchaseBy" value="${asset.Description.Purchase.PurchaseBy || ''}" readonly />
                         </div>
                     </div>` : ''}
                 </div>`;

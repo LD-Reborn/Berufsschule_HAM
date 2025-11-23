@@ -73,4 +73,7 @@
     <data name="Serial" xml:space="preserve">
         <value>Seriennummer</value>
     </data>
+    <data name="Delete entry" xml:space="preserve">
+        <value>Eintrag löschen</value>
+    </data>
 </root>

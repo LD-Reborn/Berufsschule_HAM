@@ -364,7 +364,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (tableBody) {
                         const newRow = document.createElement('tr');
                         newRow.innerHTML = `
-                            <td>${jsonData.Owner || ''}</td>
+                            <td tabindex="0">${jsonData.Owner || ''}</td>
                             <td>${result.assetId || ''}</td>
                             <td>${jsonData.Name || ''}</td>
                             <td>${jsonData.Location || ''}</td>

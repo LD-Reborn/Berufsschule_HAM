@@ -16,8 +16,8 @@
 }
 
 <form id="updateSettings" style="margin-bottom: 4rem !important" method="post" asp-controller="Settings" asp-action="Admin">
+    <h4 class="fw-bold">@T["General settings"]</h4>
     <div class="row g-3">
-        <h4 class="fw-bold">@T["General settings"]</h4>
         <div class="col-md-3">
             <label class="form-label" for="updateHashAlgorithm">@T["Default hash algorithm"]</label>
             <select type="text" name="DefaultHashAlgorithm" id="updateHashAlgorithm" class="form-control">

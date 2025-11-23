@@ -10,7 +10,7 @@
 @inject IViewLocalizer T
 @inject LdapService ldap
 @{
-    ViewData["Title"] = T["Users"];
+    ViewData["Title"] = T["Admin settings"];
     List<string> supportedBarcodeTypes = ["code128c", "ean13", "ean8", "upc", "itf14", "itf"];
     string userImageCacheSize = ImageHelper.ToHumanReadableSize(ImageHelper.GetImageCacheSize());
 }

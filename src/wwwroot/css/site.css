@@ -78,7 +78,14 @@ h4.fw-bold, h4.card-title {
 }
 
 .skip-link:focus {
-  left: 10px;
+  left: 10px !important;
   top: 10px;
   outline: none;
+}
+
+input[readonly] {
+  background-color: #343a40 !important;
+  box-shadow: none;
+  opacity: 1;
+  border-color: var(--bs-border-color) !important;
 }

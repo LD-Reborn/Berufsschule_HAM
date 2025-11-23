@@ -52,6 +52,9 @@
     <data name="Select preset" xml:space="preserve">
         <value>Vorlage auswählen</value>
     </data>
+    <data name="Close alert" xml:space="preserve">
+        <value>Meldung schließen</value>
+    </data>
     <data name="User settings" xml:space="preserve">
         <value>Einstellungen</value>
     </data>

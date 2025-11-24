@@ -165,8 +165,8 @@
                     <input type="hidden" id="editLocationId" name="LocationID">
 
                     <div class="mb-3">
-                        <label for="editLocationName" class="form-label">@T["Location Name"]</label>
-                        <input type="text" class="form-control" id="editLocationName" name="LocationName" required>
+                        <label for="editLocationName" class="form-label">@T["Location Name"] <span class="text-danger" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="editLocationName" name="LocationName" aria-required="true" required>
                     </div>
 
                     <div class="mb-3">
@@ -281,8 +281,8 @@
                 <div class="modal-body">
 
                     <div class="mb-3">
-                        <label for="createLocationName" class="form-label">@T["Location Name"]</label>
-                        <input type="text" class="form-control" id="createLocationName" name="LocationName" required>
+                        <label for="createLocationName" class="form-label">@T["Location Name"] <span class="text-danger" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="createLocationName" name="LocationName" aria-required="true" required>
                     </div>
 
                     <div class="mb-3">

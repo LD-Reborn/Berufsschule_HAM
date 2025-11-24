@@ -176,12 +176,12 @@
                             <input type="text" id="updateTitle" name="Title" class="form-control" />
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" for="updateName">@T["Name"]</label>
-                            <input type="text" id="updateName" name="Cn" class="form-control" />
+                            <label class="form-label" for="updateName">@T["Name"]  <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="text" id="updateName" name="Cn" aria-required="true" required class="form-control" />
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" for="updateSurname">@T["Surname"]</label>
-                            <input type="text" id="updateSurname" name="Sn" class="form-control" />
+                            <label class="form-label" for="updateSurname">@T["Surname"]  <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="text" id="updateSurname" name="Sn" aria-required="true" required class="form-control" />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="updateBirthdate">@T["Birth Date"]</label>
@@ -437,12 +437,12 @@
                             <input type="text" name="Title" id="createTitle" class="form-control" />
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" for="createName">@T["Name"]</label>
-                            <input type="text" name="Cn" id="createName" required class="form-control" />
+                            <label class="form-label" for="createName">@T["Name"] <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="text" name="Cn" id="createName" aria-required="true" required class="form-control" />
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" for="createSurname">@T["Surname"]</label>
-                            <input type="text" name="Sn" id="createSurname" required class="form-control" />
+                            <label class="form-label" for="createSurname">@T["Surname"] <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="text" name="Sn" id="createSurname" aria-required="true" required class="form-control" />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="createBirthDate">@T["Birth Date"]</label>
@@ -473,8 +473,8 @@
                             <select id="createGroups" id="createGroups" name="Description.Groups" class="form-select" multiple></select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" for="createPassword">@T["Password"]</label>
-                            <input type="password" id="createPassword" name="UserPassword" class="form-control" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}" title="@T["Password must be at least 8 characters long and include upper, lower, number, and special character"]" required />
+                            <label class="form-label" for="createPassword">@T["Password"] <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="password" id="createPassword" name="UserPassword" class="form-control" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}" title="@T["Password must be at least 8 characters long and include upper, lower, number, and special character"]" aria-required="true" required />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="createPhotoFile">@T["Photo"]</label>

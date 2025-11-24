@@ -5,7 +5,6 @@
 @inject IConfiguration Configuration
 @{
     ViewData["Title"] = T["User settings"];
-    string barcodeType = Configuration["BarcodeType"] ?? "EAN13";
 }
 
 
@@ -80,6 +79,11 @@
             const password = updateForm.querySelector('#password').value;
             if (password != null && password.length > 0 && !validatePassword(password)) {
                 showToast('@T["Password must be at least 8 characters long and include upper, lower, number, and special character"]', 'danger');
+                return;
+            }
+            const photo = updateForm.querySelector('#updatePhotoFile').value;
+            if (password.length == 0 && photo.length == 0) {
+                showToast('@T["There are no changes to be saved."]', 'danger');
                 return;
             }
             const url = `/Settings/User`;

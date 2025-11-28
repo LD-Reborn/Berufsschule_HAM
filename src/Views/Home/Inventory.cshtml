@@ -78,32 +78,32 @@
             const BARCODE_TYPE = "@barcodeType";
             if (!isEnteredManually)
             {
-            switch (BARCODE_TYPE.toUpperCase()) {
-                case "EAN13":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
-                case "EAN8":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
-                case "UPC":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
-                case "ITF14":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
-                case "MSI10":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
-                case "MSI11":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
-                case "MSI1010":
-                    decodedText = decodedText.slice(0,-2);
-                    break;
-                case "MSI1110":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
-            }
+                switch (BARCODE_TYPE.toUpperCase()) {
+                    case "EAN13":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                    case "EAN8":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                    case "UPC":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                    case "ITF14":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                    case "MSI10":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                    case "MSI11":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                    case "MSI1010":
+                        decodedText = decodedText.slice(0,-2);
+                        break;
+                    case "MSI1110":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                }
             }
             decodedText = decodedText.replace(/^0+/, '');
             console.log(`Code matched = ${decodedText}`, decodedResult);

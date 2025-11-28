@@ -19,12 +19,6 @@
     <data name="Login" xml:space="preserve">
         <value>Anmelden</value>
     </data>
-    <data name="Username" xml:space="preserve">
-        <value>Benutzername</value>
-    </data>
-    <data name="Password" xml:space="preserve">
-        <value>Passwort</value>
-    </data>
     <data name="Invalid login credentials" xml:space="preserve">
         <value>Ungültige Anmeldedaten</value>
     </data>

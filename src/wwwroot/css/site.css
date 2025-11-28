@@ -89,3 +89,8 @@ input[readonly] {
   opacity: 1;
   border-color: var(--bs-border-color) !important;
 }
+
+/* Groups view checkmarks */
+td.text-success span, td.text-danger span {
+  font-size: 2rem;
+}

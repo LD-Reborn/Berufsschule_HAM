@@ -150,4 +150,7 @@
     <data name="Successfully added barcode to print batch" xml:space="preserve">
         <value>Barcode wurde erfolgreich dem Auftragsstapel hinzugefügt</value>
     </data>
+    <data name="Jump to add attribute button" xml:space="preserve">
+        <value>Zu Attribut Hinzufügen Button springen</value>
+    </data>
 </root>

@@ -83,8 +83,15 @@ h4.fw-bold, h4.card-title {
   outline: none;
 }
 
-input[readonly] {
+[data-bs-theme="dark"] input[readonly] {
   background-color: #343a40 !important;
+  box-shadow: none;
+  opacity: 1;
+  border-color: var(--bs-border-color) !important;
+}
+
+[data-bs-theme="light"] input[readonly] {
+  background-color: var(--bs-secondary-bg) !important;
   box-shadow: none;
   opacity: 1;
   border-color: var(--bs-border-color) !important;

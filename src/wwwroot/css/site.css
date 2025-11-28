@@ -101,3 +101,16 @@ h4.fw-bold, h4.card-title {
 td.text-success span, td.text-danger span {
   font-size: 2rem;
 }
+
+/* Make form-check-label WCAG 2.2 (2.5.5) compliant */
+.form-check {
+  display: flex;
+  align-items: center;
+}
+
+.form-check-label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-left: 0.5rem;
+}

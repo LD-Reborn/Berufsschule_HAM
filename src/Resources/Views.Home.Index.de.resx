@@ -40,5 +40,10 @@
     <data name="Navigate from here or the navigation bar" xml:space="preserve">
         <value>Navigiere von hier oder über die Navigationsleiste</value>
     </data>
-    
+    <data name="User settings" xml:space="preserve">
+        <value>Einstellungen</value>
+    </data>
+    <data name="Admin settings" xml:space="preserve">
+        <value>Administration</value>
+    </data>
 </root>

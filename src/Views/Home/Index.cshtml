@@ -52,4 +52,13 @@
             }
         </div>
     </div>
+    <div class="row text-center">
+        <div class="mb-4 d-flex flex-wrap gap-2 justify-content-center">
+            <a asp-controller="Settings" asp-action="User">@T["User settings"]</a>
+            @if (User.HasClaim(ClaimTypes.Role, "CanManageSettings"))
+            {
+                <a asp-controller="Settings" asp-action="Admin">@T["Admin settings"]</a>
+            }
+        </div>
+    </div>
 </div>

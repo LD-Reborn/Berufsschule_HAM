@@ -389,7 +389,7 @@
 
     function addDeletePresetEventListener(button) {
         button.addEventListener('click', e => {
-            const presetContainer = e.target.closest('.col-md-6');
+            const presetContainer = e.target.parentElement.parentElement.closest('.col-md-6');
             if (!presetContainer) return;
             presetContainer.remove();
         });

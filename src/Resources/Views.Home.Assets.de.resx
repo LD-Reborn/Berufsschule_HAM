@@ -184,4 +184,7 @@
     <data name="Apply preset" xml:space="preserve">
         <value>Vorlage anwenden</value>
     </data>
+    <data name="Jump to add attribute button" xml:space="preserve">
+        <value>Zu Attribut Hinzufügen Button springen</value>
+    </data>
 </root>

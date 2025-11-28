@@ -113,4 +113,7 @@
   <data name="Presets. Press to toggle visibility" xml:space="preserve">
     <value>Vorlagen. Klicken zum Auf- oder zuklappen</value>
   </data>
+    <data name="Skip attributes table" xml:space="preserve">
+        <value>Attribut-Tabelle überspringen</value>
+    </data>
 </root>

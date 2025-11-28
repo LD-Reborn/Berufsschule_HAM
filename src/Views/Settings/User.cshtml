@@ -32,29 +32,37 @@
     </div>
     <h4 class="fw-bold">@T["Personal data"]</h4>
     <div class="row g-3 mb-3">
-        <div class="col-md-1">
+        <div class="col-md-2">
             <label class="form-label" for="title">@T["Title"]</label>
             <input type="text" id="title" class="form-control" value="@Model.userModel.Title" readonly/>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-5">
             <label class="form-label" for="name">@T["Name"]</label>
             <input type="text" id="name" class="form-control" value="@Model.userModel.Cn" readonly/>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-5">
             <label class="form-label" for="surname">@T["Surname"]</label>
             <input type="text" id="surname" class="form-control" value="@Model.userModel.Sn" readonly/>
         </div>
     </div>
     <div class="row g-3 mb-3">
-        <div class="col-md-2">
+        <div class="col-md-4">
+            <label class="form-label" for="detailCity">@T["City"]</label>
+            <input type="text" class="form-control" id="detailCity" value="@Model.userModel.Description?.Address.City" readonly />
+        </div>
+        <div class="col-md-5">
+            <label class="form-label" for="detailStreet">@T["Street"]</label>
+            <input type="text" class="form-control" id="detailStreet" value="@Model.userModel.Description?.Address.Street" readonly />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="detailStreetNr">@T["Street Nr."]</label>
+            <input type="text" class="form-control" id="detailStreetNr" value="@Model.userModel.Description?.Address.StreetNr" readonly />
+        </div>
+        <div class="col-md-3">
             <label class="form-label" for="birthdate">@T["Birth date"]</label>
             <input type="text" id="birthdate" class="form-control" value="@Model.userModel.Description?.BirthDate" readonly/>
         </div>
         <div class="col-md-4">
-            <label class="form-label" for="address">@T["Address"]</label>
-            <input type="text" id="address" class="form-control" value="@Model.userModel.Description?.Address" readonly/>
-        </div>
-        <div class="col-md-3">
             <label class="form-label" for="workplace">@T["Workplace"]</label>
             <input type="text" id="workplace" class="form-control" value="@Model.userModel.Description?.Workplace" readonly/>
         </div>

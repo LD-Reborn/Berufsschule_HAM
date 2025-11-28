@@ -73,9 +73,11 @@
 
     <script defer>
 
-        async function onScanSuccess(decodedText, decodedResult) {
+        async function onScanSuccess(decodedText, decodedResult, isEnteredManually) {
             const rawDecoded = decodedText;
             const BARCODE_TYPE = "@barcodeType";
+            if (!isEnteredManually)
+            {
             switch (BARCODE_TYPE.toUpperCase()) {
                 case "EAN13":
                     decodedText = decodedText.slice(0,-1);
@@ -101,6 +103,7 @@
                 case "MSI1110":
                     decodedText = decodedText.slice(0,-1);
                     break;
+            }
             }
             decodedText = decodedText.replace(/^0+/, '');
             console.log(`Code matched = ${decodedText}`, decodedResult);
@@ -268,7 +271,7 @@
                         console.warn("Could not stop scanner:", err);
                     }
                 }
-                await onScanSuccess(document.getElementById("barcodeInput").value, null);
+                await onScanSuccess(document.getElementById("barcodeInput").value, null, true);
             });
         }
         const scanBarcodeButton = document.querySelector('#scanBarcodeButton');

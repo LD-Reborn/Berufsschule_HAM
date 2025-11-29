@@ -1,8 +1,11 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer T
+
 <button id="openPrintModal" 
         class="btn btn-primary position-fixed bottom-0 start-0 m-4"
         style="width: 3rem; height: 3rem;z-index: 1000;"
         data-bs-toggle="modal" 
         data-bs-target="#printModal"
-        title="Open Print Page">
+        title="@T["Open Print Page"]">
     🖨️
 </button>

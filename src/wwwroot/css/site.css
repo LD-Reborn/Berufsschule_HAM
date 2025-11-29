@@ -83,9 +83,34 @@ h4.fw-bold, h4.card-title {
   outline: none;
 }
 
-input[readonly] {
+[data-bs-theme="dark"] input[readonly] {
   background-color: #343a40 !important;
   box-shadow: none;
   opacity: 1;
   border-color: var(--bs-border-color) !important;
+}
+
+[data-bs-theme="light"] input[readonly] {
+  background-color: var(--bs-secondary-bg) !important;
+  box-shadow: none;
+  opacity: 1;
+  border-color: var(--bs-border-color) !important;
+}
+
+/* Groups view checkmarks */
+td.text-success span, td.text-danger span {
+  font-size: 2rem;
+}
+
+/* Make form-check-label WCAG 2.2 (2.5.5) compliant */
+.form-check {
+  display: flex;
+  align-items: center;
+}
+
+.form-check-label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-left: 0.5rem;
 }

@@ -176,12 +176,12 @@
                             <input type="text" id="updateTitle" name="Title" class="form-control" />
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" for="updateName">@T["Name"]</label>
-                            <input type="text" id="updateName" name="Cn" class="form-control" />
+                            <label class="form-label" for="updateName">@T["Name"] <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="text" id="updateName" name="Cn" aria-required="true" required class="form-control" />
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" for="updateSurname">@T["Surname"]</label>
-                            <input type="text" id="updateSurname" name="Sn" class="form-control" />
+                            <label class="form-label" for="updateSurname">@T["Surname"] <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="text" id="updateSurname" name="Sn" aria-required="true" required class="form-control" />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="updateBirthdate">@T["Birth Date"]</label>
@@ -197,7 +197,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="updateAddressStreetNr">@T["Street Nr."]</label>
-                            <input type="text" id="updateAddressStreetNr" name="Description.Address.StreetNr" class="form-control" />
+                            <input type="number" id="updateAddressStreetNr" name="Description.Address.StreetNr" class="form-control" />
                         </div>
                         <hr class="my-3">
                         <h4 class="fw-bold">@T["Workplace & account"]</h4>
@@ -213,7 +213,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="updatePassword">@T["New Password"]</label>
-                            <input type="password" id="updatePassword" name="UserPassword" class="form-control" />
+                            <input type="password" id="updatePassword" name="UserPassword" class="form-control" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}" title="@T["Password must be at least 8 characters long and include upper, lower, number, and special character"]" />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="updatePhotoFile">@T["Photo"]</label>
@@ -278,6 +278,9 @@
             var dataFromEntries = Object.fromEntries(new FormData(updateForm).entries());
             var data = unflatten(dataFromEntries);
             data.Description.Groups = Array.from(updateForm.querySelector('#updateGroups').selectedOptions).map(option => option.value);
+            if (data.Description.Address.StreetNr == "") {
+                delete(data.Description.Address.StreetNr);
+            }
             try {
                 const response = await fetch('/Users/Update', {
                     method: 'POST',
@@ -434,12 +437,12 @@
                             <input type="text" name="Title" id="createTitle" class="form-control" />
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" for="createName">@T["Name"]</label>
-                            <input type="text" name="Cn" id="createName" class="form-control" />
+                            <label class="form-label" for="createName">@T["Name"] <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="text" name="Cn" id="createName" aria-required="true" required class="form-control" />
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" for="createSurname">@T["Surname"]</label>
-                            <input type="text" name="Sn" id="createSurname" class="form-control" />
+                            <label class="form-label" for="createSurname">@T["Surname"] <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="text" name="Sn" id="createSurname" aria-required="true" required class="form-control" />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="createBirthDate">@T["Birth Date"]</label>
@@ -455,7 +458,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="createStreetNr">@T["Street Nr."]</label>
-                            <input type="text" id="createStreetNr" name="Description.Address.StreetNr" class="form-control" />
+                            <input type="number" id="createStreetNr" name="Description.Address.StreetNr" class="form-control" />
                         </div>
                         <hr class="my-3">
                         <h4 class="fw-bold">@T["Workplace & account"]</h4>
@@ -470,8 +473,8 @@
                             <select id="createGroups" id="createGroups" name="Description.Groups" class="form-select" multiple></select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" for="createPassword">@T["Password"]</label>
-                            <input type="password" id="createPassword" name="UserPassword" class="form-control" />
+                            <label class="form-label" for="createPassword">@T["Password"] <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input type="password" id="createPassword" name="UserPassword" class="form-control" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}" title="@T["Password must be at least 8 characters long and include upper, lower, number, and special character"]" aria-required="true" required />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="createPhotoFile">@T["Photo"]</label>
@@ -539,7 +542,9 @@
             const dataFromEntries = Object.fromEntries(new FormData(createForm).entries());
             const data = unflatten(dataFromEntries);
             data.Description.Groups = Array.from(createGroupsSelect.selectedOptions).map(o => o.value);
-
+            if (data.Description.Address.StreetNr == "") {
+                delete(data.Description.Address.StreetNr);
+            }
             try {
                 const response = await fetch('/Users/Create', {
                     method: 'POST',
@@ -572,7 +577,7 @@
                                     data-user-birthdate="${data.Description.BirthDate}"
                                     data-user-address-city="${data.Description.Address.City}"
                                     data-user-address-street="${data.Description.Address.Street}"
-                                    data-user-address-streetnr="${data.Description.Address.StreetNr}"
+                                    data-user-address-streetnr="${data.Description.Address.StreetNr || ""}"
                                     data-user-workplace="${data.Description?.Workplace || ''}"
                                     data-user-groups='${JSON.stringify(data.Description?.Groups || [])}'
                                     data-bs-toggle="modal"
@@ -580,7 +585,7 @@
                                     @T["Update"]
                                 </button>
                                 <button class="btn btn-sm btn-danger btn-delete"
-                                    data-user-id="${result.NewUid || ''}"
+                                    data-user-id="${result.Uid || ''}"
                                     data-user-name="${data.Cn || ''}"
                                     data-bs-toggle="modal"
                                     data-bs-target="#deleteModal">
@@ -661,11 +666,11 @@
                         <label class="form-label" for="detailCity">@T["City"]</label>
                         <input type="text" class="form-control" id="detailCity" value="" disabled />
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-5">
                         <label class="form-label" for="detailStreet">@T["Street"]</label>
                         <input type="text" class="form-control" id="detailStreet" value="" disabled />
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-3">
                         <label class="form-label" for="detailStreetNr">@T["Street Nr."]</label>
                         <input type="text" class="form-control" id="detailStreetNr" value="" disabled />
                     </div>

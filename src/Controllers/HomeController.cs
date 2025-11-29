@@ -98,7 +98,6 @@ public class HomeController : Controller
     [ResponseCache(Duration = 3600, Location = ResponseCacheLocation.Any, VaryByQueryKeys = new[] { "uid", "size" })]
     public async Task<IActionResult> UserPhotoAsync(string uid, int? size)
     {
-        Task<AdminSettingsModel> adminSettingsModelTask = _ldap.GetAdminSettingsModelAsync();
         UserModel? user = await _ldap.GetUserByUidAsync(uid, _ldap.UsersAttributes);
         if (user is null || user.JpegPhoto is null || user.JpegPhoto == "")
         {
@@ -110,7 +109,7 @@ public class HomeController : Controller
         }
         if (size is not null)
         {
-            AdminSettingsModel adminSettingsModel = await adminSettingsModelTask;
+            AdminSettingsModel adminSettingsModel = await _ldap.GetAdminSettingsModelAsync();
             size = Math.Min((int)size, adminSettingsModel.MaxDownloadableUserImageSize);
         }
         byte[] encodedFile = ImageHelper.ResizeAndConvertToWebp(user.JpegPhoto, size ?? 32);
@@ -167,6 +166,7 @@ public class HomeController : Controller
 
             return RedirectToAction("Index", "Home");
         }
+        Response.StatusCode = 500;
         switch (authenticationResult.AuthenticationState)
         {
             case UserNotAuthenticatedReason.InvalidCredentials:
@@ -194,9 +194,29 @@ public class HomeController : Controller
         return RedirectToAction("Index", "Home");
     }
 
+    [HttpGet("Accessibility")]
+    public ActionResult Accessibility()
+    {
+        return View();
+    }
+
     [HttpGet("AccessDenied")]
     public ActionResult AccessDenied()
     {
         return View();
     }
+
+    [Authorize]
+    [HttpGet("RemainingTime")]
+    public async Task<IActionResult> GetRemainingSessionTime()
+    {
+        var result = await HttpContext.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+
+        if (!result.Succeeded || result.Properties?.ExpiresUtc == null)
+            return Json(new { remainingMinutes = 0 });
+
+        var remaining = result.Properties.ExpiresUtc.Value - DateTimeOffset.UtcNow;
+        return Json(new { remainingMinutes = (int) Math.Ceiling(remaining.TotalMinutes) });
+    }
+
 }

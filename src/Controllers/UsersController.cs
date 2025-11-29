@@ -76,7 +76,6 @@ public class UsersController : Controller
             UserDescription? description = requestModel.Description;
             jpegPhoto ??= ImageHelper.GetDefaultUserImageAsBase64();
             string uid = UsersHelper.CreateUsername(requestModel.Cn ?? "", requestModel.Sn ?? "");
-            title ??= "";
             description ??= new() {Address = new(), BirthDate = "", Workplace = "", Groups = []};
             if (!userPassword.StartsWith('{'))
             {
@@ -88,12 +87,13 @@ public class UsersController : Controller
                 new LdapAttribute("objectClass", "inetOrgPerson"),
                 new LdapAttribute("cn", requestModel.Cn),
                 new LdapAttribute("sn", requestModel.Sn),
-                new LdapAttribute("title", title),
                 new LdapAttribute("uid", uid),
                 new LdapAttribute("jpegPhoto", jpegPhoto),
                 new LdapAttribute("description", JsonSerializer.Serialize(description)),
                 new LdapAttribute("userPassword", userPassword),
             ];
+            if (title is not null && title.Length > 0) attributeSet.Add(new LdapAttribute("title", title));
+
             await _ldap.CreateUser(uid, attributeSet);
             return new(){Success = true, Uid = uid};
         }
@@ -122,7 +122,7 @@ public class UsersController : Controller
                 await _ldap.UpdateUser(uid, "uid", requestModel.NewUid);
                 uid = requestModel.NewUid;
             }
-            if (requestModel.Title is not null)
+            if (requestModel.Title is not null && requestModel.Title.Length > 0)
             {
                 await _ldap.UpdateUser(uid, "title", requestModel.Title);
             }

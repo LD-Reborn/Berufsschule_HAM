@@ -64,4 +64,7 @@
   <data name="Error contacting server" xml:space="preserve">
     <value>Fehler bei der Kommunikation mit dem Server</value>
   </data>
+  <data name="There are no changes to be saved." xml:space="preserve">
+      <value>Es wurden keine Änderungen gemacht.</value>
+  </data>
 </root>

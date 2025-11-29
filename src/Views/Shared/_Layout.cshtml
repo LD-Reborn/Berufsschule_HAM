@@ -1,11 +1,13 @@
 ﻿@using Microsoft.AspNetCore.Mvc.Localization
 @using System.Security.Claims
+@using System.Globalization
+
 @inject IViewLocalizer T
 @{
     bool IsAuthenticated = User.Identity?.IsAuthenticated ?? false;
 }
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 <head>
     <meta charset="utf-8" />
     <meta name="description" content="Hardware asset management tool" />
@@ -39,7 +41,8 @@
             selectUser: '@T["Select user"]',
             selectPreset: '@T["Select preset"]',
             errorLoadingUsers: '@T["Error loading users"]',
-            errorLoadingPresets: '@T["Error loading presets"]'
+            errorLoadingPresets: '@T["Error loading presets"]',
+            closeAlert: '@T["Close alert"]'
         };
     </script>
 </head>
@@ -133,9 +136,92 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2025 - Berufsschule_HAM
+            &copy; 2025 - Berufsschule_HAM |
+            <a asp-controller="Home" asp-action="Accessibility">@T["Accessibility"]</a>
         </div>
     </footer>
+
+<!-- Re-authentication Modal -->
+<div class="modal fade" id="reAuthModal" tabindex="-1" aria-labelledby="reAuthModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+             <div class="modal-header bg-info text-dark">
+                <h3 class="modal-title" id="detailModalLabel">@T["Extend session duration"]</h3>
+                <button type="button" class="btn-close btn-close-white" style="filter: invert(0);" aria-label="Close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="reAuthForm">
+                <div class="modal-body">
+                    <p id="reAuthModalLabel" class="text-center">@T["The session expires soon."]<br/>@T["Please authenticate to continue without losing data."]</p>
+                    <div class="mb-3">
+                        <label for="reAuthUsername" class="form-label">@T["Username"]</label>
+                        <input type="text" class="form-control" id="reAuthUsername" name="Username"
+                               value="@User.Identity?.Name" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label for="reAuthPassword" class="form-label">@T["Password"]</label>
+                        <input type="password" class="form-control" id="reAuthPassword" name="Password" required />
+                    </div>
+                    <div class="alert alert-danger d-none" id="reAuthError"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">@T["Re-authenticate"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Flag so modal only opens once
+            window.reAuthModalOpen = false;
+
+            function openReAuthModal() {
+                window.reAuthModalOpen = true;
+                const reAuthModal = new bootstrap.Modal(document.getElementById('reAuthModal'));
+                reAuthModal.show();
+            }
+
+            function scheduleReAuthModal() {
+                fetch('/Home/RemainingTime')
+                    .then(res => res.json())
+                    .then(data => {
+                        let remainingMinutesThreshold = 20;
+                        let remainingMinutes = data.remainingMinutes;
+                        let triggerMinutes = Math.max(0, remainingMinutes - remainingMinutesThreshold);
+                        let triggerMs = triggerMinutes * 60 * 1000;
+
+                        setTimeout(() => {
+                            if (!window.reAuthModalOpen) {
+                                openReAuthModal();
+                            }
+                        }, triggerMs);
+                    })
+                    .catch(console.error);
+            }
+            scheduleReAuthModal();
+
+            $('#reAuthForm').on('submit', function (e) {
+                e.preventDefault();
+                const formData = $(this).serialize();
+                $.post('/Home/Login', formData)
+                    .done(function () {
+                        window.reAuthModalOpen = false;
+                        $('#reAuthModal').modal('hide');
+                    })
+                    .fail(function (data) {
+                        console.log(data);
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(data.responseText, 'text/html');
+                        const errorHeading = doc.querySelector("main div div h2");
+                        let responseText = data.responseText;
+                        document.getElementById("reAuthError").textContent = errorHeading.textContent;
+                        $('#reAuthError').removeClass('d-none');
+                    });
+            });
+        });
+    </script>
+
     @* <script src="~/lib/jquery/dist/jquery.min.js" defer></script> *@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"
         crossorigin="anonymous" defer></script>

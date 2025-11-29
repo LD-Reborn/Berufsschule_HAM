@@ -17,6 +17,7 @@
 
     <div class="row g-3">
         <div class="col-md-3 text-center">
+            <label for="barcodeInput" class="visually-hidden">@T["Asset ID"]</label>
             <input type="text" id="barcodeInput" class="form-control mt-3" placeholder="@T["Asset ID"]" />
             <button id="enterAssetIdManuallyButton" class="btn btn-secondary mt-3">@T["Enter asset ID manually"]</button>
             <div id="reader" style="display:none" class="mt-3"></div>
@@ -72,34 +73,37 @@
 
     <script defer>
 
-        async function onScanSuccess(decodedText, decodedResult) {
+        async function onScanSuccess(decodedText, decodedResult, isEnteredManually) {
             const rawDecoded = decodedText;
             const BARCODE_TYPE = "@barcodeType";
-            switch (BARCODE_TYPE.toUpperCase()) {
-                case "EAN13":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
-                case "EAN8":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
-                case "UPC":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
-                case "ITF14":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
-                case "MSI10":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
-                case "MSI11":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
-                case "MSI1010":
-                    decodedText = decodedText.slice(0,-2);
-                    break;
-                case "MSI1110":
-                    decodedText = decodedText.slice(0,-1);
-                    break;
+            if (!isEnteredManually)
+            {
+                switch (BARCODE_TYPE.toUpperCase()) {
+                    case "EAN13":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                    case "EAN8":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                    case "UPC":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                    case "ITF14":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                    case "MSI10":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                    case "MSI11":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                    case "MSI1010":
+                        decodedText = decodedText.slice(0,-2);
+                        break;
+                    case "MSI1110":
+                        decodedText = decodedText.slice(0,-1);
+                        break;
+                }
             }
             decodedText = decodedText.replace(/^0+/, '');
             console.log(`Code matched = ${decodedText}`, decodedResult);
@@ -144,19 +148,19 @@
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label" for="detailName">@T["Name"]</label>
-                            <input type="text" class="form-control" id="detailName" name="Name" value="${asset.Name || ''}" disabled />
+                            <input type="text" class="form-control" id="detailName" name="Name" value="${asset.Name || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailLocation">@T["Location"]</label>
-                            <input type="text" class="form-control" id="detailLocation" name="Location" value="${asset.Location || ''}" disabled />
+                            <input type="text" class="form-control" id="detailLocation" name="Location" value="${asset.Location || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailOwner">@T["Owner"]</label>
-                            <input type="text" class="form-control" id="detailOwner" name="Owner" value="${asset.Owner || ''}" disabled />
+                            <input type="text" class="form-control" id="detailOwner" name="Owner" value="${asset.Owner || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailSerialNumber">@T["Serial Number"]</label>
-                            <input type="text" class="form-control" id="detailSerialNumber" name="SerialNumber" value="${asset.SerialNumber || ''}" disabled />
+                            <input type="text" class="form-control" id="detailSerialNumber" name="SerialNumber" value="${asset.SerialNumber || ''}" readonly />
                         </div>
                     </div>
                     <hr class="my-3" />
@@ -164,28 +168,44 @@
                         <h4 class="fw-bold">@T["Description"]</h4>
                         <div class="col-md-6">
                             <label class="form-label" for="detailType">@T["Type"]</label>
-                            <input type="text" class="form-control" id="detailType" name="Description.Type" value="${asset.Description?.Type || ''}" disabled />
+                            <input type="text" class="form-control" id="detailType" name="Description.Type" value="${asset.Description?.Type || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailMake">@T["Make"]</label>
-                            <input type="text" class="form-control" id="detailMake" name="Description.Make" value="${asset.Description?.Make || ''}" disabled />
+                            <input type="text" class="form-control" id="detailMake" name="Description.Make" value="${asset.Description?.Make || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailModel">@T["Model"]</label>
-                            <input type="text" class="form-control" id="detailModel" name="Description.Model" value="${asset.Description?.Model || ''}" disabled />
+                            <input type="text" class="form-control" id="detailModel" name="Description.Model" value="${asset.Description?.Model || ''}" readonly />
                         </div>
                     </div>
                     ${asset.Description?.Attributes ? `
                     <hr class="my-3" />
                     <div class="row g-3">
                         <h4 class="fw-bold">@T["Attributes"]</h4>
-                            ${Object.entries(asset.Description.Attributes)
-                                .map(([k,v]) => `
-                                <div class="d-flex gap-2 align-items-center attribute-row">
-                                    <input type="text" class="form-control w-50" placeholder="@T["Attribute name"]" aria-label="@T["Attribute name"]" data-attr-name disabled value="${k}" />:
-                                    <input type="text" class="form-control" placeholder="@T["Attribute value"]" aria-label="@T["Attribute value"]" data-attr-value disabled value="${v}" />
-                                </div>`)
+                            <table class="w-100">
+                                <thead>
+                                    <tr>
+                                        <th class="visually-hidden">@T["Attribute name"]</th>
+                                        <th class="visually-hidden">@T["Attribute value"]</th>
+                                        <th class="visually-hidden">@T["Delete"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="updateAttributesContainer">
+                                    ${Object.entries(asset.Description.Attributes)
+                                        .map(([k,v]) => `
+                                        <tr class="gap-2 align-items-center attribute-row">
+                                            <td class="d-flex p-1 align-items-center">
+                                                <input type="text" class="form-control d-inline-block w-100" placeholder="@T["Attribute name"]" aria-label="@T["Attribute name"]" data-attr-name readonly value="${k}" />
+                                                <span class="ms-1">:</span>
+                                            </td>
+                                            <td class="p-1">
+                                                <input type="text" class="form-control" placeholder="@T["Attribute value"]" aria-label="@T["Attribute value"]" data-attr-value readonly value="${v}" />
+                                            </td>
+                                        </tr>`)
                                 .join('')}
+                                </tbody>
+                            </table>
                         </div>` : ''}
                                 
                     ${asset.Description?.Purchase ? `
@@ -194,19 +214,19 @@
                         <h4 class="fw-bold">@T["Purchase Information"]</h4>
                         <div class="col-md-6">
                             <label class="form-label" for="detailPurchaseDate">@T["Purchase Date"]</label>
-                            <input type="date" class="form-control" id="detailPurchaseDate" name="Description.Purchase.PurchaseDate" value="${asset.Description.Purchase.PurchaseDate || ''}" disabled />
+                            <input type="text" class="form-control" id="detailPurchaseDate" name="Description.Purchase.PurchaseDate" value="${asset.Description.Purchase.PurchaseDate || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailPurchaseValue">@T["Purchase Value"]</label>
-                            <input type="text" class="form-control" id="detailPurchaseValue" name="Description.Purchase.PurchaseValue" value="${asset.Description.Purchase.PurchaseValue || ''}" disabled />
+                            <input type="text" class="form-control" id="detailPurchaseValue" name="Description.Purchase.PurchaseValue" value="${asset.Description.Purchase.PurchaseValue || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailPurchaseAt">@T["Purchased At"]</label>
-                            <input type="text" class="form-control" id="detailPurchaseAt" name="Description.Purchase.PurchaseAt" value="${asset.Description.Purchase.PurchaseAt || ''}" disabled />
+                            <input type="text" class="form-control" id="detailPurchaseAt" name="Description.Purchase.PurchaseAt" value="${asset.Description.Purchase.PurchaseAt || ''}" readonly />
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="detailPurchaseBy">@T["Purchased By"]</label>
-                            <input type="text" class="form-control" id="detailPurchaseBy" name="Description.Purchase.PurchaseBy" value="${asset.Description.Purchase.PurchaseBy || ''}" disabled />
+                            <input type="text" class="form-control" id="detailPurchaseBy" name="Description.Purchase.PurchaseBy" value="${asset.Description.Purchase.PurchaseBy || ''}" readonly />
                         </div>
                     </div>` : ''}
                 </div>`;
@@ -251,7 +271,7 @@
                         console.warn("Could not stop scanner:", err);
                     }
                 }
-                await onScanSuccess(document.getElementById("barcodeInput").value, null);
+                await onScanSuccess(document.getElementById("barcodeInput").value, null, true);
             });
         }
         const scanBarcodeButton = document.querySelector('#scanBarcodeButton');
@@ -385,10 +405,21 @@
                         </div>
 
                         <div class="col-12 mt-3">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="justify-content-between align-items-center mb-2">
                                 <h4 class="fw-bold mb-0">@T["Attributes"]</h4>
+                                <a href="#updateAddAttributeBtn" class="visually-hidden-focusable">@T["Jump to add attribute button"]</a>
+                                <table class="w-100">
+                                    <thead>
+                                        <tr>
+                                            <th class="visually-hidden">@T["Attribute name"]</th>
+                                            <th class="visually-hidden">@T["Attribute value"]</th>
+                                            <th class="visually-hidden">@T["Delete"]</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="updateAttributesContainer">
+                                    </tbody>
+                                </table>
                             </div>
-                            <div id="updateAttributesContainer" class="d-flex flex-column gap-2"></div>
                             <button type="button" class="btn btn-sm btn-primary mt-3" id="updateAddAttributeBtn">
                                 @T["Add Attribute"]
                             </button>
@@ -435,12 +466,18 @@ document.addEventListener('DOMContentLoaded', () => {
     let assetId = null;
 
     addAttrBtn.addEventListener('click', () => {
-        const row = document.createElement('div');
-        row.className = 'd-flex gap-2 align-items-center attribute-row';
+        const row = document.createElement('tr');
+        row.className = 'attribute-row mb-3';
         row.innerHTML = `
-            <input type="text" class="form-control" aria-label="@T["Attribute name"]" placeholder="@T["Attribute name"]" data-attr-name />
-            <input type="text" class="form-control" aria-label="@T["Attribute value"]" placeholder="@T["Attribute value"]" data-attr-value />
-            <button type="button" class="btn btn-danger btn-sm btn-remove-attribute">@T["Remove"]</button>
+            <td class="col-md-5 p-1">
+                <input type="text" class="form-control" placeholder="@T["Attribute name"]" data-attr-name />
+            </td>
+            <td class="col-md-5 p-1">
+                <input type="text" class="form-control" placeholder="@T["Attribute value"]" data-attr-value />
+            </td>
+            <td class="col-md-2 p-1">
+                <button type="button" class="btn btn-danger btn-sm btn-remove-attribute">@T["Remove"]</button>
+            </td>
         `;
         updateAttributesContainer.appendChild(row);
     });
@@ -486,12 +523,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Attributes
                 if (asset.Description.Attributes) {
                     for (const [attrName, attrValue] of Object.entries(asset.Description.Attributes)) {
-                        const row = document.createElement('div');
-                        row.className = 'd-flex gap-2 align-items-center attribute-row';
+                        const row = document.createElement('tr');
+                        row.className = 'attribute-row mb-3';
                         row.innerHTML = `
-                            <input type="text" class="form-control" aria-label="@T["Attribute name"]" value="${attrName}" data-attr-name />
-                            <input type="text" class="form-control" aria-label="@T["Attribute value"]" value="${attrValue}" data-attr-value />
-                            <button type="button" class="btn btn-danger btn-sm btn-remove-attribute">@T["Remove"]</button>
+                            <td class="col-md-5 p-1">
+                                <input type="text" class="form-control" value="${attrName}" placeholder="@T["Attribute name"]" data-attr-name />
+                            </td>
+                            <td class="col-md-5 p-1">
+                                <input type="text" class="form-control" value="${attrValue}" placeholder="@T["Attribute value"]" data-attr-value />
+                            </td>
+                            <td class="col-md-2 p-1">
+                                <button type="button" class="btn btn-danger btn-sm btn-remove-attribute">@T["Remove"]</button>
+                            </td>
                         `;
                         updateAttributesContainer.appendChild(row);
                     }

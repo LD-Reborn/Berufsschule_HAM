@@ -165,8 +165,8 @@
                     <input type="hidden" id="editLocationId" name="LocationID">
 
                     <div class="mb-3">
-                        <label for="editLocationName" class="form-label">@T["Location Name"]</label>
-                        <input type="text" class="form-control" id="editLocationName" name="LocationName" required>
+                        <label for="editLocationName" class="form-label">@T["Location Name"] <span class="text-danger" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="editLocationName" name="LocationName" aria-required="true" required>
                     </div>
 
                     <div class="mb-3">
@@ -234,6 +234,7 @@
                 const result = await response.json();
                 if (result) {
                     const btn = document.querySelector(`button[data-location-id="${data.Location}"]`);
+                    const btn_del = document.querySelector(`button.btn-danger[data-location-id="${data.Location}"]`);
                     const row = btn.closest('tr');
                     let slugifiedLocationID = `${data.Description.Location}-${data.Description.RoomNumber}-${data.Description.Seat}`
                         .toLowerCase()
@@ -244,6 +245,10 @@
                     btn.setAttribute("data-location-name", data.Description.Location);
                     btn.setAttribute("data-room-number", data.Description.RoomNumber);
                     btn.setAttribute("data-seat", data.Description.Seat);
+                    btn_del.setAttribute("data-location-id", slugifiedLocationID);
+                    btn_del.setAttribute("data-location-name", data.Description.Location);
+                    btn_del.setAttribute("data-room-number", data.Description.RoomNumber);
+                    btn_del.setAttribute("data-seat", data.Description.Seat);
                     row.children[0].textContent = slugifiedLocationID;
                     row.children[1].textContent = data.Description.Location;
                     row.children[2].textContent = data.Description.RoomNumber;
@@ -276,8 +281,8 @@
                 <div class="modal-body">
 
                     <div class="mb-3">
-                        <label for="createLocationName" class="form-label">@T["Location Name"]</label>
-                        <input type="text" class="form-control" id="createLocationName" name="LocationName" required>
+                        <label for="createLocationName" class="form-label">@T["Location Name"] <span class="text-danger" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="createLocationName" name="LocationName" aria-required="true" required>
                     </div>
 
                     <div class="mb-3">

@@ -37,6 +37,9 @@
     <data name="Login" xml:space="preserve">
         <value>Anmelden</value>
     </data>
+    <data name="Accessibility" xml:space="preserve">
+        <value>Barrierefreiheit</value>
+    </data>
     <data name="Select location" xml:space="preserve">
         <value>Ort auswählen</value>
     </data>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value>
+    </resheader>
+
+    <data name="Accessibility" xml:space="preserve">
+        <value>Barrierefreiheit</value>
+    </data>
+
+    <data name="PageIntro" xml:space="preserve">
+        <value>Am {0} entspricht sämtlicher Inhalt im Projekt LD-Reborn/HAM den Web Content Accessibility Guidelines 2.2 unter {1}. Konformitätsstufe Triple-A.</value>
+    </data>
+    <data name="ReliesUpon" xml:space="preserve">
+        <value>Die Technologie, auf die sich dieser Inhalt "<a>stützt</a>", ist:</value>
+    </data>
+    <data name="UsesButNotReliesUpon" xml:space="preserve">
+        <value>Die Technologien, die dieser Inhalt <strong>verwendet, jedoch nicht voraussetzt</strong>, sind:</value>
+    </data>
+    <data name="TestedWith" xml:space="preserve">
+        <value>Dieser Inhalt wurde mit den folgenden User Agents und Assistenztechnologien getestet:</value>
+    </data>
+    <data name="Features" xml:space="preserve">
+        <value>Diese Seite enthält sowohl <span property="accessMode" content="textual">Text</span>
+       als auch <span property="accessMode" content="visual">Bilder</span>.
+       <span property="accessibilityFeature" content="alternativeText">Alternativtexte</span> sind für alle Bilder enthalten, und <span 
+         property="accessibilityFeature" content="longDescription">ausführliche Beschreibungen</span> werden für Bilder bereitgestellt, die mehr als einfachen Alternativtext erfordern. Sämtliche Inhalte sind in Textform verfügbar und können von Assistenztechnologien ausgelesen werden.</value>
+    </data>
+    <data name="OnWith" xml:space="preserve">
+        <value>{0} mit {1} und {2}</value>
+    </data>
+</root>

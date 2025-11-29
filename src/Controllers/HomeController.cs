@@ -194,6 +194,12 @@ public class HomeController : Controller
         return RedirectToAction("Index", "Home");
     }
 
+    [HttpGet("Accessibility")]
+    public ActionResult Accessibility()
+    {
+        return View();
+    }
+
     [HttpGet("AccessDenied")]
     public ActionResult AccessDenied()
     {
